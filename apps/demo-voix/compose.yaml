@@ -1,0 +1,20 @@
+# Deploiement de la demo sur le VPS.
+#
+#   docker compose up -d --build
+#
+# Caddy (ou le reverse proxy deja en place) termine le TLS et pointe sur le
+# port 8081. Aucune variable d'environnement, aucun secret : il n'y a rien a
+# configurer, et c'est le principal interet de ce choix d'architecture.
+services:
+  demo-voix:
+    build: .
+    container_name: tokam-demo-voix
+    restart: unless-stopped
+    ports:
+      - '127.0.0.1:8081:80'
+    read_only: true
+    tmpfs:
+      - /var/cache/nginx
+      - /var/run
+    security_opt:
+      - no-new-privileges:true

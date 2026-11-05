@@ -1,0 +1,335 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>TOKAM — charte</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;800&family=Noto+Sans:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --indigo: #1f3a5f;
+        --encre: #12233a;
+        --safran: #f2a516;
+        --feuille: #2e7d5b;
+        --brique: #c2452d;
+        --papier: #fdfcfa;
+        --trame: #e7e3db;
+        --display: 'Archivo', 'Noto Sans', system-ui, sans-serif;
+        --body: 'Noto Sans', system-ui, sans-serif;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: var(--papier);
+        color: var(--encre);
+        font-family: var(--body);
+        font-size: 18px;
+        line-height: 1.6;
+      }
+      .wrap {
+        max-width: 1040px;
+        margin: 0 auto;
+        padding: 48px 24px 96px;
+      }
+      h1 {
+        font-family: var(--display);
+        font-weight: 800;
+        font-size: clamp(3rem, 9vw, 6rem);
+        letter-spacing: -0.03em;
+        margin: 0;
+        line-height: 0.95;
+        color: var(--indigo);
+      }
+      h2 {
+        font-family: var(--display);
+        font-weight: 800;
+        font-size: 1.5rem;
+        letter-spacing: -0.01em;
+        margin: 64px 0 20px;
+        color: var(--indigo);
+      }
+      .eyebrow {
+        font-family: var(--display);
+        font-weight: 500;
+        font-size: 0.85rem;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        color: var(--safran);
+        margin: 0 0 12px;
+      }
+      .lede {
+        font-size: 1.25rem;
+        max-width: 56ch;
+        margin: 20px 0 0;
+        color: var(--encre);
+      }
+      .rule {
+        height: 3px;
+        background: var(--encre);
+        border: 0;
+        margin: 48px 0 0;
+      }
+      .hero {
+        display: flex;
+        gap: 32px;
+        align-items: center;
+        flex-wrap: wrap;
+      }
+      .hero svg {
+        width: 150px;
+        height: auto;
+        flex: none;
+      }
+      .grid {
+        display: grid;
+        gap: 16px;
+        grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      }
+      .sw {
+        border-radius: 16px;
+        padding: 18px;
+        min-height: 130px;
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-end;
+        border: 3px solid var(--encre);
+      }
+      .sw b {
+        font-family: var(--display);
+        font-weight: 800;
+        display: block;
+        font-size: 1rem;
+      }
+      .sw code {
+        font-family: ui-monospace, monospace;
+        font-size: 0.8rem;
+        opacity: 0.85;
+      }
+      .type div {
+        margin-bottom: 14px;
+      }
+      .d1 {
+        font-family: var(--display);
+        font-weight: 800;
+        font-size: 3rem;
+        letter-spacing: -0.03em;
+        line-height: 1;
+      }
+      .d2 {
+        font-family: var(--display);
+        font-weight: 800;
+        font-size: 1.75rem;
+      }
+      .b1 {
+        font-size: 1.25rem;
+      }
+      .b2 {
+        font-size: 1.125rem;
+      }
+      .note {
+        font-size: 1rem;
+        color: #4a5a6d;
+        max-width: 62ch;
+      }
+      .phone {
+        width: 300px;
+        border: 3px solid var(--encre);
+        border-radius: 28px;
+        padding: 20px;
+        background: #fff;
+      }
+      .step {
+        font-family: var(--display);
+        font-weight: 500;
+        font-size: 0.8rem;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        color: #5d6b7d;
+      }
+      .q {
+        font-family: var(--display);
+        font-weight: 800;
+        font-size: 1.6rem;
+        line-height: 1.15;
+        margin: 10px 0 22px;
+        color: var(--indigo);
+      }
+      .listen {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        width: 100%;
+        min-height: 64px;
+        background: var(--safran);
+        border: 3px solid var(--encre);
+        border-radius: 16px;
+        font-family: var(--display);
+        font-weight: 800;
+        font-size: 1.15rem;
+        padding: 0 18px;
+        cursor: pointer;
+        color: var(--encre);
+      }
+      .listen svg {
+        width: 30px;
+        height: 26px;
+        flex: none;
+      }
+      .next {
+        margin-top: 14px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 100%;
+        min-height: 64px;
+        background: var(--indigo);
+        color: #fff;
+        border: 3px solid var(--encre);
+        border-radius: 16px;
+        font-family: var(--display);
+        font-weight: 800;
+        font-size: 1.15rem;
+        cursor: pointer;
+      }
+      .timer {
+        margin-top: 16px;
+        font-family: ui-monospace, monospace;
+        font-size: 0.95rem;
+        color: #5d6b7d;
+      }
+      .two {
+        display: flex;
+        gap: 40px;
+        flex-wrap: wrap;
+        align-items: flex-start;
+      }
+      ul {
+        max-width: 62ch;
+      }
+      li {
+        margin-bottom: 8px;
+      }
+      :focus-visible {
+        outline: 4px solid var(--feuille);
+        outline-offset: 3px;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        * {
+          transition: none !important;
+          animation: none !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <div class="hero">
+        <svg viewBox="0 0 128 104" xmlns="http://www.w3.org/2000/svg" aria-label="TOKAM">
+          <path
+            d="M23 6 H71 A17 17 0 0 1 88 23 V47 A17 17 0 0 1 71 64 H46 L26 84 L30 64 H23 A17 17 0 0 1 6 47 V23 A17 17 0 0 1 23 6 Z"
+            fill="#1F3A5F"
+          />
+          <path
+            d="M79 44 H107 A15 15 0 0 1 122 59 V71 A15 15 0 0 1 107 86 H104 L104 99 L92 86 H79 A15 15 0 0 1 64 71 V59 A15 15 0 0 1 79 44 Z"
+            fill="#F2A516"
+            stroke="#FDFCFA"
+            stroke-width="7"
+            stroke-linejoin="round"
+          />
+        </svg>
+        <div>
+          <p class="eyebrow">Parentalité positive · Cameroun</p>
+          <h1>TOKAM</h1>
+          <p class="lede">
+            « Parle-lui. » Deux bulles qui se chevauchent : la grande est le parent, la petite est
+            l'enfant. Le chevauchement est la conversation — c'est tout le produit en une forme.
+          </p>
+        </div>
+      </div>
+
+      <hr class="rule" />
+
+      <h2>Couleurs</h2>
+      <div class="grid">
+        <div class="sw" style="background: #1f3a5f; color: #fff">
+          <b>Indigo</b><code>#1F3A5F</code>
+        </div>
+        <div class="sw" style="background: #12233a; color: #fff">
+          <b>Encre</b><code>#12233A</code>
+        </div>
+        <div class="sw" style="background: #f2a516"><b>Safran</b><code>#F2A516</code></div>
+        <div class="sw" style="background: #2e7d5b; color: #fff">
+          <b>Feuille</b><code>#2E7D5B</code>
+        </div>
+        <div class="sw" style="background: #c2452d; color: #fff">
+          <b>Brique</b><code>#C2452D</code>
+        </div>
+        <div class="sw" style="background: #e7e3db"><b>Trame</b><code>#E7E3DB</code></div>
+      </div>
+      <p class="note">
+        Palette des enseignes peintes à l'émail des marchés camerounais : aplats francs, contours
+        épais, lisibles à vingt mètres et en plein soleil. L'indigo est volontairement plus profond
+        et plus chaud que le bleu UNICEF — voisinage institutionnel, sans mimétisme. Le safran ne
+        sert qu'à une chose : l'action d'écouter.
+      </p>
+
+      <h2>Typographie</h2>
+      <div class="type">
+        <div class="d1">Parle à ton enfant</div>
+        <div class="d2">Archivo 800 — affiches, titres, boutons</div>
+        <div class="b1">Noto Sans — corps de texte, 18 px plancher partout</div>
+        <div class="b2">
+          Noto Sans est un choix technique : c'est la famille qui couvre l'orthographe des langues
+          camerounaises, caractères spéciaux et marques de ton compris. Une charte incapable
+          d'écrire correctement le yemba contredirait la promesse du produit.
+        </div>
+      </div>
+
+      <h2>Écran type — TOKAM Terrain</h2>
+      <div class="two">
+        <div class="phone">
+          <p class="step">Module 8 · Séquence 2 sur 5</p>
+          <p class="q">Demande aux parents : que faites-vous quand l'enfant refuse d'obéir ?</p>
+          <button class="listen">
+            <svg viewBox="0 0 30 26" aria-hidden="true">
+              <path
+                d="M4 2 H20 A6 6 0 0 1 26 8 V13 A6 6 0 0 1 20 19 H11 L4 25 L6 19 H4 A4 4 0 0 1 0 15 V6 A4 4 0 0 1 4 2 Z"
+                fill="#12233A"
+              />
+            </svg>
+            Écouter en yemba
+          </button>
+          <button class="next">Séquence suivante</button>
+          <p class="timer">⏱ 12:30 restantes sur 25:00</p>
+        </div>
+        <div>
+          <p class="note">
+            <strong>Le logo est le bouton.</strong> La bulle de parole sert d'affordance « écouter »
+            dans toute l'interface. Pour un utilisateur non lettré, la marque et le mode d'emploi
+            sont le même objet.
+          </p>
+          <ul class="note">
+            <li>Cible tactile 64 px minimum — doigt calleux, écran rayé, lumière directe.</li>
+            <li>Une seule action par écran.</li>
+            <li>
+              Tout libellé doublé d'une icône et d'un audio. Jamais d'écran qui exige de savoir
+              lire.
+            </li>
+            <li>Contraste 7:1 minimum sur le texte principal.</li>
+            <li>
+              Le bouton « écouter » est toujours au même endroit, toujours safran, toujours la même
+              forme.
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,3 @@
+Les enregistrements du corpus se deposent ici avant la construction de l'image.
+Un fichier par identifiant de segment : m08-s02-science-ybb.opus, etc.
+Ils ne sont pas versionnes dans git (voir .gitignore).

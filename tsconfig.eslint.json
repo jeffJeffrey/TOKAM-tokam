@@ -1,0 +1,22 @@
+{
+  "extends": "./tsconfig.base.json",
+  "compilerOptions": {
+    "composite": false,
+    "declaration": false,
+    "noEmit": true,
+    // apps/demo-voix tourne dans un navigateur : il lui faut les types DOM.
+    "lib": ["ES2022", "DOM"],
+    "types": ["node"],
+    "paths": {
+      "@tokam/core": ["./packages/core/src/index.ts"],
+      "@tokam/contenu": ["./packages/contenu/src/index.ts"]
+    },
+    "baseUrl": "."
+  },
+  "include": [
+    "packages/*/src/**/*.ts",
+    "apps/demo-voix/src/**/*.ts",
+    "scripts/**/*.ts",
+    "*.config.ts"
+  ]
+}

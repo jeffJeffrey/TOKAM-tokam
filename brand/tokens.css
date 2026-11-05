@@ -1,0 +1,39 @@
+/* TOKAM — jetons de design
+   Contraintes de conception : lisibilite en plein soleil, ecrans Android bas de gamme,
+   impression 2 couleurs sur cartes plastifiees, utilisateurs peu ou non lettres. */
+
+:root {
+  /* Couleurs — palette "email peint" des enseignes de marche camerounaises */
+  --tokam-indigo: #1f3a5f; /* couleur principale : la voix du parent, l'institution */
+  --tokam-encre: #12233a; /* texte, contraste maximal */
+  --tokam-safran: #f2a516; /* la voix de l'enfant, l'action, le bouton ecouter */
+  --tokam-feuille: #2e7d5b; /* validation, progression, certificat */
+  --tokam-brique: #c2452d; /* alerte, signalement de protection — usage rare */
+  --tokam-papier: #fdfcfa; /* fond */
+  --tokam-trame: #e7e3db; /* separateurs, aplats secondaires */
+
+  /* Typographie
+     Noto Sans est un choix technique, pas esthetique : c'est la famille qui couvre
+     l'orthographe des langues camerounaises (caracteres speciaux et marques de ton). */
+  --tokam-display: 'Archivo', 'Noto Sans', system-ui, sans-serif;
+  --tokam-body: 'Noto Sans', system-ui, sans-serif;
+  --tokam-mono: 'Noto Sans Mono', ui-monospace, monospace;
+
+  /* Echelle — plancher a 18px : aucun texte plus petit dans les interfaces parent */
+  --tokam-text-xl: 2.75rem;
+  --tokam-text-lg: 1.75rem;
+  --tokam-text-md: 1.25rem;
+  --tokam-text-sm: 1.125rem;
+
+  /* Cibles tactiles — 64px minimum, doigt de paysan, ecran raye, plein soleil */
+  --tokam-tap: 64px;
+  --tokam-radius: 16px;
+  --tokam-stroke: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

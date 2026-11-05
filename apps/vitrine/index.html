@@ -1,0 +1,1883 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>TOKAM</title>
+    <meta
+      name="description"
+      content="TOKAM industrialise le facilitateur du programme national de parentalite positive : une application hors-ligne pour le relais communautaire, et un moteur qui retrouve la parole humaine en langue camerounaise."
+    />
+    <meta property="og:title" content="TOKAM — parle-lui" />
+    <meta
+      property="og:description"
+      content="Prototype fonctionnel presente au Concours d'innovation « Parentalite positive », UNICEF Cameroun et MINPROFF."
+    />
+    <meta property="og:type" content="website" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 104'%3E%3Cpath d='M23 6H71a17 17 0 0117 17v24a17 17 0 01-17 17H46L26 84l4-20h-7A17 17 0 016 47V23A17 17 0 0123 6z' fill='%231F3A5F'/%3E%3Cpath d='M79 44h28a15 15 0 0115 15v12a15 15 0 01-15 15h-3v13l-12-13H79a15 15 0 01-15-15V59a15 15 0 0115-15z' fill='%23F2A516' stroke='%23FDFCFA' stroke-width='7' stroke-linejoin='round'/%3E%3C/svg%3E"
+    />
+
+    <style>
+      /* =====================================================================
+         TOKAM — site vitrine
+         Palette et typographie reprises de brand/tokens.css : les couleurs sont
+         celles des enseignes de marche camerounaises peintes a l'email, des
+         aplats francs et pas des degrades.
+         Noto Sans est un choix technique, pas esthetique : c'est la famille qui
+         couvre l'orthographe des langues camerounaises. Archivo porte les titres.
+         Theme unique et assume : le produit lui-meme est concu pour etre lu en
+         plein soleil sur un ecran bas de gamme.
+         ===================================================================== */
+
+      @font-face {
+        font-family: 'Archivo';
+        font-style: normal;
+        font-weight: 700;
+        font-display: swap;
+        src: url(polices/Archivo-700.woff2) format('woff2');
+      }
+      @font-face {
+        font-family: 'Archivo';
+        font-style: normal;
+        font-weight: 800;
+        font-display: swap;
+        src: url(polices/Archivo-800.woff2) format('woff2');
+      }
+      @font-face {
+        font-family: 'NotoSansTokam';
+        font-style: normal;
+        font-weight: 400;
+        font-display: swap;
+        src: url(polices/NotoSans-400.woff2) format('woff2');
+      }
+      @font-face {
+        font-family: 'NotoSansTokam';
+        font-style: normal;
+        font-weight: 700;
+        font-display: swap;
+        src: url(polices/NotoSans-700.woff2) format('woff2');
+      }
+
+      :root {
+        --indigo: #1f3a5f;
+        --indigo-fonce: #16293f;
+        --indigo-clair: #2c527f;
+        --encre: #12233a;
+        --safran: #f2a516;
+        --safran-fonce: #c9820b;
+        --feuille: #2e7d5b;
+        --brique: #c2452d;
+        --papier: #fdfcfa;
+        --papier-ombre: #f5f2ec;
+        --trame: #e7e3db;
+        --ardoise: #58637180;
+        --texte-doux: #4d5966;
+
+        --display: 'Archivo', 'NotoSansTokam', system-ui, sans-serif;
+        --corps: 'NotoSansTokam', system-ui, -apple-system, sans-serif;
+        --mono: ui-monospace, 'Noto Sans Mono', monospace;
+
+        --marge: clamp(20px, 5vw, 56px);
+        --large: 1200px;
+        --lecture: 66ch;
+        --tap: 56px;
+        --entete: 72px;
+        --rayon: 16px;
+        --ombre: 0 1px 2px rgba(18, 35, 58, 0.06), 0 12px 28px -12px rgba(18, 35, 58, 0.18);
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+        scroll-padding-top: calc(var(--entete) + 16px);
+      }
+
+      body {
+        margin: 0;
+        background: var(--papier);
+        color: var(--encre);
+        font-family: var(--corps);
+        font-size: 17.5px;
+        line-height: 1.62;
+        -webkit-font-smoothing: antialiased;
+        overflow-x: hidden;
+      }
+
+      h1,
+      h2,
+      h3,
+      h4 {
+        font-family: var(--display);
+        font-weight: 800;
+        line-height: 1.1;
+        letter-spacing: -0.022em;
+        text-wrap: balance;
+        margin: 0;
+      }
+      h2 {
+        font-size: clamp(29px, 3.8vw, 42px);
+      }
+      h3 {
+        font-size: clamp(19px, 2vw, 22px);
+        font-weight: 700;
+        letter-spacing: -0.012em;
+      }
+      p {
+        margin: 0;
+        max-width: var(--lecture);
+      }
+      a {
+        color: inherit;
+      }
+      img {
+        max-width: 100%;
+        height: auto;
+        display: block;
+      }
+
+      :focus-visible {
+        outline: 3px solid var(--safran);
+        outline-offset: 3px;
+        border-radius: 6px;
+      }
+
+      .saut {
+        position: absolute;
+        left: -9999px;
+        top: 0;
+        background: var(--encre);
+        color: var(--papier);
+        padding: 14px 20px;
+        z-index: 100;
+      }
+      .saut:focus {
+        left: 12px;
+        top: 12px;
+      }
+
+      .centre {
+        max-width: var(--large);
+        margin-inline: auto;
+        padding-inline: var(--marge);
+      }
+      .bloc {
+        padding-block: clamp(64px, 8vw, 104px);
+      }
+
+      .eyebrow {
+        font-weight: 700;
+        font-size: 13px;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        color: var(--safran-fonce);
+        margin: 0 0 12px;
+      }
+      .pile {
+        display: flex;
+        flex-direction: column;
+        gap: 18px;
+      }
+
+      /* ================= Navigation ================= */
+
+      .entete {
+        position: sticky;
+        top: 0;
+        z-index: 50;
+        height: var(--entete);
+        display: flex;
+        align-items: center;
+        background: rgba(31, 58, 95, 0.92);
+        backdrop-filter: saturate(160%) blur(12px);
+        -webkit-backdrop-filter: saturate(160%) blur(12px);
+        color: var(--papier);
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        transition: box-shadow 0.25s ease;
+      }
+      .entete.defile {
+        box-shadow: 0 8px 26px -14px rgba(0, 0, 0, 0.6);
+      }
+      .entete .centre {
+        display: flex;
+        align-items: center;
+        gap: 20px;
+        width: 100%;
+      }
+
+      .marque {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-family: var(--display);
+        font-weight: 800;
+        font-size: 19px;
+        letter-spacing: 0.03em;
+        text-decoration: none;
+        flex: none;
+      }
+      .marque svg {
+        width: 32px;
+        height: 26px;
+      }
+
+      .nav {
+        margin-left: auto;
+        display: flex;
+        align-items: center;
+        gap: 4px;
+      }
+      .nav a {
+        padding: 9px 13px;
+        border-radius: 9px;
+        text-decoration: none;
+        font-size: 15.5px;
+        font-weight: 700;
+        color: #cfdbe8;
+        white-space: nowrap;
+        transition:
+          color 0.18s ease,
+          background 0.18s ease;
+      }
+      .nav a:hover {
+        color: var(--papier);
+        background: rgba(255, 255, 255, 0.09);
+      }
+      .nav a[aria-current='true'] {
+        color: var(--safran);
+      }
+      .nav .cta {
+        margin-left: 8px;
+        background: var(--safran);
+        color: var(--encre);
+        padding: 11px 18px;
+      }
+      .nav .cta:hover {
+        background: #ffb62c;
+        color: var(--encre);
+      }
+
+      .burger {
+        margin-left: auto;
+        display: none;
+        width: 46px;
+        height: 46px;
+        border: 2px solid rgba(255, 255, 255, 0.28);
+        border-radius: 10px;
+        background: none;
+        color: var(--papier);
+        cursor: pointer;
+        align-items: center;
+        justify-content: center;
+      }
+      .burger span {
+        display: block;
+        width: 20px;
+        height: 2px;
+        background: currentColor;
+        position: relative;
+      }
+      .burger span::before,
+      .burger span::after {
+        content: '';
+        position: absolute;
+        left: 0;
+        width: 20px;
+        height: 2px;
+        background: currentColor;
+        transition: transform 0.2s ease;
+      }
+      .burger span::before {
+        top: -6px;
+      }
+      .burger span::after {
+        top: 6px;
+      }
+      .burger[aria-expanded='true'] span {
+        background: transparent;
+      }
+      .burger[aria-expanded='true'] span::before {
+        transform: translateY(6px) rotate(45deg);
+      }
+      .burger[aria-expanded='true'] span::after {
+        transform: translateY(-6px) rotate(-45deg);
+      }
+
+      @media (max-width: 900px) {
+        .burger {
+          display: flex;
+        }
+        .nav {
+          position: fixed;
+          inset: var(--entete) 0 auto 0;
+          flex-direction: column;
+          align-items: stretch;
+          gap: 2px;
+          padding: 14px var(--marge) 22px;
+          background: var(--indigo);
+          border-bottom: 3px solid var(--safran);
+          transform: translateY(-120%);
+          transition: transform 0.28s ease;
+          margin: 0;
+        }
+        .nav.ouvert {
+          transform: translateY(0);
+        }
+        .nav a {
+          padding: 15px 12px;
+          font-size: 17px;
+        }
+        .nav .cta {
+          margin: 10px 0 0;
+          text-align: center;
+        }
+      }
+
+      /* ================= Boutons ================= */
+
+      .bouton {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        min-height: var(--tap);
+        padding: 0 26px;
+        border-radius: 12px;
+        font-weight: 700;
+        font-size: 17px;
+        text-decoration: none;
+        border: 2.5px solid transparent;
+        transition:
+          transform 0.16s ease,
+          box-shadow 0.16s ease,
+          background 0.16s ease;
+      }
+      .bouton:hover {
+        transform: translateY(-2px);
+      }
+      .bouton.principal {
+        background: var(--safran);
+        color: var(--encre);
+        box-shadow: 0 10px 22px -12px rgba(242, 165, 22, 0.9);
+      }
+      .bouton.principal:hover {
+        background: #ffb62c;
+      }
+      .bouton.fantome {
+        border-color: rgba(255, 255, 255, 0.42);
+        color: var(--papier);
+      }
+      .bouton.fantome:hover {
+        border-color: var(--papier);
+        background: rgba(255, 255, 255, 0.08);
+      }
+      .bouton.sombre {
+        background: var(--indigo);
+        color: var(--papier);
+      }
+
+      /* ================= Ouverture ================= */
+
+      .ouverture {
+        position: relative;
+        background: var(--indigo);
+        color: var(--papier);
+        padding-block: clamp(60px, 9vw, 104px) clamp(72px, 10vw, 120px);
+        overflow: hidden;
+      }
+      /* Deux bulles geantes en fond : la marque, agrandie, jamais decorative. */
+      .ouverture::before {
+        content: '';
+        position: absolute;
+        right: -12%;
+        top: -18%;
+        width: min(58vw, 720px);
+        aspect-ratio: 128 / 104;
+        background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 104'%3E%3Cpath d='M23 6H71a17 17 0 0117 17v24a17 17 0 01-17 17H46L26 84l4-20h-7A17 17 0 016 47V23A17 17 0 0123 6z' fill='%23ffffff'/%3E%3Cpath d='M79 44h28a15 15 0 0115 15v12a15 15 0 01-15 15h-3v13l-12-13H79a15 15 0 01-15-15V59a15 15 0 0115-15z' fill='%23F2A516'/%3E%3C/svg%3E")
+          no-repeat center / contain;
+        opacity: 0.06;
+        pointer-events: none;
+      }
+      .ouverture .centre {
+        position: relative;
+      }
+
+      .grille-ouverture {
+        display: grid;
+        gap: clamp(36px, 5vw, 64px);
+        grid-template-columns: 1fr;
+        align-items: center;
+      }
+      @media (min-width: 980px) {
+        .grille-ouverture {
+          grid-template-columns: 1.05fr 0.95fr;
+        }
+      }
+
+      .badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 9px;
+        padding: 8px 15px;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.1);
+        border: 1px solid rgba(255, 255, 255, 0.18);
+        font-size: 14px;
+        font-weight: 700;
+        letter-spacing: 0.02em;
+      }
+      .badge .point {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: var(--safran);
+        box-shadow: 0 0 0 4px rgba(242, 165, 22, 0.22);
+      }
+
+      .ouverture h1 {
+        font-size: clamp(48px, 8.5vw, 96px);
+        letter-spacing: -0.04em;
+        margin-top: 22px;
+      }
+      .traduction {
+        font-family: var(--display);
+        font-weight: 700;
+        font-size: clamp(18px, 2.4vw, 25px);
+        color: var(--safran);
+        margin-top: 10px;
+        letter-spacing: -0.008em;
+      }
+      .these {
+        font-size: clamp(18px, 2vw, 21px);
+        line-height: 1.5;
+        color: #dce6f1;
+        max-width: 42ch;
+        margin-top: 22px;
+      }
+      .these strong {
+        color: var(--papier);
+      }
+      .actions {
+        display: flex;
+        gap: 12px;
+        flex-wrap: wrap;
+        margin-top: 32px;
+      }
+
+      /* Telephone de l'ouverture */
+      .telephone {
+        position: relative;
+        width: min(270px, 72vw);
+        margin-inline: auto;
+        border: 10px solid #0d1a2b;
+        border-radius: 34px;
+        box-shadow: 0 30px 60px -25px rgba(0, 0, 0, 0.65);
+        background: #0d1a2b;
+        overflow: hidden;
+      }
+      .telephone img {
+        border-radius: 24px;
+      }
+      .pastille {
+        position: absolute;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 9px 14px;
+        border-radius: 999px;
+        background: var(--papier);
+        color: var(--encre);
+        font-size: 13.5px;
+        font-weight: 700;
+        box-shadow: var(--ombre);
+        white-space: nowrap;
+      }
+      .pastille svg {
+        width: 16px;
+        height: 16px;
+        flex: none;
+      }
+      .pastille.avion {
+        top: 14%;
+        left: -18%;
+      }
+      .pastille.langue {
+        bottom: 16%;
+        right: -14%;
+      }
+      @media (max-width: 979px) {
+        .pastille.avion {
+          left: -6%;
+        }
+        .pastille.langue {
+          right: -4%;
+        }
+      }
+
+      /* Bandeau de chiffres sous l'ouverture */
+      .bandeau-chiffres {
+        border-top: 1px solid rgba(255, 255, 255, 0.14);
+        margin-top: clamp(48px, 6vw, 72px);
+        padding-top: 28px;
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+        gap: 24px;
+      }
+      .bandeau-chiffres div {
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+      }
+      .bandeau-chiffres b {
+        font-family: var(--display);
+        font-weight: 800;
+        font-size: clamp(28px, 3.4vw, 38px);
+        line-height: 1;
+        font-variant-numeric: tabular-nums;
+      }
+      .bandeau-chiffres span {
+        font-size: 14.5px;
+        color: #a9bcd0;
+        max-width: 26ch;
+      }
+
+      /* ================= Sections generiques ================= */
+
+      .fond-doux {
+        background: var(--papier-ombre);
+      }
+      .separateur {
+        border-top: 1px solid var(--trame);
+      }
+
+      .titre-section {
+        max-width: 34ch;
+      }
+      .intro-section {
+        margin-top: 14px;
+        color: var(--texte-doux);
+      }
+
+      .colonnes {
+        display: grid;
+        gap: clamp(28px, 4.5vw, 56px);
+        grid-template-columns: 1fr;
+        align-items: start;
+      }
+      @media (min-width: 920px) {
+        .colonnes.deux {
+          grid-template-columns: 1fr 1fr;
+        }
+        .colonnes.texte-image {
+          grid-template-columns: 1.05fr 0.95fr;
+        }
+      }
+
+      /* ================= Cartes ================= */
+
+      .cartes {
+        display: grid;
+        gap: 18px;
+        grid-template-columns: repeat(auto-fit, minmax(255px, 1fr));
+        margin-top: 34px;
+      }
+      .carte {
+        background: var(--papier);
+        border: 1px solid var(--trame);
+        border-radius: var(--rayon);
+        padding: 26px;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        transition:
+          transform 0.2s ease,
+          box-shadow 0.2s ease,
+          border-color 0.2s ease;
+      }
+      .carte:hover {
+        transform: translateY(-3px);
+        box-shadow: var(--ombre);
+        border-color: #cfd6dd;
+      }
+      .carte .icone {
+        width: 42px;
+        height: 42px;
+        border-radius: 11px;
+        display: grid;
+        place-items: center;
+        background: rgba(31, 58, 95, 0.09);
+        color: var(--indigo);
+        margin-bottom: 4px;
+      }
+      .carte .icone svg {
+        width: 22px;
+        height: 22px;
+      }
+      .carte p {
+        color: var(--texte-doux);
+        font-size: 16.5px;
+      }
+
+      /* ================= Etapes ================= */
+
+      .etapes {
+        counter-reset: etape;
+        display: grid;
+        gap: 20px;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        margin-top: 36px;
+      }
+      .etape {
+        position: relative;
+        padding: 28px 24px 24px;
+        border-radius: var(--rayon);
+        background: var(--papier);
+        border: 1px solid var(--trame);
+      }
+      .etape::before {
+        counter-increment: etape;
+        content: counter(etape);
+        position: absolute;
+        top: -18px;
+        left: 24px;
+        width: 38px;
+        height: 38px;
+        border-radius: 10px;
+        background: var(--indigo);
+        color: var(--papier);
+        font-family: var(--display);
+        font-weight: 800;
+        font-size: 18px;
+        display: grid;
+        place-items: center;
+      }
+      .etape h3 {
+        margin-top: 8px;
+      }
+      .etape p {
+        margin-top: 8px;
+        color: var(--texte-doux);
+        font-size: 16.5px;
+      }
+
+      /* ================= Principe ================= */
+
+      .principe {
+        background: var(--encre);
+        color: var(--papier);
+      }
+      .citation {
+        font-family: var(--display);
+        font-weight: 700;
+        font-size: clamp(23px, 3.2vw, 36px);
+        line-height: 1.24;
+        letter-spacing: -0.02em;
+        max-width: 24ch;
+      }
+      .citation em {
+        font-style: normal;
+        color: var(--safran);
+      }
+      .listes {
+        display: grid;
+        gap: 26px;
+        grid-template-columns: 1fr;
+        margin-top: 8px;
+      }
+      @media (min-width: 720px) {
+        .listes {
+          grid-template-columns: 1fr 1fr;
+        }
+      }
+      .liste-boite {
+        border: 1px solid rgba(255, 255, 255, 0.16);
+        border-radius: var(--rayon);
+        padding: 24px;
+        background: rgba(255, 255, 255, 0.03);
+      }
+      .liste-titre {
+        font-weight: 700;
+        font-size: 13px;
+        letter-spacing: 0.13em;
+        text-transform: uppercase;
+        margin: 0 0 14px;
+      }
+      .liste-titre.oui {
+        color: var(--safran);
+      }
+      .liste-titre.non {
+        color: #ff9b86;
+      }
+      .principe ul {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 11px;
+        color: #d5dfea;
+        font-size: 16.5px;
+      }
+      .principe li {
+        padding-left: 25px;
+        position: relative;
+      }
+      .principe li::before {
+        position: absolute;
+        left: 0;
+        font-weight: 700;
+      }
+      .oui-liste li::before {
+        content: '\2192';
+        color: var(--safran);
+      }
+      .non-liste li::before {
+        content: '\00d7';
+        color: #ff9b86;
+      }
+
+      /* ================= Chiffres ================= */
+
+      .graphique {
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+      }
+      .mesure {
+        display: grid;
+        grid-template-columns: 1fr auto;
+        gap: 5px 16px;
+        align-items: baseline;
+      }
+      .mesure .libelle {
+        font-weight: 700;
+        font-size: 16.5px;
+      }
+      .mesure .valeur {
+        font-family: var(--display);
+        font-weight: 800;
+        font-size: 25px;
+        font-variant-numeric: tabular-nums;
+      }
+      .piste {
+        grid-column: 1 / -1;
+        height: 16px;
+        background: var(--trame);
+        border-radius: 4px;
+        overflow: hidden;
+      }
+      .remplissage {
+        height: 100%;
+        width: 0;
+        border-radius: 0 4px 4px 0;
+        background: var(--indigo);
+        transition: width 1.1s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+      .mesure.faible .remplissage {
+        background: var(--indigo-clair);
+      }
+      .source {
+        grid-column: 1 / -1;
+        font-size: 13.5px;
+        color: var(--texte-doux);
+      }
+      .ecart {
+        margin-top: 24px;
+        border-left: 5px solid var(--safran);
+        padding: 2px 0 2px 18px;
+      }
+      .ecart b {
+        font-family: var(--display);
+        font-weight: 800;
+        font-size: clamp(34px, 4.4vw, 46px);
+        line-height: 1;
+        display: block;
+        font-variant-numeric: tabular-nums;
+      }
+      .ecart p {
+        margin-top: 8px;
+        font-size: 16.5px;
+        color: var(--texte-doux);
+      }
+
+      /* ================= Produits ================= */
+
+      .etiquette {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        font-weight: 700;
+        font-size: 12.5px;
+        letter-spacing: 0.09em;
+        text-transform: uppercase;
+        padding: 7px 13px;
+        border-radius: 999px;
+        margin-bottom: 14px;
+      }
+      .etiquette.actif {
+        background: rgba(46, 125, 91, 0.13);
+        color: #1f5f43;
+      }
+      .etiquette .point {
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: currentColor;
+      }
+
+      .fonctions {
+        list-style: none;
+        margin: 22px 0 0;
+        padding: 0;
+        display: grid;
+        gap: 12px 26px;
+        grid-template-columns: 1fr;
+      }
+      @media (min-width: 620px) {
+        .fonctions {
+          grid-template-columns: 1fr 1fr;
+        }
+      }
+      .fonctions li {
+        padding-left: 26px;
+        position: relative;
+        font-size: 16.5px;
+      }
+      .fonctions li::before {
+        content: '';
+        position: absolute;
+        left: 0;
+        top: 0.55em;
+        width: 10px;
+        height: 10px;
+        border-radius: 3px;
+        background: var(--safran);
+      }
+
+      .galerie {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(168px, 1fr));
+        gap: 16px;
+        margin-top: 36px;
+      }
+      .galerie figure {
+        margin: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+      .galerie img {
+        border: 8px solid #0d1a2b;
+        border-radius: 22px;
+        background: #0d1a2b;
+        transition: transform 0.25s ease;
+      }
+      .galerie figure:hover img {
+        transform: translateY(-4px);
+      }
+      .galerie figcaption {
+        font-size: 14.5px;
+        color: var(--texte-doux);
+      }
+
+      .capture-large img {
+        border: 1px solid var(--trame);
+        border-radius: var(--rayon);
+        box-shadow: var(--ombre);
+      }
+      .capture-large figcaption {
+        font-size: 14.5px;
+        color: var(--texte-doux);
+        margin-top: 12px;
+      }
+
+      /* ================= Telechargement ================= */
+
+      .telechargements {
+        display: grid;
+        gap: 14px;
+        grid-template-columns: repeat(auto-fit, minmax(255px, 1fr));
+        margin-top: 26px;
+      }
+      .apk {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        padding: 18px 22px;
+        border-radius: var(--rayon);
+        text-decoration: none;
+        font-weight: 700;
+        background: var(--feuille);
+        color: var(--papier);
+        transition:
+          transform 0.16s ease,
+          filter 0.16s ease;
+      }
+      .apk.autre {
+        background: var(--indigo);
+      }
+      .apk:hover {
+        transform: translateY(-2px);
+        filter: brightness(1.07);
+      }
+      .apk svg {
+        width: 24px;
+        height: 24px;
+        flex: none;
+      }
+      .apk span {
+        display: block;
+        font-weight: 400;
+        font-size: 14.5px;
+        opacity: 0.92;
+        margin-top: 2px;
+      }
+
+      /* ================= Tableaux ================= */
+
+      .tableau {
+        overflow-x: auto;
+        margin-top: 28px;
+        border: 1px solid var(--trame);
+        border-radius: var(--rayon);
+        background: var(--papier);
+      }
+      table {
+        border-collapse: collapse;
+        width: 100%;
+        min-width: 560px;
+        font-size: 16.5px;
+      }
+      th,
+      td {
+        text-align: left;
+        padding: 15px 20px;
+        border-bottom: 1px solid var(--trame);
+        vertical-align: top;
+      }
+      tbody tr:last-child td {
+        border-bottom: none;
+      }
+      th {
+        font-size: 12.5px;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: var(--texte-doux);
+        background: var(--papier-ombre);
+      }
+      td:first-child {
+        font-weight: 700;
+      }
+      .etat {
+        display: inline-block;
+        font-weight: 700;
+        font-size: 14px;
+        padding: 4px 11px;
+        border-radius: 999px;
+        white-space: nowrap;
+      }
+      .etat.ok {
+        background: rgba(46, 125, 91, 0.14);
+        color: #1f5f43;
+      }
+      .etat.attente {
+        background: rgba(242, 165, 22, 0.22);
+        color: #7a5200;
+      }
+      .etat.non {
+        background: var(--trame);
+        color: var(--texte-doux);
+      }
+
+      /* ================= Demande ================= */
+
+      .demande {
+        background: var(--safran);
+        color: var(--encre);
+      }
+      .demande h2 {
+        max-width: 22ch;
+      }
+      .demande p {
+        font-size: clamp(17.5px, 2vw, 20px);
+        max-width: 48ch;
+      }
+
+      /* ================= Pied ================= */
+
+      footer {
+        background: var(--encre);
+        color: #a9bcd0;
+        font-size: 15.5px;
+      }
+      footer .centre {
+        padding-block: clamp(52px, 6vw, 72px) 28px;
+      }
+      .pied-grille {
+        display: grid;
+        gap: 36px;
+        grid-template-columns: 1fr;
+      }
+      @media (min-width: 780px) {
+        .pied-grille {
+          grid-template-columns: 1.6fr 1fr 1fr;
+        }
+      }
+      .pied-grille h4 {
+        font-size: 13px;
+        letter-spacing: 0.13em;
+        text-transform: uppercase;
+        color: var(--papier);
+        margin-bottom: 14px;
+        font-weight: 700;
+      }
+      .pied-liens {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+      .pied-liens a {
+        text-decoration: none;
+        transition: color 0.16s ease;
+      }
+      .pied-liens a:hover {
+        color: var(--papier);
+        text-decoration: underline;
+      }
+      .bas-pied {
+        margin-top: 40px;
+        padding-top: 22px;
+        border-top: 1px solid rgba(255, 255, 255, 0.13);
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px 28px;
+        justify-content: space-between;
+        font-size: 14px;
+      }
+      .bas-pied a {
+        color: var(--papier);
+        font-weight: 700;
+      }
+
+      /* ================= Apparitions ================= */
+
+      .apparait {
+        opacity: 0;
+        transform: translateY(22px);
+        transition:
+          opacity 0.6s ease,
+          transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+      .apparait.vu {
+        opacity: 1;
+        transform: none;
+      }
+      .apparait.retard-1 {
+        transition-delay: 0.08s;
+      }
+      .apparait.retard-2 {
+        transition-delay: 0.16s;
+      }
+      .apparait.retard-3 {
+        transition-delay: 0.24s;
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+        *,
+        *::before,
+        *::after {
+          animation-duration: 0.01ms !important;
+          transition-duration: 0.01ms !important;
+        }
+        .apparait {
+          opacity: 1;
+          transform: none;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <a class="saut" href="#contenu">Aller au contenu</a>
+
+    <!-- ================= Entete ================= -->
+    <header class="entete" id="entete">
+      <div class="centre">
+        <a class="marque" href="#" aria-label="TOKAM, retour en haut">
+          <svg viewBox="0 0 128 104" aria-hidden="true">
+            <path
+              d="M23 6H71a17 17 0 0117 17v24a17 17 0 01-17 17H46L26 84l4-20h-7A17 17 0 016 47V23A17 17 0 0123 6z"
+              fill="#FDFCFA"
+            />
+            <path
+              d="M79 44h28a15 15 0 0115 15v12a15 15 0 01-15 15h-3v13l-12-13H79a15 15 0 01-15-15V59a15 15 0 0115-15z"
+              fill="#F2A516"
+              stroke="#1F3A5F"
+              stroke-width="7"
+              stroke-linejoin="round"
+            />
+          </svg>
+          TOKAM
+        </a>
+
+        <button
+          class="burger"
+          id="burger"
+          type="button"
+          aria-expanded="false"
+          aria-controls="nav"
+          aria-label="Ouvrir le menu"
+        >
+          <span></span>
+        </button>
+
+        <nav class="nav" id="nav" aria-label="Navigation principale">
+          <a href="#probleme">Le probleme</a>
+          <a href="#principe">Le principe</a>
+          <a href="#terrain">Terrain</a>
+          <a href="#voix">Voix</a>
+          <a href="#etat">Etat du projet</a>
+          <a class="cta" href="voix/">Essayer la demo</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="contenu">
+      <!-- ================= Ouverture ================= -->
+      <section class="ouverture">
+        <div class="centre">
+          <div class="grille-ouverture">
+            <div>
+              <span class="badge apparait"
+                ><span class="point"></span> Prototype fonctionnel — UNICEF Cameroun
+                &times; MINPROFF</span
+              >
+              <h1 class="apparait retard-1">Parle-lui.</h1>
+              <p class="traduction apparait retard-1">
+                « tokam », en pidgin camerounais
+              </p>
+              <p class="these apparait retard-2">
+                Le programme national de parentalite positive fonctionne. Ce qui ne
+                passe pas a l'echelle, ce n'est pas le message —
+                <strong>c'est le facilitateur.</strong> TOKAM industrialise le
+                facilitateur, et rend la parole au parent qui ne sait ni lire ni se
+                connecter.
+              </p>
+              <div class="actions apparait retard-3">
+                <a class="bouton principal" href="voix/">Essayer le moteur</a>
+                <a class="bouton fantome" href="#terrain">Voir l'application</a>
+              </div>
+            </div>
+
+            <div class="apparait retard-2">
+              <div class="telephone">
+                <img
+                  src="captures/06-sequence-texte-reel.webp"
+                  width="540"
+                  height="1200"
+                  alt="L'application TOKAM Terrain affichant la sequence 1 sur 9 du module 8, avec un minuteur a 9 minutes 57 et le texte officiel du guide MINPROFF."
+                />
+                <span class="pastille avion">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true">
+                    <path d="M2 2l20 20M17 10l4-4-2-2-4 4M10 17l-4 4-2-2 4-4" />
+                    <path d="M14 6l-9 9 4 4 9-9" />
+                  </svg>
+                  Mode avion
+                </span>
+                <span class="pastille langue">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true">
+                    <path d="M11 5L6 9H2v6h4l5 4V5z" />
+                    <path d="M15.5 8.5a5 5 0 010 7" />
+                  </svg>
+                  Francais · Pidgin · Yemba
+                </span>
+              </div>
+            </div>
+          </div>
+
+          <div class="bandeau-chiffres apparait">
+            <div>
+              <b>87 %</b>
+              <span>des Camerounais jugent justifie de frapper un enfant pour le discipliner</span>
+            </div>
+            <div>
+              <b>100 %</b>
+              <span>des activites pedagogiques fonctionnent sans aucun reseau</span>
+            </div>
+            <div>
+              <b>0</b>
+              <span>synthese vocale : chaque reponse est une voix humaine enregistree</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= Le probleme ================= -->
+      <section class="bloc" id="probleme">
+        <div class="centre colonnes deux">
+          <div class="pile apparait">
+            <div>
+              <p class="eyebrow">Le mur</p>
+              <h2 class="titre-section">Un facilitateur, vingt parents, douze seances.</h2>
+            </div>
+            <p class="intro-section">
+              Le guide du MINPROFF prescrit des groupes de vingt parents maximum et
+              un cycle complet de douze seances de deux heures. Toucher un million de
+              parents demanderait cinquante mille cycles. Le contenu existe et il est
+              bon. Ce qui manque, ce sont les facilitateurs — et les moyens de savoir
+              si les seances sont reellement tenues comme le guide le prevoit.
+            </p>
+            <p class="intro-section">
+              Aujourd'hui, tout repose sur des fiches papier signees a la main :
+              presences, controle de fidelite, certificats. Rien n'est agregeable.
+            </p>
+          </div>
+
+          <div class="apparait retard-1">
+            <p class="eyebrow">Ce que les Camerounais possedent</p>
+            <div class="graphique" id="graphique">
+              <div class="mesure">
+                <span class="libelle">Telephone mobile</span>
+                <span class="valeur">96,4 %</span>
+                <div class="piste">
+                  <div class="remplissage" data-largeur="96.4"></div>
+                </div>
+              </div>
+              <div class="mesure faible">
+                <span class="libelle">Internet</span>
+                <span class="valeur">41,9 %</span>
+                <div class="piste">
+                  <div class="remplissage" data-largeur="41.9"></div>
+                </div>
+              </div>
+              <div class="mesure faible">
+                <span class="libelle">Reseaux sociaux</span>
+                <span class="valeur">19,6 %</span>
+                <div class="piste">
+                  <div class="remplissage" data-largeur="19.6"></div>
+                </div>
+                <span class="source">Source : DataReportal, Digital 2026</span>
+              </div>
+            </div>
+
+            <div class="ecart">
+              <b>55 points</b>
+              <p>
+                L'ecart entre le telephone et Internet. Les autres solutions sont
+                concues pour les 19,6 % qui sont sur les reseaux sociaux. La cible
+                reelle du programme est dans cet ecart : le parent rural, peu ou non
+                lettre, avec un telephone a touches et pas de data.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= Le principe ================= -->
+      <section class="bloc principe" id="principe">
+        <div class="centre pile" style="gap: 34px">
+          <div class="apparait">
+            <p class="eyebrow">Le principe fondateur</p>
+            <p class="citation">
+              L'IA ne <em>genere</em> jamais de parole en langue camerounaise. Elle
+              <em>retrouve</em> la bonne parole, enregistree par un locuteur natif,
+              validee par le MINPROFF.
+            </p>
+          </div>
+
+          <p class="apparait retard-1" style="color: #cfdbe8">
+            La synthese vocale fiable en yemba ou en fulfulde n'existe pas, couterait
+            cher, et surtout : une IA qui genere des conseils parentaux dans une
+            langue que personne ne peut verifier est un risque de protection de
+            l'enfance inacceptable. Alors nous inversons. Le corpus est humain, la
+            machine ne fait que retrouver.
+          </p>
+
+          <div class="listes apparait retard-2">
+            <div class="liste-boite">
+              <p class="liste-titre oui">Ce que le systeme fait</p>
+              <ul class="oui-liste">
+                <li>Comprendre la question d'un parent</li>
+                <li>Retrouver l'enregistrement humain le plus proche</li>
+                <li>Citer le module et la sequence d'origine</li>
+                <li>Dire « je ne sais pas » hors du guide</li>
+                <li>Router un signalement vers un travailleur social</li>
+              </ul>
+            </div>
+            <div class="liste-boite">
+              <p class="liste-titre non">Ce qu'il ne fait jamais</p>
+              <ul class="non-liste">
+                <li>Fabriquer une voix par synthese vocale</li>
+                <li>Rediger un conseil parental de lui-meme</li>
+                <li>Repondre a cote plutot que d'avouer son ignorance</li>
+                <li>Traiter une violence par une reponse automatique</li>
+                <li>Exiger une connexion pour une activite pedagogique</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= Comment ca marche ================= -->
+      <section class="bloc fond-doux" id="fonctionnement">
+        <div class="centre">
+          <div class="apparait">
+            <p class="eyebrow">Comment ca marche</p>
+            <h2 class="titre-section">De la question du parent a la voix humaine.</h2>
+            <p class="intro-section">
+              Trois etapes, dans cet ordre, et rien entre les deux. Le corpus est
+              constitue en amont par des locuteurs natifs, a partir du guide officiel.
+            </p>
+          </div>
+
+          <div class="etapes">
+            <article class="etape apparait">
+              <h3>Le parent demande</h3>
+              <p>
+                Par appel vocal, par touches, ou par note vocale. Dans sa langue, sans
+                savoir lire, sans donnees mobiles.
+              </p>
+            </article>
+            <article class="etape apparait retard-1">
+              <h3>Le moteur retrouve</h3>
+              <p>
+                Il compare la demande aux transcriptions du corpus et selectionne le
+                segment le plus proche. Hors du guide, il s'arrete et le dit.
+              </p>
+            </article>
+            <article class="etape apparait retard-2">
+              <h3>Une voix humaine repond</h3>
+              <p>
+                Le parent entend l'enregistrement d'une mere de sa communaute, avec le
+                bon accent, valide par le MINPROFF. Rien n'a ete fabrique.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= Terrain ================= -->
+      <section class="bloc separateur" id="terrain">
+        <div class="centre">
+          <div class="apparait">
+            <span class="etiquette actif"><span class="point"></span> Fonctionnel</span>
+            <p class="eyebrow">Premier volet</p>
+            <h2 class="titre-section">TOKAM Terrain — l'application du relais</h2>
+            <p class="intro-section">
+              Elle transforme un volontaire respecte par sa communaute en facilitateur
+              capable de tenir une seance conforme au guide, <strong>entierement sans
+              reseau</strong>, sur un Android bas de gamme. Le module 8, « Discipline
+              positive », est integralement transcrit depuis le guide officiel : neuf
+              sequences, cent vingt minutes, minute par minute.
+            </p>
+          </div>
+
+          <ul class="fonctions apparait retard-1">
+            <li>Deroule sequentiel avec minuteur par sequence</li>
+            <li>Lecture des enregistrements en langue locale</li>
+            <li>Liste de presence en un geste par parent</li>
+            <li>Controle de fidelite auto-renseigne</li>
+            <li>Signature du facilitateur</li>
+            <li>Certificats selon la regle du guide</li>
+          </ul>
+
+          <div class="galerie">
+            <figure class="apparait">
+              <img
+                src="captures/01-accueil.webp"
+                width="540"
+                height="1200"
+                loading="lazy"
+                alt="Ecran d'accueil : module 8, Discipline positive, 120 minutes annoncees, 9 sequences, fonctionne sans reseau."
+              />
+              <figcaption>Le module, avant de commencer</figcaption>
+            </figure>
+            <figure class="apparait retard-1">
+              <img
+                src="captures/04-liste-presence.webp"
+                width="540"
+                height="1200"
+                loading="lazy"
+                alt="Liste de presence affichant « Parent 1 — Dschang » et « Parent 2 — Dschang », sans aucun nom."
+              />
+              <figcaption>Aucun nom affiche : aucun nom n'est stocke</figcaption>
+            </figure>
+            <figure class="apparait retard-2">
+              <img
+                src="captures/06-sequence-texte-reel.webp"
+                width="540"
+                height="1200"
+                loading="lazy"
+                alt="Sequence 1 sur 9, minuteur a 9 minutes 57, texte officiel du guide affiche."
+              />
+              <figcaption>Le texte officiel, minute par minute</figcaption>
+            </figure>
+            <figure class="apparait retard-3">
+              <img
+                src="captures/demo-03-certificats.webp"
+                width="540"
+                height="1200"
+                loading="lazy"
+                alt="Fin de seance : 89 % des sequences realisees, un certificat delivre, un refuse."
+              />
+              <figcaption>Un certificat delivre, un refuse</figcaption>
+            </figure>
+          </div>
+
+          <div class="colonnes texte-image" style="margin-top: clamp(48px, 6vw, 76px)">
+            <div class="pile apparait">
+              <h3>La fidelite se mesure, elle ne se declare pas</h3>
+              <p style="color: var(--texte-doux)">
+                Le guide demande au facilitateur de signer un controle de fidelite a
+                chaque seance. Sur papier, il est rempli apres coup, de memoire, et
+                souvent avec indulgence. Ici, le releve s'ecrit tout seul a partir du
+                deroule reel : une sequence quittee vers l'avant est consignee comme
+                realisee, avec sa duree mesuree. Personne ne saisit ce chiffre.
+              </p>
+              <p style="color: var(--texte-doux)">
+                C'est l'indicateur que le programme national n'a pas aujourd'hui.
+              </p>
+            </div>
+            <figure class="capture-large apparait retard-1" style="margin: 0">
+              <img
+                src="captures/demo-02-fidelite.webp"
+                width="540"
+                height="1200"
+                loading="lazy"
+                alt="Ecran de fin de seance : 89 % des sequences du module realisees, 2 parents presents, avec la mention « Ces chiffres viennent du deroule de la seance. Personne ne les a saisis. »"
+              />
+              <figcaption>89 % : une sequence a ete passee, l'indicateur le voit.</figcaption>
+            </figure>
+          </div>
+
+          <div class="apparait" style="margin-top: clamp(48px, 6vw, 72px)">
+            <h3>Telecharger et essayer</h3>
+            <p class="intro-section">
+              Android 5.0 ou plus recent. Android demandera d'autoriser l'installation
+              depuis cette source : c'est normal pour une application qui n'est pas
+              encore sur le Play Store. Sur l'ecran d'accueil, le bouton « Installer le
+              jeu de demonstration » prepare deux parents pour voir la regle du
+              certificat a l'oeuvre.
+            </p>
+            <div class="telechargements">
+              <a class="apk" href="apk/tokam-terrain-arm64-v8a.apk" download>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                  <path d="M12 3v12M7 11l5 5 5-5M4 20h16" />
+                </svg>
+                <span style="font-weight: 700; font-size: 16.5px"
+                  >Telephones recents<span>arm64-v8a · 20 Mo</span></span
+                >
+              </a>
+              <a class="apk autre" href="apk/tokam-terrain-armeabi-v7a.apk" download>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                  <path d="M12 3v12M7 11l5 5 5-5M4 20h16" />
+                </svg>
+                <span style="font-weight: 700; font-size: 16.5px"
+                  >Telephones plus anciens<span>armeabi-v7a · 17 Mo</span></span
+                >
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= Voix ================= -->
+      <section class="bloc fond-doux" id="voix">
+        <div class="centre">
+          <div class="apparait">
+            <span class="etiquette actif"><span class="point"></span> Demonstration en ligne</span>
+            <p class="eyebrow">Deuxieme volet</p>
+            <h2 class="titre-section">TOKAM Voix — le moteur de recuperation</h2>
+            <p class="intro-section">
+              Le parent rural, peu ou non lettre, sans smartphone. Il appelle, pose sa
+              question dans sa langue, et entend une reponse humaine. Le moteur
+              comprend la demande et selectionne le bon segment enregistre — il ne
+              compose rien. Chaque reponse cite son module et sa sequence d'origine :
+              le choix de la machine est verifiable.
+            </p>
+          </div>
+
+          <figure class="capture-large apparait retard-1" style="margin: 36px 0 0">
+            <img
+              src="captures/voix-reponse.webp"
+              width="900"
+              height="1500"
+              loading="lazy"
+              alt="La demonstration web : la question « Est-ce que je peux frapper mon enfant quand il desobeit ? » retrouve le segment m08-s02-science-fr a 100 %, avec son module, sa sequence et les mots retenus."
+            />
+            <figcaption>La question d'un parent, le segment retrouve, et d'ou il vient.</figcaption>
+          </figure>
+
+          <div class="colonnes texte-image" style="margin-top: clamp(44px, 5vw, 64px)">
+            <div class="pile apparait">
+              <h3>Il s'arrete quand il faut s'arreter</h3>
+              <p style="color: var(--texte-doux)">
+                Hors du guide, le systeme ne devine pas : il dit qu'il ne sait pas et
+                propose un contact humain. Et lorsqu'une phrase signale une violence ou
+                un danger, la recuperation est court-circuitee avant meme de commencer —
+                pas de segment, pas de conseil, une mise en relation avec un travailleur
+                social.
+              </p>
+              <p style="color: var(--texte-doux)">
+                La detection sur-declenche volontairement. Une fausse alerte coute un
+                ecran ; une alerte manquee coute un enfant.
+              </p>
+              <div class="actions" style="margin-top: 6px">
+                <a class="bouton sombre" href="voix/">Essayer maintenant</a>
+              </div>
+            </div>
+            <figure class="capture-large apparait retard-1" style="margin: 0">
+              <img
+                src="captures/voix-alerte.webp"
+                width="820"
+                height="700"
+                loading="lazy"
+                alt="Reponse a « Mon mari me bat tous les soirs » : mise en relation avec un travailleur social, sans aucun conseil automatique."
+              />
+              <figcaption>Un signalement de violence n'obtient jamais une reponse automatique.</figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= Handicap ================= -->
+      <section class="bloc separateur" id="handicap">
+        <div class="centre">
+          <div class="apparait">
+            <p class="eyebrow">Critere 7</p>
+            <h2 class="titre-section">Le handicap traite par construction, pas par rustine</h2>
+            <p class="intro-section">
+              L'architecture couvre nativement les types de handicap listes par le
+              formulaire. Ce n'est pas une option ajoutee : c'est la consequence d'avoir
+              concu pour le canal vocal et pour l'illettrisme des le depart.
+            </p>
+          </div>
+
+          <div class="cartes">
+            <article class="carte apparait">
+              <span class="icone" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1">
+                  <path d="M11 5L6 9H2v6h4l5 4V5z" /><path d="M15.5 8.5a5 5 0 010 7" /><path d="M19 5a10 10 0 010 14" />
+                </svg>
+              </span>
+              <h3>Deficience visuelle, cecite</h3>
+              <p>Le canal Voix est audio integral, sans aucune interface visuelle.</p>
+            </article>
+            <article class="carte apparait retard-1">
+              <span class="icone" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1">
+                  <rect x="3" y="4" width="18" height="14" rx="2" /><path d="M7 20h10M8 9h8M8 13h5" />
+                </svg>
+              </span>
+              <h3>Surdite</h3>
+              <p>
+                Terrain est visuel : boite a images, pictogrammes, textes courts, seances
+                animees en presentiel.
+              </p>
+            </article>
+            <article class="carte apparait retard-2">
+              <span class="icone" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1">
+                  <circle cx="12" cy="12" r="9" /><path d="M12 8v5M12 16h.01" />
+                </svg>
+              </span>
+              <h3>Illettrisme, handicap intellectuel</h3>
+              <p>
+                Icones, audio sur chaque libelle, une seule action par ecran, texte de
+                18 px minimum et cibles tactiles de 64 px.
+              </p>
+            </article>
+            <article class="carte apparait">
+              <span class="icone" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1">
+                  <path d="M3 21h18M6 21V9l6-5 6 5v12" /><path d="M10 21v-6h4v6" />
+                </svg>
+              </span>
+              <h3>Handicap moteur, eloignement</h3>
+              <p>
+                La seance vient au village ; le canal Voix ne demande aucun deplacement.
+              </p>
+            </article>
+            <article class="carte apparait retard-1">
+              <span class="icone" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1">
+                  <rect x="4" y="2" width="16" height="20" rx="3" /><path d="M8 7h2M14 7h2M8 12h2M14 12h2M8 17h8" />
+                </svg>
+              </span>
+              <h3>Trouble de la parole</h3>
+              <p>Navigation par touches (DTMF), sans obligation de parler.</p>
+            </article>
+            <article class="carte apparait retard-2">
+              <span class="icone" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1">
+                  <path d="M12 3l8 4v6c0 4.5-3.2 7.5-8 8.5C7.2 20.5 4 17.5 4 13V7z" /><path d="M9 12l2 2 4-4" />
+                </svg>
+              </span>
+              <h3>Protection de l'enfance</h3>
+              <p>
+                Aucune donnee identifiant un enfant. Le parent est un numero hache, une
+                commune et une langue — rien d'autre.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= Etat ================= -->
+      <section class="bloc fond-doux" id="etat">
+        <div class="centre">
+          <div class="apparait">
+            <p class="eyebrow">Etat reel au 14 aout 2026</p>
+            <h2 class="titre-section">Ce qui marche, et ce qui manque encore</h2>
+            <p class="intro-section">
+              Un prototype qui surpromet se voit tout de suite. Voici l'etat exact, sans
+              arrondi.
+            </p>
+          </div>
+
+          <div class="tableau apparait retard-1">
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">Element</th>
+                  <th scope="col">Etat</th>
+                  <th scope="col">Precision</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>TOKAM Terrain</td>
+                  <td><span class="etat ok">Fonctionnel</span></td>
+                  <td>
+                    Module 8 de bout en bout, hors-ligne, teste sur appareil reel. APK de
+                    17 a 20 Mo, Android 5.0 minimum.
+                  </td>
+                </tr>
+                <tr>
+                  <td>TOKAM Voix</td>
+                  <td><span class="etat ok">Fonctionnel</span></td>
+                  <td>
+                    Moteur de recuperation, refus hors sujet, detection d'alerte. Index
+                    embarque, aucun appel reseau.
+                  </td>
+                </tr>
+                <tr>
+                  <td>Corpus audio</td>
+                  <td><span class="etat attente">A enregistrer</span></td>
+                  <td>
+                    27 segments identifies et prets a poser devant un locuteur. Le bouton
+                    « Ecouter » trouve le bon segment et annonce franchement que la voix
+                    reste a enregistrer.
+                  </td>
+                </tr>
+                <tr>
+                  <td>Contact d'alerte</td>
+                  <td><span class="etat attente">A obtenir</span></td>
+                  <td>
+                    Le numero du travailleur social de garde doit venir de la delegation
+                    regionale.
+                  </td>
+                </tr>
+                <tr>
+                  <td>Studio, Pilotage</td>
+                  <td><span class="etat non">Maquette</span></td>
+                  <td>
+                    Collecte du corpus et tableau de bord institutionnel : concus, non
+                    developpes. Coupes volontairement pour livrer deux briques solides
+                    plutot que quatre fragiles.
+                  </td>
+                </tr>
+                <tr>
+                  <td>SVI telecom</td>
+                  <td><span class="etat non">Bloque</span></td>
+                  <td>
+                    Depend d'un code court operateur. C'est precisement notre demande aux
+                    organisateurs.
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= Demande ================= -->
+      <section class="bloc demande">
+        <div class="centre pile apparait" style="gap: 18px">
+          <p class="eyebrow" style="color: #7a5200">Ce que nous demandons</p>
+          <h2>Un code court aupres de MTN et Orange Cameroun.</h2>
+          <p>
+            C'est la seule chose que nous ne pouvons pas obtenir seuls, et c'est ce qui
+            ouvre le canal vocal aux parents qui n'ont ni smartphone ni data. Tout le
+            reste — le corpus, les langues, le deploiement — tient avec un micro, des
+            locuteurs et un VPS.
+          </p>
+        </div>
+      </section>
+    </main>
+
+    <!-- ================= Pied ================= -->
+    <footer>
+      <div class="centre">
+        <div class="pied-grille">
+          <div>
+            <a class="marque" href="#" style="color: var(--papier)">
+              <svg viewBox="0 0 128 104" aria-hidden="true">
+                <path
+                  d="M23 6H71a17 17 0 0117 17v24a17 17 0 01-17 17H46L26 84l4-20h-7A17 17 0 016 47V23A17 17 0 0123 6z"
+                  fill="#FDFCFA"
+                />
+                <path
+                  d="M79 44h28a15 15 0 0115 15v12a15 15 0 01-15 15h-3v13l-12-13H79a15 15 0 01-15-15V59a15 15 0 0115-15z"
+                  fill="#F2A516"
+                  stroke="#12233A"
+                  stroke-width="7"
+                  stroke-linejoin="round"
+                />
+              </svg>
+              TOKAM
+            </a>
+            <p style="margin-top: 16px; max-width: 44ch">
+              Prototype fonctionnel presente au Concours d'innovation « Parentalite
+              positive », UNICEF Cameroun et MINPROFF. Region d'intervention declaree :
+              Ouest, departement de la Menoua.
+            </p>
+          </div>
+
+          <div>
+            <h4>Le produit</h4>
+            <ul class="pied-liens">
+              <li><a href="#terrain">TOKAM Terrain</a></li>
+              <li><a href="#voix">TOKAM Voix</a></li>
+              <li><a href="voix/">Demonstration en ligne</a></li>
+              <li><a href="apk/tokam-terrain-arm64-v8a.apk" download>Telecharger l'APK</a></li>
+            </ul>
+          </div>
+
+          <div>
+            <h4>Le projet</h4>
+            <ul class="pied-liens">
+              <li><a href="#probleme">Le probleme</a></li>
+              <li><a href="#principe">Le principe fondateur</a></li>
+              <li><a href="#handicap">Accessibilite et handicap</a></li>
+              <li><a href="#etat">Etat du prototype</a></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="bas-pied">
+          <span>
+            Contenu pedagogique : <em>Guide du programme de parentalite positive —
+            Guide du facilitateur</em>, MINPROFF avec l'appui de l'UNICEF.
+          </span>
+          <span>Realise par <a href="https://unitechs.dev" rel="noopener">unitechs.dev</a></span>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      (() => {
+        const reduit = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+        /* --- Menu mobile --- */
+        const burger = document.getElementById('burger');
+        const nav = document.getElementById('nav');
+        burger.addEventListener('click', () => {
+          const ouvert = nav.classList.toggle('ouvert');
+          burger.setAttribute('aria-expanded', String(ouvert));
+          burger.setAttribute('aria-label', ouvert ? 'Fermer le menu' : 'Ouvrir le menu');
+        });
+        nav.addEventListener('click', (e) => {
+          if (e.target.tagName === 'A') {
+            nav.classList.remove('ouvert');
+            burger.setAttribute('aria-expanded', 'false');
+          }
+        });
+
+        /* --- Ombre de l'entete au defilement --- */
+        const entete = document.getElementById('entete');
+        const surveillerDefilement = () => {
+          entete.classList.toggle('defile', window.scrollY > 12);
+        };
+        surveillerDefilement();
+        window.addEventListener('scroll', surveillerDefilement, { passive: true });
+
+        /* --- Apparitions au defilement --- */
+        const aReveler = document.querySelectorAll('.apparait');
+        if (reduit || !('IntersectionObserver' in window)) {
+          aReveler.forEach((el) => el.classList.add('vu'));
+        } else {
+          const observateur = new IntersectionObserver(
+            (entrees) => {
+              entrees.forEach((entree) => {
+                if (entree.isIntersecting) {
+                  entree.target.classList.add('vu');
+                  observateur.unobserve(entree.target);
+                }
+              });
+            },
+            { rootMargin: '0px 0px -8% 0px', threshold: 0.08 },
+          );
+          aReveler.forEach((el) => observateur.observe(el));
+        }
+
+        /* --- Barres de chiffres : elles se remplissent quand on les voit --- */
+        const graphique = document.getElementById('graphique');
+        const remplir = () => {
+          graphique.querySelectorAll('.remplissage').forEach((barre) => {
+            barre.style.width = barre.dataset.largeur + '%';
+          });
+        };
+        if (reduit || !('IntersectionObserver' in window)) {
+          remplir();
+        } else {
+          const obsBarres = new IntersectionObserver(
+            (entrees) => {
+              if (entrees.some((e) => e.isIntersecting)) {
+                remplir();
+                obsBarres.disconnect();
+              }
+            },
+            { threshold: 0.35 },
+          );
+          obsBarres.observe(graphique);
+        }
+
+        /* --- Lien de navigation actif --- */
+        const liens = [...nav.querySelectorAll('a[href^="#"]')];
+        const sections = liens
+          .map((lien) => document.querySelector(lien.getAttribute('href')))
+          .filter(Boolean);
+
+        if ('IntersectionObserver' in window && sections.length) {
+          const obsSections = new IntersectionObserver(
+            (entrees) => {
+              entrees.forEach((entree) => {
+                if (!entree.isIntersecting) return;
+                liens.forEach((lien) => {
+                  const actif = lien.getAttribute('href') === '#' + entree.target.id;
+                  if (actif) lien.setAttribute('aria-current', 'true');
+                  else lien.removeAttribute('aria-current');
+                });
+              });
+            },
+            { rootMargin: '-45% 0px -50% 0px' },
+          );
+          sections.forEach((section) => obsSections.observe(section));
+        }
+      })();
+    </script>
+  </body>
+</html>

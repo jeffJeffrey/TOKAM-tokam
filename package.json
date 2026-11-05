@@ -1,0 +1,40 @@
+{
+  "name": "tokam",
+  "private": true,
+  "version": "0.1.0",
+  "description": "TOKAM — mise a l'echelle du programme national de parentalite positive (MINPROFF / UNICEF Cameroun)",
+  "type": "module",
+  "packageManager": "pnpm@10.30.3",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "pnpm -r build",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "typecheck": "tsc -b --pretty",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "corpus": "pnpm build && tsx scripts/generer-corpus.ts",
+    "verifier": "pnpm typecheck && pnpm lint && pnpm test",
+    "terrain:contenu": "tsx scripts/synchroniser-contenu-terrain.ts",
+    "terrain:test": "cd apps/terrain && flutter test",
+    "terrain:analyze": "cd apps/terrain && flutter analyze",
+    "voix:index": "pnpm build && tsx scripts/generer-index-voix.ts",
+    "voix:autonome": "pnpm --filter @tokam/demo-voix build && tsx scripts/generer-page-autonome.ts"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.18.0",
+    "@tokam/contenu": "workspace:*",
+    "@tokam/core": "workspace:*",
+    "@types/node": "^26.2.0",
+    "eslint": "^9.18.0",
+    "eslint-config-prettier": "^10.0.1",
+    "prettier": "^3.4.2",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.3",
+    "typescript-eslint": "^8.21.0",
+    "vitest": "^3.0.4"
+  }
+}

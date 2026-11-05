@@ -1,0 +1,35 @@
+node_modules/
+dist/
+*.tsbuildinfo
+coverage/
+.DS_Store
+.env
+.env.*
+!.env.example
+
+# Flutter (apps/terrain, a partir de la session 2)
+.dart_tool/
+.flutter-plugins*
+build/
+*.apk
+*.aab
+
+# Corpus audio : les fichiers media ne vont pas dans git.
+corpus/audio/
+*.wav
+*.opus
+*.mp3
+
+# Asset synchronise depuis packages/contenu par `pnpm terrain:contenu`
+apps/terrain/assets/contenu/
+*.g.dart
+
+# Le guide MINPROFF est un document public, pas un artefact du depot.
+docs/Guide*.pdf
+apps/demo-voix/demo-voix.js
+apps/demo-voix/tokam-demo-voix-autonome.html
+apps/demo-voix/artefact.html
+
+# Sortie de deploiement Vercel
+deploiement/site/
+deploiement/.vercel/

@@ -1,0 +1,17 @@
+{
+  "name": "@tokam/demo-voix",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Demo web du moteur de recuperation audio. Page unique, index embarque, aucun serveur.",
+  "scripts": {
+    "build": "pnpm --filter @tokam/core build && esbuild src/main.ts --bundle --format=esm --minify --outfile=demo-voix.js",
+    "servir": "python3 -m http.server 8080"
+  },
+  "dependencies": {
+    "@tokam/core": "workspace:*"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.0"
+  }
+}

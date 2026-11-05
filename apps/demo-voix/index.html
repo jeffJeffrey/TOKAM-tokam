@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>TOKAM Voix</title>
+    <style>
+      /* Jetons repris de brand/tokens.css */
+      :root {
+        --indigo: #1f3a5f;
+        --encre: #12233a;
+        --safran: #f2a516;
+        --feuille: #2e7d5b;
+        --brique: #c2452d;
+        --papier: #fdfcfa;
+        --trame: #e7e3db;
+        --tap: 64px;
+        --radius: 16px;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        background: var(--papier);
+        color: var(--encre);
+        font: 18px/1.55 'Noto Sans', system-ui, sans-serif;
+      }
+      header.bandeau {
+        background: var(--indigo);
+        color: var(--papier);
+        padding: 24px 20px;
+      }
+      .contenu { max-width: 760px; margin: 0 auto; padding: 0 20px 64px; }
+      header.bandeau .contenu { padding-bottom: 0; }
+      .marque { display: flex; align-items: center; gap: 14px; }
+      .marque svg { width: 52px; height: 42px; flex: none; }
+      h1 { font-size: 28px; margin: 0; }
+      .principe {
+        margin: 12px 0 0;
+        font-size: 17px;
+        opacity: 0.92;
+        max-width: 60ch;
+      }
+      form { margin: 32px 0 8px; }
+      label { display: block; font-weight: 700; margin-bottom: 8px; }
+      .ligne { display: flex; gap: 12px; flex-wrap: wrap; }
+      input[type='text'], select {
+        font: inherit;
+        padding: 0 16px;
+        height: var(--tap);
+        border: 3px solid var(--indigo);
+        border-radius: var(--radius);
+        background: #fff;
+        color: inherit;
+      }
+      input[type='text'] { flex: 1 1 320px; }
+      button {
+        font: inherit;
+        font-weight: 700;
+        cursor: pointer;
+        border-radius: var(--radius);
+      }
+      form button {
+        height: var(--tap);
+        padding: 0 28px;
+        border: none;
+        background: var(--indigo);
+        color: var(--papier);
+      }
+      #questions-types {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin: 20px 0 8px;
+      }
+      #questions-types button {
+        min-height: 48px;
+        padding: 10px 16px;
+        border: 2px solid var(--trame);
+        background: #fff;
+        text-align: left;
+        font-weight: 400;
+      }
+      #questions-types button:hover { border-color: var(--indigo); }
+      #etat-corpus {
+        font-size: 16px;
+        color: #5a6572;
+        border-left: 4px solid var(--safran);
+        padding-left: 12px;
+        margin: 24px 0;
+      }
+      .resultat {
+        border: 3px solid var(--trame);
+        border-radius: var(--radius);
+        padding: 20px;
+        margin-top: 16px;
+        background: #fff;
+      }
+      .resultat.principal { border-color: var(--feuille); }
+      .resultat.inconnu { border-color: var(--brique); }
+      .resultat.alerte {
+        border-color: var(--brique);
+        border-width: 5px;
+        background: #fdf0ed;
+      }
+      .resultat.alerte h3 { color: var(--brique); }
+      .resultat header {
+        display: flex;
+        justify-content: space-between;
+        gap: 12px;
+        font-size: 15px;
+      }
+      .segment { font-family: 'Noto Sans Mono', ui-monospace, monospace; color: #5a6572; }
+      .score { font-weight: 800; color: var(--feuille); }
+      .resultat h3 { margin: 10px 0 4px; font-size: 22px; }
+      .origine { margin: 0 0 14px; color: #5a6572; font-size: 16px; }
+      blockquote {
+        margin: 14px 0 0;
+        padding-left: 16px;
+        border-left: 4px solid var(--trame);
+        color: #303c4b;
+      }
+      .mots { font-size: 15px; color: #5a6572; }
+      .manquant {
+        background: #fdf3e6;
+        border: 2px dashed var(--safran);
+        border-radius: 10px;
+        padding: 12px 14px;
+        font-size: 16px;
+      }
+      .contact { font-size: 16px; }
+      audio { width: 100%; margin: 8px 0; }
+      .titre-autres { margin: 28px 0 0; font-size: 17px; color: #5a6572; }
+      #telechargement {
+        margin-top: 56px;
+        border-top: 3px solid var(--trame);
+        padding-top: 32px;
+      }
+      #telechargement h2 { font-size: 24px; margin: 0 0 12px; }
+      .telecharger {
+        display: block;
+        flex: 1 1 260px;
+        padding: 18px 22px;
+        border-radius: var(--radius);
+        background: var(--feuille);
+        color: var(--papier);
+        text-decoration: none;
+        font-weight: 700;
+        min-height: var(--tap);
+      }
+      .telecharger span {
+        display: block;
+        font-weight: 400;
+        font-size: 15px;
+        opacity: 0.9;
+        margin-top: 4px;
+      }
+      .telecharger.secondaire { background: var(--indigo); }
+      .telecharger:hover { filter: brightness(1.08); }
+      .telecharger:focus-visible { outline: 3px solid var(--safran); outline-offset: 3px; }
+      .note { font-size: 16px; color: #5a6572; }
+      footer { font-size: 15px; color: #5a6572; margin-top: 48px; }
+    </style>
+  </head>
+  <body>
+    <header class="bandeau">
+      <div class="contenu">
+        <div class="marque">
+          <svg viewBox="0 0 128 104" role="img" aria-label="TOKAM">
+            <path
+              d="M23 6 H71 A17 17 0 0 1 88 23 V47 A17 17 0 0 1 71 64 H46 L26 84 L30 64 H23 A17 17 0 0 1 6 47 V23 A17 17 0 0 1 23 6 Z"
+              fill="#FDFCFA"
+            />
+            <path
+              d="M79 44 H107 A15 15 0 0 1 122 59 V71 A15 15 0 0 1 107 86 H104 L104 99 L92 86 H79 A15 15 0 0 1 64 71 V59 A15 15 0 0 1 79 44 Z"
+              fill="#F2A516"
+              stroke="#1F3A5F"
+              stroke-width="7"
+              stroke-linejoin="round"
+            />
+          </svg>
+          <h1>Moteur de recuperation audio</h1>
+        </div>
+        <p class="principe">
+          Posez une question de parent. Le systeme ne compose pas de reponse : il
+          retrouve l'enregistrement d'un locuteur natif, valide par le MINPROFF, et
+          vous dit de quel module et de quelle sequence il vient. Hors du guide, il
+          repond qu'il ne sait pas.
+        </p>
+      </div>
+    </header>
+
+    <main class="contenu">
+      <form id="formulaire">
+        <label for="question">Votre question</label>
+        <div class="ligne">
+          <input
+            type="text"
+            id="question"
+            autocomplete="off"
+            placeholder="Ex. : est-ce que je peux frapper mon enfant ?"
+          />
+          <select id="langue" aria-label="Langue de la reponse">
+            <option value="fr">Francais</option>
+            <option value="pcm">Pidgin camerounais</option>
+            <option value="ybb">Yemba</option>
+          </select>
+          <button type="submit">Chercher</button>
+        </div>
+      </form>
+
+      <div id="questions-types"></div>
+      <p id="etat-corpus"></p>
+      <div id="reponse"></div>
+
+
+      <p style="margin-top:40px"><a class="telecharger" href="../#terrain">Voir l'application de terrain et la telecharger<span>TOKAM Terrain — Android, hors-ligne</span></a></p>
+
+      <footer>
+        Prototype du concours d'innovation « Parentalite positive » — UNICEF Cameroun
+        et MINPROFF. Contenu : Guide du programme de parentalite positive, module 8.
+        Aucune synthese vocale, aucun appel reseau : l'index voyage avec la page.
+      </footer>
+    </main>
+
+    <script type="module" src="demo-voix.js"></script>
+  </body>
+</html>
