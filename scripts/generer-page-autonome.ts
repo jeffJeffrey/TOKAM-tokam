@@ -1,64 +1,53 @@
 /**
- * Inlines the demo into a single self-contained HTML file.
+ * Folds TOKAM Voix into ONE self-contained HTML file (~7 MB): page, styles,
+ * bundle, retrieval index and every human recording (MP3, as data URIs).
  *
- * The deployed version fetches `demo-voix.js` and `index-corpus.json` as
- * separate files, which needs a web server. This variant folds both into the
- * page so it can be opened from a USB stick, sent as an attachment, or hosted
- * anywhere that serves one file — useful the day the venue has no network and
- * the VPS is unreachable.
+ * The emergency copy for the pitch: opens from a USB stick or as an e-mail
+ * attachment, with no server and no network. The on-device models are not
+ * inside (190 MB): understanding falls back to keywords, which the page states.
  *
- *   pnpm voix:autonome
+ *   pnpm --filter @tokam/demo-voix build && tsx scripts/generer-page-autonome.ts
  */
 import { readFileSync, writeFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import type { IndexVoix } from '../apps/demo-voix/src/index-voix.js';
 
 const racine = resolve(dirname(fileURLToPath(import.meta.url)), '..');
-const dossier = resolve(racine, 'apps/demo-voix');
+const dist = resolve(racine, 'apps/demo-voix/dist');
+const lire = (f: string) => readFileSync(resolve(dist, f), 'utf8');
 
-// The download block points at APK files that only exist on the deployed site;
-// the standalone page is a single file, so it must not offer dead links.
-const html = readFileSync(resolve(dossier, 'index.html'), 'utf8').replace(
-  /<!-- DEBUT TELECHARGEMENT -->[\s\S]*?<!-- FIN TELECHARGEMENT -->/,
-  () => '',
-);
-const script = readFileSync(resolve(dossier, 'demo-voix.js'), 'utf8');
-const corpus = readFileSync(resolve(dossier, 'index-corpus.json'), 'utf8');
-
-// The bundle fetches the index; here it is already in the page. Swapping the
-// fetch for a resolved promise keeps a single code path in main.ts.
-// Replacements go through a function on purpose: a bundle is full of `$`, and
-// `String.replace` would read `$&` or `` $` `` in a replacement *string* as
-// substitution patterns and quietly corrupt the output.
-const scriptEmbarque = script.replace(
-  /fetch\("index-corpus\.json"\)/,
-  () => 'Promise.resolve({json:()=>Promise.resolve(window.__CORPUS_TOKAM__)})',
-);
-
-if (scriptEmbarque === script) {
-  throw new Error(
-    "L'appel a fetch('index-corpus.json') n'a pas ete trouve dans le bundle : " +
-      'la page autonome ne chargerait aucun corpus. Verifier main.ts.',
-  );
+const index = JSON.parse(lire('index-voix.json')) as IndexVoix;
+for (const fichier of Object.values(index.audio)) {
+  if (fichier.mp3 !== null) {
+    fichier.mp3 = `data:audio/mpeg;base64,${readFileSync(resolve(dist, fichier.mp3)).toString('base64')}`;
+  }
+  fichier.opus = null;
 }
 
-const page = html.replace(
-  '<script type="module" src="demo-voix.js"></script>',
-  () =>
-    `<script>window.__CORPUS_TOKAM__ = ${corpus};</script>\n    <script type="module">${scriptEmbarque}</script>`,
-);
+// The bundle fetches index-voix.json and config.json: answer both from memory.
+const amorce = `<script>
+  window.__INDEX_TOKAM__ = ${JSON.stringify(index)};
+  const fetchReseau = window.fetch.bind(window);
+  window.fetch = (entree, options) => {
+    const url = String(entree instanceof Request ? entree.url : entree);
+    if (url.endsWith('index-voix.json')) return Promise.resolve(new Response(JSON.stringify(window.__INDEX_TOKAM__)));
+    if (url.endsWith('config.json')) return Promise.resolve(new Response('{"evenementsUrl":null}'));
+    return fetchReseau(entree, options);
+  };
+</script>`;
 
-const destination = resolve(dossier, 'tokam-demo-voix-autonome.html');
+let page = lire('index.html');
+for (const css of ['styles.css', 'telephone.css', 'scenes.css']) {
+  page = page.replace(`<link rel="stylesheet" href="${css}" />`, () => `<style>${lire(css)}</style>`);
+}
+page = page
+  .replace('<link rel="manifest" href="manifest.webmanifest" />', '')
+  .replace('<link rel="icon" href="icone.svg" type="image/svg+xml" />', () => `<link rel="icon" href="data:image/svg+xml;base64,${Buffer.from(lire('icone.svg')).toString('base64')}" />`)
+  .replace('<script type="module" src="demo-voix.js"></script>', () => `${amorce}\n<script type="module">${lire('demo-voix.js')}</script>`);
+
+if (!page.includes('__INDEX_TOKAM__')) throw new Error('Insertion du script impossible : index.html a change.');
+
+const destination = resolve(racine, 'apps/demo-voix/tokam-voix-autonome.html');
 writeFileSync(destination, page, 'utf8');
-
-// Same page, stripped of the document skeleton, for publishing as an artifact.
-const corps = page
-  .replace(/^[\s\S]*?<head>/, '')
-  .replace('</head>', '')
-  .replace(/<body>|<\/body>|<\/html>/g, '')
-  .replace(/<meta[^>]*>/g, '')
-  .trim();
-writeFileSync(resolve(dossier, 'artefact.html'), corps, 'utf8');
-
-console.log(`Page autonome : ${destination}`);
-console.log(`Taille : ${Math.round(page.length / 1024)} Ko`);
+console.log(`Page autonome : ${destination} (${(page.length / 1e6).toFixed(1)} Mo)`);

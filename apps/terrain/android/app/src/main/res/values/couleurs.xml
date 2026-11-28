@@ -2,4 +2,5 @@
 <resources>
     <!-- Jeton de marque, voir brand/tokens.css -->
     <color name="tokam_indigo">#1F3A5F</color>
+    <color name="tokam_papier">#FDFCFA</color>
 </resources>

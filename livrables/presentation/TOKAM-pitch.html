@@ -1,0 +1,1168 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TOKAM — Pitch</title>
+<style>
+@font-face{font-family:'Archivo';font-weight:700;src:url(assets/polices/Archivo-700.woff2) format('woff2')}
+@font-face{font-family:'Archivo';font-weight:800;src:url(assets/polices/Archivo-800.woff2) format('woff2')}
+@font-face{font-family:'Noto Sans';font-weight:400;src:url(assets/polices/NotoSans-400.woff2) format('woff2')}
+@font-face{font-family:'Noto Sans';font-weight:700;src:url(assets/polices/NotoSans-700.woff2) format('woff2')}
+:root{
+  --indigo:#1F3A5F;--encre:#12233A;--safran:#F2A516;--feuille:#2E7D5B;--brique:#C2452D;
+  --papier:#FDFCFA;--trame:#E7E3DB;--muted:#44546A;--nuit:#0B1524;--ciel:#C9D6E6;
+  --ease:cubic-bezier(.2,.8,.2,1);--k:1;
+}
+*{box-sizing:border-box;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+html,body{margin:0;height:100%;background:var(--nuit);overflow:hidden}
+body{font-family:'Noto Sans',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+#deck{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform:translate(-50%,-50%) scale(var(--k));transform-origin:center}
+
+/* ---------- Slide de base ---------- */
+.slide{position:absolute;inset:0;padding:96px 120px 120px;overflow:hidden;opacity:0;visibility:hidden;
+  transition:opacity .55s var(--ease),visibility 0s .55s;font:400 32px/1.4 'Noto Sans';color:var(--encre);background:var(--papier)}
+.slide.on{opacity:1;visibility:visible;transition:opacity .55s var(--ease)}
+.slide.light{background:var(--papier)}
+.slide.light::before{content:"";position:absolute;right:-220px;top:-260px;width:720px;height:620px;border-radius:120px;background:var(--trame);opacity:.55;transform:rotate(-8deg);z-index:0}
+.slide.dark{color:var(--papier);background:radial-gradient(1100px 760px at 88% -12%,#2C5182 0%,rgba(44,81,130,0) 62%),radial-gradient(900px 700px at -10% 110%,#1B3354 0%,rgba(27,51,84,0) 60%),linear-gradient(160deg,#1F3A5F 0%,#12233A 70%)}
+.slide > *{position:relative;z-index:1}
+.notes{display:none}
+
+.kick{font:700 24px/1 'Archivo';letter-spacing:.16em;text-transform:uppercase;color:var(--indigo);display:flex;align-items:center;gap:16px;margin-bottom:28px}
+.kick::before{content:"";width:44px;height:8px;border-radius:4px;background:var(--safran)}
+.dark .kick{color:var(--safran)}
+h1,h2,h3{font-family:'Archivo';font-weight:800;margin:0;letter-spacing:-.02em}
+h2{font-size:80px;line-height:1.02}
+h2 .hl{color:var(--indigo);background:linear-gradient(transparent 62%,rgba(242,165,22,.55) 62%)}
+.dark h2 .hl{color:var(--safran);background:none}
+p{margin:0}
+.lead{font-size:36px;line-height:1.35;color:var(--muted)}
+.dark .lead{color:var(--ciel)}
+.src{font-size:24px;color:var(--muted)}
+.dark .src{color:#A9BCD3}
+.safran{color:var(--safran)}
+.ico{width:1em;height:1em;stroke:currentColor;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+
+/* pied de slide */
+.foot{position:absolute;left:120px;right:120px;bottom:40px;display:flex;align-items:center;justify-content:space-between;font:700 24px/1 'Archivo';color:var(--muted);z-index:2}
+.dark .foot{color:#A9BCD3}
+.foot .b{display:flex;align-items:center;gap:12px;letter-spacing:.08em}
+.foot .b img{height:34px}
+.foot .n{font-variant-numeric:tabular-nums;letter-spacing:.06em}
+
+/* ---------- Animations d'entree ---------- */
+.a{opacity:0;transform:translateY(30px)}
+.on .a{animation:rise .9s var(--ease) forwards;animation-delay:calc(var(--d,0) * 110ms + 120ms)}
+.a.zoom{transform:scale(.92)}
+.a.left{transform:translateX(-40px)}
+.a.right{transform:translateX(40px)}
+@keyframes rise{to{opacity:1;transform:none}}
+.f{opacity:0;transform:translateY(24px);transition:opacity .6s var(--ease),transform .6s var(--ease)}
+.f.vis{opacity:1;transform:none}
+
+/* ---------- Composants ---------- */
+.chip{display:inline-flex;align-items:center;gap:12px;padding:12px 22px;border-radius:999px;font:700 26px/1 'Noto Sans';background:var(--trame);color:var(--encre)}
+.dark .chip{background:rgba(253,252,250,.1);color:var(--papier);border:2px solid rgba(253,252,250,.18)}
+.chip.s{background:var(--safran);color:var(--encre);border:none}
+.chip.g{background:var(--feuille);color:#fff}
+.card{background:#fff;border:3px solid var(--trame);border-radius:28px;padding:32px}
+.dark .card{background:rgba(253,252,250,.06);border-color:rgba(253,252,250,.16)}
+.num{font-variant-numeric:tabular-nums}
+
+.browser{border-radius:20px;overflow:hidden;background:#fff;box-shadow:0 30px 80px rgba(11,21,36,.35),0 0 0 2px rgba(18,35,58,.12)}
+.browser .bar{height:48px;display:flex;align-items:center;gap:10px;padding:0 18px;background:#EDEAE4}
+.browser .bar i{width:14px;height:14px;border-radius:50%;background:#C9C3B8}
+.browser .bar span{margin-left:14px;font:400 24px/1 'Noto Sans';color:#44546A}
+.browser img{display:block;width:100%}
+
+.phone{width:300px;border-radius:46px;background:#0B1524;padding:12px;box-shadow:0 40px 80px rgba(11,21,36,.35),inset 0 0 0 2px #2A3A52}
+.phone img{display:block;width:100%;border-radius:34px}
+.badge-demo{position:absolute;top:-18px;right:24px;z-index:3;background:var(--safran);color:var(--encre);font:700 24px/1 'Noto Sans';padding:10px 18px;border-radius:12px}
+
+/* ---------- S1 Accroche ---------- */
+.s-hook{text-align:center}
+.s-hook .kick{justify-content:center}
+.hook-stage{position:absolute;left:0;right:0;top:220px;display:flex;flex-direction:column;align-items:center;gap:34px;transition:transform 1.1s var(--ease)}
+.play{width:200px;height:200px;border-radius:50%;border:none;background:var(--safran);cursor:pointer;display:grid;place-items:center;position:relative;box-shadow:0 20px 60px rgba(242,165,22,.35);transition:transform .3s var(--ease)}
+.play:hover{transform:scale(1.04)}
+.play svg{width:84px;height:84px;margin-left:12px;fill:var(--encre)}
+.play::before,.play::after{content:"";position:absolute;inset:0;border-radius:50%;border:4px solid var(--safran);opacity:0}
+.playing .play::before{animation:ring 2s ease-out infinite}
+.playing .play::after{animation:ring 2s ease-out 1s infinite}
+@keyframes ring{0%{transform:scale(1);opacity:.8}100%{transform:scale(1.9);opacity:0}}
+.hook-ecoute{font:800 96px/1 'Archivo';letter-spacing:-.02em}
+.wave{display:flex;align-items:center;gap:8px;height:130px}
+.wave i{display:block;width:14px;border-radius:7px;background:rgba(253,252,250,.22);transition:background .15s}
+.wave i.lit{background:var(--safran)}
+.hook-cap{font-size:26px;color:#A9BCD3}
+.hook-title{position:absolute;left:0;right:0;top:560px}
+.hook-title .brand{display:flex;align-items:center;justify-content:center;gap:36px}
+.hook-title .brand img{height:150px}
+.hook-title h1{font-size:200px;line-height:.9;letter-spacing:-.03em}
+.hook-title .tag{font:700 52px/1.2 'Archivo';margin-top:26px}
+.hook-title .tag b{color:var(--safran)}
+.hook-title .trad{font-size:28px;color:var(--ciel);margin:22px auto 0;max-width:1440px;font-style:italic}
+.s-hook.done .hook-stage{transform:translateY(-118px) scale(.62)}
+.s-hook.done .hook-ecoute{opacity:0;height:0;margin:-17px 0}
+
+/* ---------- S2 Equipe ---------- */
+.team{display:grid;grid-template-columns:760px 1fr;gap:56px;margin-top:56px}
+.porteur{background:var(--indigo);color:var(--papier);border-radius:36px;padding:48px;position:relative;overflow:hidden}
+.porteur::after{content:"";position:absolute;right:-60px;bottom:-60px;width:260px;height:220px;border-radius:60px;background:var(--safran);opacity:.18;transform:rotate(-12deg)}
+.porteur .who{display:flex;align-items:center;gap:28px}
+.mono{width:120px;height:120px;border-radius:32px 32px 32px 8px;background:var(--safran);color:var(--encre);display:grid;place-items:center;font:800 72px/1 'Archivo'}
+.porteur .nom{font:800 46px/1.1 'Archivo'}
+.porteur .role{font-size:28px;color:var(--ciel);margin-top:8px}
+.porteur ul{list-style:none;padding:0;margin:36px 0 0;display:grid;gap:18px}
+.porteur li{display:flex;gap:16px;align-items:flex-start;font-size:30px;line-height:1.3}
+.porteur li .ico{color:var(--safran);font-size:34px;margin-top:2px}
+.appuis{display:grid;gap:20px;align-content:start}
+.appui{display:grid;grid-template-columns:84px 1fr;gap:24px;align-items:center;padding:22px 28px;background:#fff;border:3px solid var(--trame);border-radius:24px}
+.appui .ic{width:84px;height:84px;border-radius:22px;background:var(--trame);display:grid;place-items:center;color:var(--indigo);font-size:44px}
+.appui b{font:800 30px/1.15 'Archivo';display:block}
+.appui span{font-size:26px;color:var(--muted);line-height:1.3;display:block;margin-top:4px}
+.team-note{font-size:26px;color:var(--muted);margin-top:6px;display:flex;gap:14px;align-items:center}
+.team-note .ico{color:var(--feuille);font-size:34px}
+
+/* ---------- S3 87 % ---------- */
+.big87{display:grid;grid-template-columns:auto 1fr;gap:64px;align-items:center;margin-top:80px}
+.big87 .v{font:800 340px/.85 'Archivo';color:var(--safran);letter-spacing:-.04em}
+.big87 .t{font:700 54px/1.18 'Archivo'}
+.big87 .src{margin-top:22px}
+.p-sub{display:flex;gap:28px;margin-top:84px}
+.p-sub .card{flex:1;display:flex;gap:24px;align-items:center;font-size:30px;line-height:1.3}
+.p-sub .card .ico{font-size:52px;color:var(--safran)}
+.p-sub .card.ok .ico{color:#7FD1A8}
+
+/* ---------- S4 Le mur ---------- */
+.chain{display:grid;grid-template-columns:repeat(4,1fr);gap:28px;margin-top:64px}
+.ch{background:#fff;border:3px solid var(--trame);border-radius:28px;padding:34px 30px;position:relative;min-height:330px}
+.ch .op{font:800 28px/1 'Archivo';color:var(--muted);letter-spacing:.04em}
+.ch .v{font:800 96px/1 'Archivo';color:var(--indigo);margin:22px 0 16px;letter-spacing:-.03em;white-space:nowrap}
+.ch .l{font-size:28px;line-height:1.3;color:var(--encre)}
+.ch.hot{background:var(--indigo);border-color:var(--indigo)}
+.ch.hot .v{color:var(--safran)}.ch.hot .l,.ch.hot .op{color:var(--papier)}
+.ch:not(:last-child)::after{content:"";position:absolute;right:-26px;top:50%;width:24px;height:24px;border-top:5px solid var(--safran);border-right:5px solid var(--safran);transform:translate(-4px,-50%) rotate(45deg);z-index:2}
+.wall{margin-top:44px;display:flex;align-items:center;gap:28px;background:var(--encre);color:var(--papier);border-radius:28px;padding:32px 44px;font:800 52px/1.15 'Archivo'}
+.wall .safran{white-space:nowrap}
+
+/* ---------- S5 L'ecart ---------- */
+.bars{margin-top:64px;display:grid;gap:40px}
+.brow{display:grid;grid-template-columns:420px 1fr;gap:36px;align-items:center}
+.brow .lab{display:flex;gap:18px;align-items:center;font:700 32px/1.2 'Noto Sans'}
+.brow .lab .ico{font-size:44px;color:var(--safran)}
+.track{position:relative;height:92px;border-radius:20px;background:rgba(253,252,250,.07)}
+.fill{position:absolute;left:0;top:0;bottom:0;width:0;border-radius:20px;background:var(--papier);transition:width 1.6s var(--ease);display:flex;align-items:center;justify-content:flex-end;padding-right:24px}
+.fill b{font:800 52px/1 'Archivo';color:var(--encre);white-space:nowrap}
+.fill.s{background:var(--safran)}
+.fill.m{background:#8FA6C2}
+.on .fill{width:var(--w)}
+.gap{position:absolute;top:0;bottom:0;left:41.9%;width:54.5%;border:4px dashed var(--safran);border-left:none;border-radius:0 20px 20px 0;display:flex;align-items:center;padding-left:28px;font:700 30px/1.2 'Noto Sans';color:var(--safran);opacity:0;transition:opacity .8s 1.6s}
+.on .gap{opacity:1}
+.ecart-foot{margin-top:56px;display:grid;grid-template-columns:1fr auto;gap:40px;align-items:end}
+.ecart-foot .card{display:flex;gap:24px;align-items:center;font-size:30px}
+.ecart-foot .card .ico{font-size:52px;color:var(--safran)}
+
+/* ---------- S6 Votre avis ---------- */
+.avis{display:grid;grid-template-columns:700px 1fr;gap:60px;margin-top:20px;height:820px}
+.quote{background:#FFF8E6;border:3px solid #F0D79A;border-radius:24px;padding:44px 44px 36px;position:relative;transform:rotate(-1.5deg);box-shadow:0 20px 50px rgba(18,35,58,.12)}
+.quote::before{content:"";position:absolute;top:-22px;left:50%;width:160px;height:44px;background:rgba(194,69,45,.25);transform:translateX(-50%) rotate(2deg)}
+.quote .q{font:700 40px/1.3 'Archivo';color:var(--encre)}
+.quote .q s{text-decoration:none;background:linear-gradient(transparent 58%,rgba(194,69,45,.28) 58%)}
+.quote .who{font-size:26px;color:var(--muted);margin-top:22px}
+.voici{font:800 132px/1 'Archivo';color:var(--indigo);margin-top:64px;letter-spacing:-.03em}
+.voici small{display:block;font:400 32px/1.35 'Noto Sans';color:var(--muted);letter-spacing:0;margin-top:18px}
+.shots{position:relative}
+.shots .browser{position:absolute;width:820px}
+.shots .b1{left:0;top:0;transform:rotate(-1.2deg)}
+.shots .b2{right:0;top:300px;transform:rotate(1deg)}
+.cap{position:absolute;font:700 26px/1.25 'Noto Sans';background:var(--encre);color:var(--papier);padding:14px 20px;border-radius:14px;z-index:4;max-width:560px}
+.cap b{color:var(--safran)}
+
+/* ---------- S7 Solution ---------- */
+.bricks{display:grid;grid-template-columns:1fr 1.12fr 1fr;gap:32px;margin-top:52px;align-items:stretch}
+.brick{border-radius:32px;padding:34px;background:rgba(253,252,250,.07);border:3px solid rgba(253,252,250,.16);position:relative}
+.brick.core{background:var(--papier);color:var(--encre);border-color:var(--safran);box-shadow:0 0 0 6px rgba(242,165,22,.25)}
+.brick .who{font:700 24px/1 'Archivo';letter-spacing:.12em;text-transform:uppercase;color:#A9BCD3;display:flex;align-items:center;gap:12px}
+.brick.core .who{color:var(--muted)}
+.brick .ic{width:96px;height:96px;border-radius:26px;display:grid;place-items:center;background:var(--safran);color:var(--encre);font-size:52px;margin:26px 0 22px}
+.brick h3{font-size:48px;line-height:1.05}
+.brick p{font-size:28px;line-height:1.35;margin-top:14px;color:var(--ciel)}
+.brick.core p{color:var(--muted)}
+.brick .chip{margin-top:20px;font-size:24px}
+.studio{margin-top:32px;display:grid;grid-template-columns:96px 1fr auto;gap:28px;align-items:center;border-radius:28px;padding:26px 34px;border:3px dashed rgba(242,165,22,.7)}
+.studio .ic{width:96px;height:96px;border-radius:26px;display:grid;place-items:center;background:rgba(242,165,22,.15);color:var(--safran);font-size:52px}
+.studio b{font:800 38px/1 'Archivo'}
+.studio span{display:block;font-size:28px;color:var(--ciel);margin-top:8px}
+.sync{position:absolute;right:-30px;top:42%;z-index:3;transform:translateX(50%);background:var(--safran);color:var(--encre);border-radius:999px;width:64px;height:64px;display:grid;place-items:center;font-size:36px}
+
+/* ---------- S8 Terrain ---------- */
+.terrain{display:grid;grid-template-columns:780px 1fr;gap:40px;height:100%}
+.feats{list-style:none;padding:0;margin:40px 0 0;display:grid;gap:20px}
+.feats li{display:flex;gap:20px;align-items:center;font-size:31px;line-height:1.25}
+.feats li .ico{font-size:40px;color:var(--indigo);background:var(--trame);border-radius:16px;padding:10px;width:64px;height:64px}
+.chips{display:flex;flex-wrap:wrap;gap:14px;margin-top:34px}
+.formule{margin-top:30px;font-size:26px;color:var(--muted);border-left:6px solid var(--safran);padding-left:20px;line-height:1.35}
+.phones{position:relative;display:flex;gap:34px;justify-content:center;align-items:flex-start;padding-top:40px}
+.phones .phone:nth-child(2){margin-top:-30px}
+.phones .phone:nth-child(1),.phones .phone:nth-child(3){margin-top:60px}
+.ptag{position:absolute;font:700 24px/1 'Noto Sans';background:var(--encre);color:var(--papier);padding:12px 18px;border-radius:12px;white-space:nowrap}
+
+/* ---------- S9 Principe ---------- */
+.principe{display:grid;grid-template-columns:1fr 700px;gap:56px;margin-top:8px}
+.principe h2{font-size:84px}
+.principe .lead{margin-top:26px;font-size:38px;color:var(--papier)}
+.pipe{display:grid;grid-template-columns:repeat(4,1fr);gap:26px;margin-top:52px;position:relative}
+.node{border-radius:26px;padding:26px;background:rgba(253,252,250,.08);border:3px solid rgba(253,252,250,.18);position:relative}
+.node .ico{font-size:46px;color:var(--safran)}
+.node b{display:block;font:800 32px/1.12 'Archivo';margin-top:14px}
+.node span{display:block;font-size:25px;color:var(--ciel);margin-top:8px;line-height:1.3}
+.node.ok{background:var(--feuille);border-color:var(--feuille)}
+.node.ok .ico,.node.ok span{color:#fff}
+.node:not(:last-child)::after{content:"";position:absolute;right:-22px;top:56px;width:20px;height:20px;border-top:5px solid var(--safran);border-right:5px solid var(--safran);transform:translateX(-2px) rotate(45deg)}
+.branch{margin-top:16px;display:flex;gap:14px;align-items:flex-start;font:700 25px/1.3 'Noto Sans';padding:16px 18px;border-radius:18px}
+.branch .ico{font-size:32px;margin-top:2px}
+.branch.r{background:var(--brique);color:#fff}
+.branch.i{background:var(--papier);color:var(--encre)}
+.zero{display:flex;gap:28px;margin-top:28px}
+.zero .chip{font-size:26px}
+
+/* ---------- S10 Impact ---------- */
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:28px;margin-top:44px}
+.kpi{border-radius:28px;background:var(--indigo);color:var(--papier);padding:28px 32px}
+.kpi .v{font:800 92px/1 'Archivo';color:var(--safran);letter-spacing:-.03em}
+.kpi .l{font-size:28px;margin-top:10px;line-height:1.25}
+.kpi.alt{background:#fff;color:var(--encre);border:3px solid var(--trame)}
+.kpi.alt .v{color:var(--feuille)}
+.imp{display:grid;grid-template-columns:1fr 860px;gap:44px;margin-top:40px}
+.inds{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.ind{display:flex;gap:14px;align-items:center;font:700 26px/1.2 'Noto Sans';padding:16px 18px;background:#fff;border:3px solid var(--trame);border-radius:18px}
+.ind .ico{font-size:34px;color:var(--feuille)}
+.imp .browser{position:relative;overflow:visible}
+.imp .browser .bar,.imp .browser img{border-radius:0}
+.imp .browser>div{border-radius:20px;overflow:hidden}
+
+/* ---------- S11 Faisabilite ---------- */
+.tl{margin-top:44px;position:relative}
+.tl-weeks{display:grid;grid-template-columns:repeat(12,1fr);gap:6px;font:700 24px/1 'Archivo';color:var(--muted);text-align:center;margin-bottom:12px}
+.tl-phases{display:grid;grid-template-columns:4fr 4fr 4fr;gap:6px}
+.ph{border-radius:20px;padding:22px 26px;color:#fff;transform-origin:left;transform:scaleX(0);transition:transform 1s var(--ease)}
+.on .ph{transform:none}
+.ph:nth-child(2){transition-delay:.25s}.ph:nth-child(3){transition-delay:.5s}
+.ph b{font:800 36px/1 'Archivo';display:block}
+.ph span{font-size:26px;display:block;margin-top:8px;line-height:1.3}
+.ph.p1{background:var(--indigo)}.ph.p2{background:#B07400}.ph.p3{background:var(--feuille)}
+.jalons{display:grid;grid-template-columns:repeat(12,1fr);gap:6px;margin-top:18px}
+.jal{font-size:24px;line-height:1.25;color:var(--encre);display:flex;gap:10px;align-items:flex-start}
+.jal::before{content:"";width:22px;height:22px;flex:none;margin-top:3px;background:var(--safran);transform:rotate(45deg);border-radius:4px}
+.budget{display:grid;grid-template-columns:520px 1fr;gap:48px;margin-top:44px;align-items:center}
+.btot .v{font:800 104px/1 'Archivo';color:var(--indigo);letter-spacing:-.03em;white-space:nowrap}
+.btot .l{font-size:28px;color:var(--muted);margin-top:8px}
+.stack{display:flex;height:96px;border-radius:20px;overflow:hidden}
+.stack div{display:flex;align-items:center;padding:0 22px;font:700 26px/1.1 'Noto Sans';color:#fff;white-space:nowrap;transform-origin:left;transform:scaleX(0);transition:transform 1s var(--ease) .6s}
+.on .stack div{transform:none}
+.slegend{display:grid;grid-template-columns:1fr 1fr 1fr;gap:18px;margin-top:16px;font-size:24px;color:var(--muted);line-height:1.3}
+.slegend b{display:block;font:800 32px/1.1 'Archivo';color:var(--encre)}
+.apport{margin-top:20px;font-size:26px;color:var(--muted)}
+
+/* ---------- S12 Durabilite ---------- */
+.dur{display:grid;grid-template-columns:820px 1fr;gap:64px;margin-top:48px}
+.cost{display:grid;gap:30px}
+.crow .l{font-size:28px;color:var(--ciel);margin-bottom:12px}
+.cbar{height:110px;border-radius:22px;display:flex;align-items:center;padding:0 30px;font:800 64px/1 'Archivo';color:var(--encre);width:0;transition:width 1.4s var(--ease)}
+.on .cbar{width:var(--w)}
+.cbar.c1{background:var(--papier)}.cbar.c2{background:var(--safran)}
+.cbar small{font:700 28px/1 'Noto Sans';margin-left:12px}
+.cnote{font-size:28px;color:var(--ciel);line-height:1.35;margin-top:8px}
+.pillars{display:grid;gap:18px}
+.pill{display:flex;gap:22px;align-items:center;padding:22px 26px;border-radius:22px;background:rgba(253,252,250,.07);border:3px solid rgba(253,252,250,.16)}
+.pill .ico{font-size:46px;color:var(--safran)}
+.pill b{font:800 32px/1.15 'Archivo';display:block}
+.pill span{font-size:25px;color:var(--ciel);display:block;margin-top:4px}
+.path{display:flex;gap:0;margin-top:44px}
+.step{flex:1;padding:24px 30px 24px 52px;background:rgba(253,252,250,.1);clip-path:polygon(0 0,calc(100% - 36px) 0,100% 50%,calc(100% - 36px) 100%,0 100%,36px 50%);margin-right:-18px}
+.step:first-child{clip-path:polygon(0 0,calc(100% - 36px) 0,100% 50%,calc(100% - 36px) 100%,0 100%);padding-left:32px}
+.step b{font:800 32px/1 'Archivo';display:block}.step span{font-size:25px;color:var(--ciel)}
+.step.now{background:var(--safran);color:var(--encre)}.step.now span{color:var(--encre)}
+
+/* ---------- S13 Inclusion ---------- */
+.incl{display:grid;grid-template-columns:1fr 640px;gap:56px;margin-top:44px}
+.hrows{display:grid;gap:16px}
+.hrow{display:grid;grid-template-columns:72px 330px 1fr;gap:22px;align-items:center;padding:16px 22px;background:#fff;border:3px solid var(--trame);border-radius:22px}
+.hrow .ic{width:72px;height:72px;border-radius:20px;background:var(--indigo);color:var(--papier);display:grid;place-items:center;font-size:38px}
+.hrow b{font:800 30px/1.1 'Archivo'}
+.hrow span{font-size:27px;line-height:1.3;color:var(--muted)}
+.langs{background:var(--indigo);color:var(--papier);border-radius:32px;padding:38px}
+.langs .lchips{display:flex;flex-wrap:wrap;gap:14px;margin-top:22px}
+.langs h3{font-size:44px;line-height:1.08}
+.langs p{font-size:28px;color:var(--ciel);margin-top:22px;line-height:1.35}
+.langs .plus{margin-top:28px;background:var(--safran);color:var(--encre);border-radius:22px;padding:24px 26px;font:800 32px/1.2 'Archivo'}
+.langs .plus span{display:block;font:400 26px/1.3 'Noto Sans';margin-top:6px}
+.incl-foot{margin-top:26px;font-size:26px;color:var(--muted);display:flex;gap:14px;align-items:center}
+.incl-foot .ico{color:var(--feuille);font-size:34px}
+
+/* ---------- S14 Demo ---------- */
+.demo3{display:grid;grid-template-columns:repeat(3,1fr);gap:36px;margin-top:64px}
+.dcard{border-radius:34px;padding:40px;background:rgba(253,252,250,.07);border:3px solid rgba(253,252,250,.18);position:relative;min-height:470px}
+.dcard .k{font:800 150px/.8 'Archivo';color:var(--safran);opacity:.95}
+.dcard .ic{position:absolute;right:40px;top:40px;font-size:72px;color:var(--papier);opacity:.85}
+.dcard h3{font-size:46px;line-height:1.08;margin-top:34px}
+.dcard p{font-size:28px;color:var(--ciel);margin-top:16px;line-height:1.35}
+.dcard .u{position:absolute;left:40px;bottom:34px;font:700 24px/1 'Noto Sans';color:var(--safran)}
+.duree{margin-top:44px;display:flex;gap:18px;align-items:center;font-size:30px;color:var(--ciel)}
+
+/* ---------- S15 Cloture ---------- */
+.s-end{display:flex;flex-direction:column;justify-content:center}
+.end1{font:800 104px/1.02 'Archivo';letter-spacing:-.03em}
+.end1 .safran{display:block}
+.end2{font:700 46px/1.25 'Archivo';color:var(--ciel);margin-top:40px;max-width:1500px}
+.endbrand{display:flex;align-items:center;gap:30px;margin-top:70px}
+.endbrand img{height:110px}
+.endbrand b{font:800 76px/1 'Archivo'}
+.endbrand span{font:700 40px/1 'Archivo';color:var(--safran);margin-left:8px}
+.links{display:flex;gap:18px;flex-wrap:wrap;margin-top:44px}
+
+/* ---------- Annexes ---------- */
+.annex h2{font-size:60px}
+.annex .kick{color:var(--muted)}
+table.t{width:100%;border-collapse:separate;border-spacing:0;margin-top:34px;font-size:26px;line-height:1.25}
+table.t th{font:700 24px/1.2 'Archivo';letter-spacing:.08em;text-transform:uppercase;color:var(--muted);text-align:left;padding:0 18px 12px;border-bottom:3px solid var(--indigo)}
+table.t td{padding:11px 18px;border-bottom:2px solid var(--trame);vertical-align:top}
+table.t td.r,table.t th.r{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+table.t tr.sub td{font-weight:700;background:#F4F1EB}
+table.t tr.tot td{font:800 32px/1.2 'Archivo';border-bottom:none;background:var(--indigo);color:var(--papier)}
+table.t td.ind{padding-left:48px;color:var(--muted)}
+.cols2{display:grid;grid-template-columns:1fr 1fr;gap:44px;margin-top:40px}
+.box{border-radius:26px;padding:30px 34px;background:#fff;border:3px solid var(--trame)}
+.box h3{font-size:36px;display:flex;gap:14px;align-items:center}
+.box h3 .ico{font-size:40px}
+.box ul{margin:18px 0 0;padding-left:30px;font-size:27px;line-height:1.38}
+.box ul li{margin-bottom:6px}
+.box.ok h3{color:var(--feuille)}.box.no h3{color:var(--brique)}
+.arch{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:40px}
+.arch .box b{font:800 34px/1.1 'Archivo';display:block}
+.arch .box .who{font:700 24px/1 'Archivo';letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:12px}
+.arch .box ul{font-size:25px}
+.arch-mid{display:grid;grid-template-columns:1fr auto 1fr;gap:20px;align-items:center;margin-top:24px}
+.pipe-h{font:700 26px/1.3 'Noto Sans';text-align:center;padding:18px 24px;border-radius:18px;background:var(--indigo);color:var(--papier)}
+.levels{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:40px}
+.levels .box .n{font:800 72px/1 'Archivo';color:var(--safran)}
+.secours{display:flex;gap:30px;justify-content:center;margin-top:30px}
+.secours .phone{width:270px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:30px}
+.grid2 .browser img{height:330px;object-fit:cover;object-position:top}
+.scap{font:700 24px/1.2 'Noto Sans';color:var(--muted);margin-top:12px;text-align:center}
+
+/* ---------- HUD ---------- */
+#hud{position:fixed;left:0;right:0;bottom:0;height:6px;z-index:50;background:rgba(253,252,250,.08)}
+#hud i{display:block;height:100%;width:0;background:var(--safran);transition:width .5s var(--ease)}
+#black{position:fixed;inset:0;background:#000;z-index:60;display:none}
+#black.on{display:block}
+.toast{position:fixed;left:50%;bottom:36px;transform:translateX(-50%);z-index:70;background:rgba(11,21,36,.92);color:var(--papier);font:400 24px/1.3 'Noto Sans';padding:16px 26px;border-radius:14px;transition:opacity .6s;pointer-events:none}
+.toast b{color:var(--safran)}
+
+/* ---------- Mode presentateur ---------- */
+#pv{position:fixed;inset:0;z-index:80;background:#0B1524;color:var(--papier);display:none;font-family:'Noto Sans';padding:24px;grid-template-columns:1.35fr 1fr;grid-template-rows:auto 1fr;gap:20px}
+#pv.on{display:grid}
+#pv .top{grid-column:1/-1;display:flex;align-items:center;gap:28px;font:700 28px/1 'Archivo'}
+#pv .clock{font:800 56px/1 'Archivo';font-variant-numeric:tabular-nums;color:var(--safran)}
+#pv .cue{color:#A9BCD3;font-size:26px}
+#pv .delta.late{color:#FF8A70}#pv .delta.ok{color:#7FD1A8}
+#pv .hint{margin-left:auto;font:400 20px/1.3 'Noto Sans';color:#7F93AD;text-align:right}
+#pv .col{display:flex;flex-direction:column;gap:14px;min-height:0}
+#pv .lbl{font:700 20px/1 'Archivo';letter-spacing:.12em;text-transform:uppercase;color:#7F93AD}
+.mini{position:relative;width:100%;aspect-ratio:16/9;overflow:hidden;border-radius:12px;background:#000;box-shadow:0 0 0 2px #2A3A52}
+.mini .slide{transform-origin:0 0;opacity:1;visibility:visible;transition:none}
+.mini .slide .a{opacity:1;transform:none;animation:none}
+.mini .slide .ph,.mini .slide .stack div{transform:none}
+.mini .slide .fill{width:var(--w)}.mini .slide .cbar{width:var(--w)}.mini .slide .gap{opacity:1}
+#pv .notesbox{flex:1;overflow:auto;background:#12233A;border-radius:12px;padding:24px 28px;font-size:30px;line-height:1.5}
+#pv .notesbox p{margin:0 0 14px}
+#pv .notesbox em{color:var(--safran);font-style:normal;font-weight:700}
+#pv .notesbox .stepinfo{font-size:22px;color:#7F93AD}
+
+/* ---------- Statique / impression ---------- */
+.static .a,.static .f{opacity:1!important;transform:none!important;animation:none!important;transition:none!important}
+.static .slide{transition:none!important}
+.static .fill{width:var(--w)!important;transition:none!important}.static .gap{opacity:1!important;transition:none!important}
+.static .cbar{width:var(--w)!important;transition:none!important}
+.static .ph,.static .stack div{transform:none!important;transition:none!important}
+.static .hook-stage{transition:none!important}
+.static #hud,.static .toast{display:none}
+@page{size:1920px 1080px;margin:0}
+@media print{
+  html,body{overflow:visible;height:auto;background:#fff}
+  #deck{position:static;transform:none!important;width:1920px;height:auto}
+  .slide{position:relative;opacity:1!important;visibility:visible!important;width:1920px;height:1080px;break-after:page;page-break-after:always}
+  .a,.f{opacity:1!important;transform:none!important;animation:none!important}
+  .fill,.cbar{width:var(--w)!important;transition:none!important}.gap{opacity:1!important}
+  .ph,.stack div{transform:none!important}
+  #hud,#pv,#black,.toast{display:none!important}
+}
+@media (prefers-reduced-motion: reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-phone" viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M12 18h.01"/></symbol>
+  <symbol id="i-plane" viewBox="0 0 24 24"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/></symbol>
+  <symbol id="i-keypad" viewBox="0 0 24 24"><circle cx="6" cy="4" r="1.4"/><circle cx="12" cy="4" r="1.4"/><circle cx="18" cy="4" r="1.4"/><circle cx="6" cy="10" r="1.4"/><circle cx="12" cy="10" r="1.4"/><circle cx="18" cy="10" r="1.4"/><circle cx="6" cy="16" r="1.4"/><circle cx="12" cy="16" r="1.4"/><circle cx="18" cy="16" r="1.4"/><circle cx="12" cy="21.5" r="1.4"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></symbol>
+  <symbol id="i-mic" viewBox="0 0 24 24"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><path d="M12 19v3"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/><path d="m9 12 2 2 4-4"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></symbol>
+  <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></symbol>
+  <symbol id="i-eyeoff" viewBox="0 0 24 24"><path d="M9.88 9.88a3 3 0 1 0 4.24 4.24"/><path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c7 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68"/><path d="M6.61 6.61A13.53 13.53 0 0 0 2 12s3 7 10 7a9.74 9.74 0 0 0 5.39-1.61"/><path d="m2 2 20 20"/></symbol>
+  <symbol id="i-ear" viewBox="0 0 24 24"><path d="M6 8.5a6.5 6.5 0 1 1 13 0c0 6-6 6-6 10a3.5 3.5 0 1 1-7 0"/><path d="M15 8.5a2.5 2.5 0 0 0-5 0v1a2 2 0 1 1 0 4"/></symbol>
+  <symbol id="i-image" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.09-3.09a2 2 0 0 0-2.82 0L6 21"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></symbol>
+  <symbol id="i-volume" viewBox="0 0 24 24"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></symbol>
+  <symbol id="i-award" viewBox="0 0 24 24"><circle cx="12" cy="8" r="6"/><path d="M15.48 12.89 17 22l-5-3-5 3 1.52-9.11"/></symbol>
+  <symbol id="i-clip" viewBox="0 0 24 24"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="m9 14 2 2 4-4"/></symbol>
+  <symbol id="i-sync" viewBox="0 0 24 24"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/></symbol>
+  <symbol id="i-building" viewBox="0 0 24 24"><path d="M3 22h18"/><path d="M6 18v-7"/><path d="M10 18v-7"/><path d="M14 18v-7"/><path d="M18 18v-7"/><path d="M12 2 20 7H4z"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></symbol>
+  <symbol id="i-code" viewBox="0 0 24 24"><path d="m16 18 6-6-6-6"/><path d="m8 6-6 6 6 6"/></symbol>
+  <symbol id="i-coins" viewBox="0 0 24 24"><circle cx="8" cy="8" r="6"/><path d="M18.09 10.37A6 6 0 1 1 10.34 18"/><path d="M7 6h1v4"/></symbol>
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/></symbol>
+  <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M16 13H8"/><path d="M16 17H8"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></symbol>
+  <symbol id="i-wifioff" viewBox="0 0 24 24"><path d="M12 20h.01"/><path d="M8.5 16.43a5 5 0 0 1 7 0"/><path d="M2 2l20 20"/><path d="M5 12.86a10 10 0 0 1 5.17-2.69"/><path d="M19 12.86a10 10 0 0 0-2.01-1.42"/><path d="M2 8.82a15 15 0 0 1 4.17-2.65"/><path d="M10.66 5c4.01-.36 8.14.9 11.34 3.76"/></symbol>
+  <symbol id="i-grad" viewBox="0 0 24 24"><path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></symbol>
+  <symbol id="i-studio" viewBox="0 0 24 24"><path d="M2 10v3"/><path d="M6 6v11"/><path d="M10 3v18"/><path d="M14 8v7"/><path d="M18 5v13"/><path d="M22 10v3"/></symbol>
+</svg>
+
+<main id="deck">
+
+<!-- 1 · ACCROCHE -->
+<section class="slide dark s-hook" data-label="Accroche" data-cue="0:25" data-audio="assets/audio/ivr-01-accueil-ybb.mp3">
+  <div class="kick a">Concours d'innovation « Parentalité positive » · UNICEF Cameroun × MINPROFF</div>
+  <div class="hook-stage">
+    <button class="play a zoom" style="--d:2" aria-label="Écouter la voix en yemba"><svg viewBox="0 0 24 24"><path d="M6 4v16l14-8z"/></svg></button>
+    <div class="hook-ecoute a" style="--d:3">Écoutez.</div>
+    <div class="wave a" style="--d:4"></div>
+    <div class="hook-cap a" style="--d:5">Voix humaine enregistrée · yemba · Dschang</div>
+  </div>
+  <div class="hook-title f" data-f="1">
+    <div class="brand"><img src="assets/img/logo-tokam.svg" alt=""><h1>TOKAM</h1></div>
+    <p class="tag">« Tok am » : <b>parle-lui</b>, en pidgin camerounais.</p>
+    <p class="trad">« Bonjour, et bienvenue sur TOKAM, la ligne de la parentalité positive du ministère de la Promotion de la Femme et de la Famille. Ici, ce sont de vraies voix de chez nous qui vous parlent. »</p>
+  </div>
+  <aside class="notes">
+    <p><em>[Appuyer sur → : la voix yemba se joue, 12 secondes. Se taire. Regarder le jury.]</em></p>
+    <p>Ce que vous venez d'entendre, c'est du yemba, la langue de la Menoua. C'est une voix humaine : la mienne. Pas une machine.</p>
+    <p>Ce projet s'appelle TOKAM. En pidgin, « tok am », ça veut dire : parle-lui.</p>
+  </aside>
+</section>
+
+<!-- 2 · EQUIPE -->
+<section class="slide light" data-label="Équipe" data-cue="0:50">
+  <div class="kick a">Équipe</div>
+  <h2 class="a" style="--d:1">Un porteur. <span class="hl">Des appuis qui sécurisent.</span></h2>
+  <div class="team">
+    <div class="porteur a left" style="--d:2">
+      <div class="who"><div class="mono">J</div><div><div class="nom">Jelf NGUIMDO KENFACK</div><div class="role">23 ans · développeur full-stack · porteur</div></div></div>
+      <ul>
+        <li><svg class="ico"><use href="#i-grad"/></svg>Master II en intelligence artificielle, Université de Dschang</li>
+        <li><svg class="ico"><use href="#i-building"/></svg>Fondateur d'Unitechs, à Dschang</li>
+        <li><svg class="ico"><use href="#i-pin"/></svg>Vit à Dschang, parle yemba : le pilote se fait chez lui</li>
+        <li><svg class="ico"><use href="#i-code"/></svg>A construit seul les quatre briques de TOKAM</li>
+      </ul>
+    </div>
+    <div class="appuis">
+      <div class="appui a right" style="--d:3"><div class="ic"><svg class="ico"><use href="#i-shield"/></svg></div><div><b>Psychologue, prestation budgétée</b><span>Valide les contenus, supervise les cas, fixe le protocole d'alerte</span></div></div>
+      <div class="appui a right" style="--d:4"><div class="ic"><svg class="ico"><use href="#i-heart"/></svg></div><div><b>Centres sociaux des communes</b><span>Prennent en charge les situations signalées</span></div></div>
+      <div class="appui a right" style="--d:5"><div class="ic"><svg class="ico"><use href="#i-users"/></svg></div><div><b>Délégation régionale MINPROFF · Ouest</b><span>Recrute les relais, ouvre l'accès aux communes</span></div></div>
+      <div class="appui a right" style="--d:6"><div class="ic"><svg class="ico"><use href="#i-mic"/></svg></div><div><b>Locuteurs natifs</b><span>Enregistrent et valident le corpus de voix</span></div></div>
+      <p class="team-note a" style="--d:7"><svg class="ico"><use href="#i-check"/></svg>Appuis prévus au dossier. Code ouvert, documenté : le projet est reprenable.</p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Je m'appelle Jelf, j'ai 23 ans. Je suis développeur, avec un master en intelligence artificielle de l'Université de Dschang. Je vis à Dschang et je parle yemba : le pilote se fera chez moi.</p>
+    <p>Je porte ce projet seul. Mais sa sécurité ne repose pas sur moi : une psychologue valide les contenus, les centres sociaux prennent en charge les cas, et la délégation régionale recrute les relais.</p>
+  </aside>
+</section>
+
+<!-- 3 · PROBLEME 87 % -->
+<section class="slide dark" data-label="Problème" data-cue="1:03">
+  <div class="kick a">Le problème</div>
+  <div class="big87">
+    <div class="v a zoom" style="--d:1"><span class="num" data-to="87">87</span>&nbsp;%</div>
+    <div class="a right" style="--d:2">
+      <p class="t">des Camerounais jugent justifié de <span class="safran">frapper un enfant</span> pour le discipliner.</p>
+      <p class="src">Afrobarometer, 2023</p>
+    </div>
+  </div>
+  <div class="p-sub">
+    <div class="card a" style="--d:4"><svg class="ico"><use href="#i-alert"/></svg><div>Plus de <b>91 %</b> des enfants sont battus par leurs parents à la maison.<br><span class="src">Enquête EMIDA–UNICEF</span></div></div>
+    <div class="card ok a" style="--d:5"><svg class="ico"><use href="#i-check"/></svg><div>La réponse existe : le <b>programme national de parentalité positive</b>, MINPROFF × UNICEF, depuis août 2022. <b>Il marche.</b></div></div>
+  </div>
+  <aside class="notes">
+    <p>Le problème. 87 % des Camerounais jugent justifié de frapper un enfant pour le discipliner. Le programme national de parentalité positive change cela. Et il marche.</p>
+  </aside>
+</section>
+
+<!-- 4 · LE MUR -->
+<section class="slide light" data-label="Problème" data-cue="1:28">
+  <div class="kick a">Le problème · le premier mur</div>
+  <h2 class="a" style="--d:1">Le programme marche. <span class="hl">Mais il a un plafond.</span></h2>
+  <div class="chain">
+    <div class="ch f" data-f="1"><div class="op">1 FACILITATEUR</div><div class="v">20</div><div class="l">parents au maximum par groupe, selon le guide</div></div>
+    <div class="ch f" data-f="2"><div class="op">OBJECTIF</div><div class="v"><span class="num" data-to="1000000">1 000 000</span></div><div class="l">de parents à toucher</div></div>
+    <div class="ch f" data-f="3"><div class="op">÷ 20</div><div class="v"><span class="num" data-to="50000">50 000</span></div><div class="l">cycles complets, animés en présentiel</div></div>
+    <div class="ch hot f" data-f="4"><div class="op">× 13 SÉANCES</div><div class="v">600 000+</div><div class="l">séances de 2 h, et autant de fiches papier que personne n'additionne</div></div>
+  </div>
+  <div class="wall f" data-f="5"><span>Le mur n'est pas le message.</span><span class="safran">C'est le facilitateur.</span></div>
+  <aside class="notes">
+    <p>Mais il a un plafond. <em>[→]</em> Un facilitateur, c'est 20 parents. <em>[→]</em> Pour un million de parents, <em>[→]</em> il faut 50 000 cycles. <em>[→]</em> Plus de 600 000 séances, et autant de fiches papier que personne n'additionne. <em>[→]</em> Le mur, ce n'est pas le message. C'est le facilitateur.</p>
+  </aside>
+</section>
+
+<!-- 5 · L'ECART -->
+<section class="slide dark" data-label="Problème" data-cue="1:52">
+  <div class="kick a">Le problème · deux autres murs</div>
+  <h2 class="a" style="--d:1">La cible du programme est <span class="hl">dans l'écart.</span></h2>
+  <div class="bars">
+    <div class="brow a" style="--d:2"><div class="lab"><svg class="ico"><use href="#i-phone"/></svg>Ont un téléphone</div><div class="track"><div class="fill s" style="--w:96.4%"><b>96,4 %</b></div></div></div>
+    <div class="brow a" style="--d:3"><div class="lab"><svg class="ico"><use href="#i-globe"/></svg>Ont Internet</div><div class="track"><div class="fill" style="--w:41.9%"><b>41,9 %</b></div><div class="gap">55 points : téléphone à touches, pas de data</div></div></div>
+    <div class="brow a" style="--d:4"><div class="lab"><svg class="ico"><use href="#i-users"/></svg>Sur les réseaux sociaux</div><div class="track"><div class="fill m" style="--w:19.6%"><b>19,6 %</b></div></div></div>
+  </div>
+  <div class="ecart-foot">
+    <div class="card a" style="--d:6"><svg class="ico"><use href="#i-file"/></svg><div><b>Et le ministère ne voit rien :</b> présences et contrôles de fidélité sont signés sur papier, puis rangés.</div></div>
+    <p class="src a" style="--d:7">DataReportal, Digital 2026 · Cameroun</p>
+  </div>
+  <aside class="notes">
+    <p>Deuxième mur : 96 % des Camerounais ont un téléphone, 42 % ont Internet, 20 % sont sur les réseaux sociaux. La maman de Fongo-Tongo, avec son téléphone à touches et sans data, est dans cet écart. C'est elle, la cible du programme.</p>
+    <p>Troisième mur : tout est sur papier. Le ministère ne voit rien.</p>
+  </aside>
+</section>
+
+<!-- 6 · VOTRE AVIS -->
+<section class="slide light" data-label="Votre avis" data-cue="2:06">
+  <div class="kick a">Ce que vous nous avez dit</div>
+  <div class="avis">
+    <div>
+      <div class="quote a left" style="--d:1">
+        <p class="q">« Le prototype partagé a un lien avec le programme. <s>Pas d'espace cours et de tableau de bord.</s> »</p>
+        <p class="who">Avis écrit du jury, présélection</p>
+      </div>
+      <div class="voici f" data-f="1">Les voici.<small>En ligne, et branchés sur l'application du relais.<br><b>tokam-plateforme.vercel.app</b></small></div>
+    </div>
+    <div class="shots">
+      <div class="browser b1 f" data-f="1"><div class="bar"><i></i><i></i><i></i><span>/cours</span></div><img src="assets/img/cours.webp" alt="Espace cours"></div>
+      <div class="cap f" data-f="1" style="left:30px;top:470px"><b>Espace cours</b> · 13 séances du guide · 111 séquences · 57 fiches parent</div>
+      <div class="browser b2 f" data-f="2"><div class="bar"><i></i><i></i><i></i><span>/pilotage</span></div><img src="assets/img/pil-haut.webp" alt="Tableau de bord de pilotage"></div>
+      <div class="cap f" data-f="2" style="right:30px;top:770px"><b>Pilotage</b> · progression, complétion, assiduité, fidélité, équité, alertes</div>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>En août, votre avis disait : « pas d'espace cours, pas de tableau de bord ». <em>[→]</em> Les voici. <em>[→]</em> En ligne, et branchés sur l'application du relais.</p>
+  </aside>
+</section>
+
+<!-- 7 · SOLUTION -->
+<section class="slide dark" data-label="Solution" data-cue="2:28">
+  <div class="kick a">La solution</div>
+  <h2 class="a" style="--d:1">TOKAM ne remplace pas la séance de groupe. <span class="hl">Il la multiplie.</span></h2>
+  <div class="bricks">
+    <div class="brick a" style="--d:3">
+      <div class="who"><svg class="ico"><use href="#i-heart"/></svg>Le parent</div>
+      <div class="ic"><svg class="ico"><use href="#i-keypad"/></svg></div>
+      <h3>TOKAM Voix</h3>
+      <p>Un simple téléphone. Il tape une touche, il entend la réponse du guide, dite par une voix humaine.</p>
+      <span class="chip">yemba · français</span>
+    </div>
+    <div class="brick core a" style="--d:2">
+      <div class="who"><svg class="ico"><use href="#i-users"/></svg>Le relais communautaire</div>
+      <div class="ic"><svg class="ico"><use href="#i-phone"/></svg></div>
+      <h3>TOKAM Terrain</h3>
+      <p>L'app Android qui déroule la séance du guide, minute par minute. 100 % hors ligne.</p>
+      <span class="chip s"><svg class="ico"><use href="#i-plane"/></svg>mode avion</span>
+      <div class="sync"><svg class="ico"><use href="#i-sync"/></svg></div>
+    </div>
+    <div class="brick a" style="--d:4">
+      <div class="who"><svg class="ico"><use href="#i-building"/></svg>MINPROFF · UNICEF</div>
+      <div class="ic"><svg class="ico"><use href="#i-chart"/></svg></div>
+      <h3>Plateforme</h3>
+      <p>Espace cours et tableau de bord : les séances remontent quand le réseau passe.</p>
+      <span class="chip">cours · pilotage</span>
+    </div>
+  </div>
+  <div class="studio a" style="--d:6">
+    <div class="ic"><svg class="ico"><use href="#i-studio"/></svg></div>
+    <div><b>TOKAM Studio, l'usine à langues</b><span>Un locuteur natif enregistre, un second valide, le consentement est enregistré d'abord.</span></div>
+    <span class="chip">nourrit Voix et Terrain</span>
+  </div>
+  <aside class="notes">
+    <p>La solution. TOKAM ne remplace pas la séance de groupe : il la multiplie. Pour le relais, une application Android qui marche sans réseau. Pour le parent, TOKAM Voix, sur un simple téléphone. Pour le ministère, une plateforme : cours et pilotage. Et un studio, pour enregistrer les voix de chez nous.</p>
+  </aside>
+</section>
+
+<!-- 8 · TERRAIN -->
+<section class="slide light" data-label="Solution" data-cue="2:51">
+  <div class="terrain">
+    <div>
+      <div class="kick a">Solution · TOKAM Terrain</div>
+      <h2 class="a" style="--d:1">L'app du relais. <span class="hl">Sans réseau.</span></h2>
+      <ul class="feats">
+        <li class="a" style="--d:2"><svg class="ico"><use href="#i-clock"/></svg>Déroule la séance minute par minute, comme le guide</li>
+        <li class="a" style="--d:3"><svg class="ico"><use href="#i-volume"/></svg>Joue les contes et messages en langue locale</li>
+        <li class="a" style="--d:4"><svg class="ico"><use href="#i-clip"/></svg>Présences sans aucun nom : numéro haché</li>
+        <li class="a" style="--d:5"><svg class="ico"><use href="#i-check"/></svg>Fidélité mesurée par le déroulé, pas déclarée</li>
+        <li class="a" style="--d:6"><svg class="ico"><use href="#i-award"/></svg>Certificat seulement si toutes les séances sont suivies</li>
+      </ul>
+      <div class="chips a" style="--d:7"><span class="chip s"><svg class="ico"><use href="#i-plane"/></svg>mode avion</span><span class="chip">Android 5.0+</span><span class="chip">14 à 17 Mo</span><span class="chip">fr · en · pcm · ybb</span></div>
+      <p class="formule a" style="--d:8"><b>13 séances</b> : 1 session introductive, 10 modules (le module 4 en deux séances), 1 module de fin.</p>
+    </div>
+    <div class="phones">
+      <div class="phone a" style="--d:3"><img src="assets/img/tel-04-accueil.webp" alt="Accueil du relais"></div>
+      <div class="phone a" style="--d:4"><img src="assets/img/tel-12-sequence-en-cours.webp" alt="Séquence en cours"></div>
+      <div class="phone a" style="--d:5"><img src="assets/img/tel-14-seance-signee-certificats.webp" alt="Séance signée et certificats"></div>
+      <span class="ptag a" style="--d:6;left:30px;bottom:40px">Accueil</span>
+      <span class="ptag a" style="--d:7;left:400px;bottom:110px">Séquence minutée</span>
+      <span class="ptag a" style="--d:8;right:20px;bottom:40px">Séance signée</span>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>L'application du relais contient les 13 séances du guide. Elle déroule chaque séance minute par minute, joue les contes en langue locale, et prend les présences sans aucun nom. Elle mesure la fidélité toute seule, et ne délivre le certificat qu'à qui a tout suivi. Moins de 17 mégaoctets, dès Android 5.</p>
+  </aside>
+</section>
+
+<!-- 9 · PRINCIPE -->
+<section class="slide dark" data-label="Innovation" data-cue="3:24">
+  <div class="principe">
+    <div>
+      <div class="kick a">Innovation · sûr par construction</div>
+      <h2 class="a" style="--d:1"><span class="safran">L'IA ne génère jamais de parole.</span></h2>
+      <p class="lead a" style="--d:2">Elle retrouve la bonne parole, enregistrée par une voix humaine, validée par le MINPROFF.</p>
+      <div class="zero a" style="--d:3"><span class="chip s"><svg class="ico"><use href="#i-coins"/></svg>0 FCFA d'IA par appel</span><span class="chip">26 voix humaines enregistrées</span></div>
+    </div>
+    <div class="browser a right" style="--d:3;align-self:start;margin-top:20px"><div class="bar"><i></i><i></i><i></i><span>tokam-voix.vercel.app</span></div><img src="assets/img/voix-03-appel-reponse-yemba.webp" alt="Réponse en yemba"></div>
+  </div>
+  <div class="pipe">
+    <div class="node a" style="--d:4"><svg class="ico"><use href="#i-keypad"/></svg><b>Le parent demande</b><span>par touches, ou avec ses mots</span></div>
+    <div class="node a" style="--d:5"><svg class="ico"><use href="#i-shield"/></svg><b>Alerte d'abord</b><span>avant toute recherche</span>
+      <div class="branch r"><svg class="ico"><use href="#i-alert"/></svg>Danger : un travailleur social, tout de suite</div></div>
+    <div class="node a" style="--d:6"><svg class="ico"><use href="#i-search"/></svg><b>Recherche locale</b><span>par les mots et par le sens</span>
+      <div class="branch i"><svg class="ico"><use href="#i-help"/></svg>Pas sûr : « je ne sais pas », le relais rappelle</div></div>
+    <div class="node ok a" style="--d:7"><svg class="ico"><use href="#i-volume"/></svg><b>La voix humaine validée</b><span>jouée telle quelle, avec son module source</span></div>
+  </div>
+  <aside class="notes">
+    <p>Notre innovation : l'IA ne génère jamais de parole. Elle retrouve la bonne parole, enregistrée par une voix humaine, validée par le ministère. Le parent pose sa question ; TOKAM joue la bonne réponse, avec son module source. S'il n'est pas sûr, il dit « je ne sais pas », et le relais rappelle. Si un enfant est en danger, il passe la main à un travailleur social. Et l'IA coûte zéro franc par appel.</p>
+  </aside>
+</section>
+
+<!-- 10 · IMPACT -->
+<section class="slide light" data-label="Impact" data-cue="3:46">
+  <div class="kick a">Impact</div>
+  <h2 class="a" style="--d:1">Des parents atteints. <span class="hl">Et enfin, des chiffres.</span></h2>
+  <div class="kpis">
+    <div class="kpi a" style="--d:2"><div class="v">3</div><div class="l">communes de la Menoua</div></div>
+    <div class="kpi a" style="--d:3"><div class="v"><span class="num" data-to="60">60</span></div><div class="l">relais formés</div></div>
+    <div class="kpi a" style="--d:4"><div class="v"><span class="num" data-to="2400">2 400</span></div><div class="l">parents, en 3 mois</div></div>
+    <div class="kpi alt a" style="--d:5"><div class="v">≈ <span class="num" data-to="1700">1 700</span></div><div class="l">certificats (hypothèse prudente : 70 %)</div></div>
+  </div>
+  <div class="imp">
+    <div class="inds">
+      <div class="ind a" style="--d:6"><svg class="ico"><use href="#i-chart"/></svg>Progression séance par séance</div>
+      <div class="ind a" style="--d:6"><svg class="ico"><use href="#i-book"/></svg>Complétion par module</div>
+      <div class="ind a" style="--d:7"><svg class="ico"><use href="#i-clip"/></svg>Assiduité</div>
+      <div class="ind a" style="--d:7"><svg class="ico"><use href="#i-check"/></svg>Fidélité au guide</div>
+      <div class="ind a" style="--d:8"><svg class="ico"><use href="#i-users"/></svg>Équité : sexe, rôle, langue, handicap</div>
+      <div class="ind a" style="--d:8"><svg class="ico"><use href="#i-heart"/></svg>Pratiques : avant / après</div>
+      <div class="ind a" style="--d:9"><svg class="ico"><use href="#i-keypad"/></svg>Usage de TOKAM Voix</div>
+      <div class="ind a" style="--d:9"><svg class="ico"><use href="#i-alert"/></svg>Alertes et délai de prise en charge</div>
+    </div>
+    <div class="browser a right" style="--d:7"><span class="badge-demo">Données de démonstration</span><div><div class="bar"><i></i><i></i><i></i><span>/pilotage · acquis et pratiques</span></div><img src="assets/img/pil-acquis.webp" alt="Acquis et changement de pratiques"></div></div>
+  </div>
+  <aside class="notes">
+    <p>L'impact. Le pilote, c'est trois communes de la Menoua, 60 relais, 2 400 parents, et environ 1 700 certificats, avec une hypothèse prudente. Et pour la première fois, le ministère voit ses indicateurs : progression, complétion, assiduité, fidélité, équité, alertes, et l'évolution des pratiques, avant et après.</p>
+  </aside>
+</section>
+
+<!-- 11 · FAISABILITE -->
+<section class="slide light" data-label="Faisabilité" data-cue="4:06">
+  <div class="kick a">Faisabilité</div>
+  <h2 class="a" style="--d:1">Le produit existe. <span class="hl">Le pilote finance le terrain.</span></h2>
+  <div class="tl a" style="--d:2">
+    <div class="tl-weeks"><span>S1</span><span>S2</span><span>S3</span><span>S4</span><span>S5</span><span>S6</span><span>S7</span><span>S8</span><span>S9</span><span>S10</span><span>S11</span><span>S12</span></div>
+    <div class="tl-phases">
+      <div class="ph p1"><b>1 · Préparer</b><span>cadrage, co-conception, tests d'usage, corpus validé</span></div>
+      <div class="ph p2"><b>2 · Lancer</b><span>60 relais formés, canal Voix ouvert, premières séances</span></div>
+      <div class="ph p3"><b>3 · Monter en charge</b><span>2ᵉ vague, certificats, enquête de sortie, remise</span></div>
+    </div>
+    <div class="jalons">
+      <div class="jal" style="grid-column:2/span 2">S2 · accord de la délégation</div>
+      <div class="jal" style="grid-column:4/span 2">S4 · corpus validé</div>
+      <div class="jal" style="grid-column:6/span 2">S5 · 80 % des relais OK</div>
+      <div class="jal" style="grid-column:8/span 3">S8 · fidélité &gt; 75 %</div>
+    </div>
+  </div>
+  <div class="budget">
+    <div class="btot a" style="--d:4"><div class="v"><span class="num" data-to="5024000">5 024 000</span></div><div class="l">FCFA · 3 mois · 60 relais · 2 400 parents</div></div>
+    <div class="a" style="--d:5">
+      <div class="stack"><div style="flex:2240;background:var(--indigo)">Développement</div><div style="flex:2545;background:var(--feuille)">Déploiement et fonctionnement</div><div style="flex:239;background:var(--safran);padding:0"></div></div>
+      <div class="slegend"><div><b>2 240 000</b>développement, payé une fois</div><div><b>2 545 000</b>déploiement et fonctionnement</div><div><b>239 000</b>imprévus 5 %</div></div>
+      <p class="apport">+ environ 2 000 000 FCFA apportés par le porteur : prototype, serveur, matériel de prise de son.</p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>C'est faisable, parce que le produit existe déjà : le pilote finance le terrain, pas l'invention. Douze semaines : préparer, lancer, monter en charge, avec des jalons. Budget : 5 024 000 francs CFA.</p>
+  </aside>
+</section>
+
+<!-- 12 · DURABILITE -->
+<section class="slide dark" data-label="Durabilité" data-cue="4:27">
+  <div class="kick a">Durabilité · modèle économique</div>
+  <h2 class="a" style="--d:1">Un bien public numérique. <span class="hl">Pas un abonnement.</span></h2>
+  <div class="dur">
+    <div class="cost">
+      <div class="crow a" style="--d:2"><div class="l">Coût par parent, pilote, développement compris</div><div class="cbar c1" style="--w:100%">2 093<small>FCFA</small></div></div>
+      <div class="crow a" style="--d:3"><div class="l">Coût par parent, chaque nouvelle région</div><div class="cbar c2" style="--w:42%">≈ 600<small>FCFA</small></div></div>
+      <p class="cnote a" style="--d:4">Le développement est payé une fois : plus on s'étend, moins chaque parent coûte.</p>
+    </div>
+    <div class="pillars">
+      <div class="pill a right" style="--d:3"><svg class="ico"><use href="#i-code"/></svg><div><b>Code sous licence ouverte</b><span>repris par qui le MINPROFF veut, sans permission</span></div></div>
+      <div class="pill a right" style="--d:4"><svg class="ico"><use href="#i-mic"/></svg><div><b>Corpus propriété du programme</b><span>les voix appartiennent au programme national</span></div></div>
+      <div class="pill a right" style="--d:5"><svg class="ico"><use href="#i-coins"/></svg><div><b>Aucune API payante</b><span>modèles libres, en local · hébergement ≈ 200 000 à 240 000 FCFA / an</span></div></div>
+      <div class="pill a right" style="--d:6"><svg class="ico"><use href="#i-building"/></svg><div><b>Hébergé par le MINPROFF</b><span>appui technique UNICEF · maintenance assurée 12 mois après le pilote</span></div></div>
+    </div>
+  </div>
+  <div class="path a" style="--d:7">
+    <div class="step now"><b>Menoua</b><span>pilote · 3 mois</span></div>
+    <div class="step"><b>Ouest + une région anglophone</b><span>12 mois</span></div>
+    <div class="step"><b>National</b><span>région par région, avec les relais du MINPROFF</span></div>
+  </div>
+  <aside class="notes">
+    <p>Et c'est durable : 2 093 francs par parent, environ 600 pour chaque nouvelle région. TOKAM est un bien public : code ouvert, corpus propriété du programme, aucune API payante, fait pour être hébergé par le MINPROFF.</p>
+  </aside>
+</section>
+
+<!-- 13 · INCLUSION -->
+<section class="slide light" data-label="Inclusion" data-cue="4:45">
+  <div class="kick a">Accessibilité et inclusion</div>
+  <h2 class="a" style="--d:1">Jamais d'écran <span class="hl">qui exige de savoir lire.</span></h2>
+  <div class="incl">
+    <div class="hrows">
+      <div class="hrow a" style="--d:2"><div class="ic"><svg class="ico"><use href="#i-eyeoff"/></svg></div><b>Aveugle, malvoyant</b><span>TOKAM Voix est entièrement sonore</span></div>
+      <div class="hrow a" style="--d:3"><div class="ic"><svg class="ico"><use href="#i-keypad"/></svg></div><b>Trouble de la parole</b><span>tout se fait par touches, sans parler</span></div>
+      <div class="hrow a" style="--d:4"><div class="ic"><svg class="ico"><use href="#i-ear"/></svg></div><b>Sourd, malentendant</b><span>boîte à images, transcription de chaque audio</span></div>
+      <div class="hrow a" style="--d:5"><div class="ic"><svg class="ico"><use href="#i-volume"/></svg></div><b>Ne lit pas</b><span>icône + audio partout, une action par écran</span></div>
+      <div class="hrow a" style="--d:6"><div class="ic"><svg class="ico"><use href="#i-home"/></svg></div><b>Village éloigné</b><span>la séance vient au village, l'appel évite le trajet</span></div>
+    </div>
+    <div class="langs a right" style="--d:3">
+      <h3>Quatre langues, des voix d'ici.</h3>
+      <div class="lchips"><span class="chip">Français</span><span class="chip">English</span><span class="chip">Pidgin</span><span class="chip s">Yemba</span></div>
+      <p>Le locuteur ne traduit pas : il dit, avec ses tournures et ses proverbes.</p>
+      <div class="plus">Une langue de plus = une semaine<span>deux locuteurs natifs, aucun modèle à entraîner</span></div>
+    </div>
+  </div>
+  <p class="incl-foot a" style="--d:8"><svg class="ico"><use href="#i-users"/></svg>Tests d'usage prévus au mois 1 avec une organisation de personnes handicapées de l'Ouest.</p>
+  <aside class="notes">
+    <p>Enfin, l'inclusion. Aucun écran n'exige de savoir lire. Une personne aveugle utilise l'appel ; une personne qui ne peut pas parler navigue par touches. Et ajouter une langue, c'est une semaine d'enregistrement avec deux locuteurs, pas un modèle à entraîner.</p>
+  </aside>
+</section>
+
+<!-- 14 · DEMO -->
+<section class="slide dark" data-label="Démo" data-cue="4:55">
+  <div class="kick a">Démonstration · 5 minutes, en direct</div>
+  <h2 class="a" style="--d:1">Assez parlé. <span class="hl">Je vous montre.</span></h2>
+  <div class="demo3">
+    <div class="dcard a" style="--d:2"><div class="k">1</div><svg class="ico ic"><use href="#i-plane"/></svg><h3>L'app du relais, en mode avion</h3><p>Une séance du module 8 : présences, séquences, voix, certificat.</p><span class="u">APK Android · sur ce téléphone</span></div>
+    <div class="dcard a" style="--d:3"><div class="k">2</div><svg class="ico ic"><use href="#i-keypad"/></svg><h3>TOKAM Voix, en yemba</h3><p>Un appel à touches, la bonne voix, « je ne sais pas », l'alerte.</p><span class="u">tokam-voix.vercel.app</span></div>
+    <div class="dcard a" style="--d:4"><div class="k">3</div><svg class="ico ic"><use href="#i-chart"/></svg><h3>Le tableau de bord reçoit la séance</h3><p>Le relais retrouve le réseau : la séance remonte au pilotage.</p><span class="u">tokam-plateforme.vercel.app</span></div>
+  </div>
+  <aside class="notes">
+    <p>Assez parlé : je vous montre. En trois temps : l'application du relais en mode avion, TOKAM Voix en yemba, et le tableau de bord qui reçoit la séance.</p>
+    <p><em>[Passer à la démo : voir le script minuté. Revenir ensuite sur la slide suivante pour conclure.]</em></p>
+  </aside>
+</section>
+
+<!-- 15 · CLOTURE -->
+<section class="slide dark s-end" data-label="Clôture" data-cue="après la démo">
+  <p class="end1 a">On ne multiplie pas le message.<span class="safran">On multiplie le facilitateur.</span></p>
+  <p class="end2 a" style="--d:2">Et on rend la parole au parent qui ne sait ni lire, ni se connecter.</p>
+  <div class="endbrand a" style="--d:4"><img src="assets/img/logo-tokam.svg" alt=""><b>TOKAM</b><span>parle-lui. Merci.</span></div>
+  <div class="links a" style="--d:5"><span class="chip">tokam-plateforme.vercel.app</span><span class="chip">tokam-voix.vercel.app</span><span class="chip">tokam-parentalite.vercel.app</span></div>
+  <aside class="notes">
+    <p>Pour finir. On ne multiplie pas le message : on multiplie le facilitateur. Et on rend la parole au parent qui ne sait ni lire, ni se connecter. TOKAM : parle-lui. Merci.</p>
+  </aside>
+</section>
+
+<!-- ================= ANNEXES ================= -->
+
+<section class="slide light annex" data-label="Annexe A1" data-annex="A1">
+  <div class="kick">Annexe A1 · Budget détaillé du pilote</div>
+  <h2>5 024 000 FCFA · 3 mois · 2 093 FCFA par parent</h2>
+  <table class="t">
+    <tr><th>Poste</th><th class="r">FCFA</th></tr>
+    <tr class="sub"><td>Développement (dépense non récurrente)</td><td class="r">2 240 000</td></tr>
+    <tr><td class="ind">Développement applicatif : 10 modules, hors-ligne, téléphonie</td><td class="r">1 000 000</td></tr>
+    <tr><td class="ind">Corpus audio : 3 langues × 10 modules</td><td class="r">1 000 000</td></tr>
+    <tr><td class="ind">60 kits d'images plastifiés × 4 000</td><td class="r">240 000</td></tr>
+    <tr class="sub"><td>Déploiement et fonctionnement (3 mois)</td><td class="r">2 545 000</td></tr>
+    <tr><td class="ind">Supervision clinique (psychologue) · Formation des 60 relais (3 ateliers de 2 jours)</td><td class="r">600 000 · 550 000</td></tr>
+    <tr><td class="ind">10 téléphones Android × 45 000 · Forfaits data des relais (synchro seulement)</td><td class="r">450 000 · 315 000</td></tr>
+    <tr><td class="ind">Suivi-évaluation (enquêtes avant/après) · Minutes vocales du canal Voix</td><td class="r">250 000 · 200 000</td></tr>
+    <tr><td class="ind">Hébergement, domaine, sauvegardes (12 mois)</td><td class="r">180 000</td></tr>
+    <tr class="sub"><td>Imprévus 5 % (jamais pris sur la supervision, l'accessibilité ou la validation)</td><td class="r">239 000</td></tr>
+    <tr class="tot"><td>Total · + ≈ 2 000 000 apportés par le porteur</td><td class="r">5 024 000</td></tr>
+  </table>
+  <aside class="notes"><p><em>[Si question sur le budget.]</em> 2 093 francs par parent développement compris, 1 060 en fonctionnement seul, environ 600 pour une nouvelle région. 10 téléphones seulement : la plupart des relais en ont déjà un. Le yemba sans prestataire : je suis locuteur.</p></aside>
+</section>
+
+<section class="slide light annex" data-label="Annexe A2" data-annex="A2">
+  <div class="kick">Annexe A2 · Architecture</div>
+  <h2>Hors ligne d'abord. Rien de verrouillé.</h2>
+  <div class="arch">
+    <div class="box"><div class="who">Relais</div><b>TOKAM Terrain</b><ul><li>App Android native (Flutter), dès Android 5.0</li><li>Base locale SQLite, audio dans le téléphone</li><li>Synchro delta quand le réseau passe</li><li>Secours : QR code, fichier, Wi-Fi Direct</li></ul></div>
+    <div class="box"><div class="who">Parent</div><b>TOKAM Voix</b><ul><li>Parcours à touches (DTMF), note vocale</li><li>Whisper local, français (pas d'ASR en yemba)</li><li>Recherche hybride : mots (BM25) + sens (embeddings multilingues, en local)</li><li>Alerte détectée avant toute recherche</li></ul></div>
+    <div class="box"><div class="who">MINPROFF · UNICEF</div><b>Plateforme</b><ul><li>Espace cours : le guide, séquence par séquence</li><li>Pilotage : indicateurs, équité, alertes</li><li>Export CSV agrégé et anonymisé</li><li>PostgreSQL, conteneurs, serveur standard</li></ul></div>
+  </div>
+  <div class="arch-mid">
+    <div class="pipe-h">Téléphones des relais → /api/sync (idempotente : un paquet reçu deux fois compte une fois)</div>
+    <svg class="ico" style="font-size:48px;color:var(--safran)"><use href="#i-sync"/></svg>
+    <div class="pipe-h" style="background:var(--feuille)">TOKAM Studio → corpus de voix humaines validées, avec consentement</div>
+  </div>
+  <aside class="notes"><p><em>[Si question technique.]</em> Aucun fournisseur d'IA : les modèles sont libres et tournent en local. Le corpus et l'index restent au programme.</p></aside>
+</section>
+
+<section class="slide light annex" data-label="Annexe A3" data-annex="A3">
+  <div class="kick">Annexe A3 · Données et protection</div>
+  <h2>Aucune donnée identifiant un enfant.</h2>
+  <div class="cols2">
+    <div class="box ok"><h3><svg class="ico"><use href="#i-check"/></svg>Ce que TOKAM garde</h3><ul><li>Numéro de téléphone <b>haché</b> (SHA-256 + sel secret) : on reconnaît le parent, on ne retrouve pas le numéro</li><li>Commune</li><li>Tranche d'âge de l'enfant : 0-2, 3-5, 6-11, 12-17</li><li>Langue</li></ul></div>
+    <div class="box no"><h3><svg class="ico"><use href="#i-lock"/></svg>Ce qu'il ne garde jamais</h3><ul><li>Le nom d'un enfant</li><li>Une photo</li><li>L'âge précis d'un enfant</li><li>Un numéro en clair</li></ul></div>
+  </div>
+  <div class="cols2" style="margin-top:28px">
+    <div class="box"><ul style="margin:0"><li>Consentement audio enregistré avant tout usage d'une voix</li><li>Appareils partagés : aucune session parent persistante, purge à la fermeture</li></ul></div>
+    <div class="box"><ul style="margin:0"><li>Conservation 24 mois, suppression sur demande</li><li>Accès par rôle, exports MINPROFF agrégés et anonymisés</li></ul></div>
+  </div>
+  <aside class="notes"><p><em>[Si question sur la vie privée ou un téléphone volé.]</em> Le voleur n'apprend rien : aucun nom, aucun numéro en clair, aucune donnée sur un enfant.</p></aside>
+</section>
+
+<section class="slide light annex" data-label="Annexe A4" data-annex="A4">
+  <div class="kick">Annexe A4 · Plan de travail · 12 semaines à compter du démarrage</div>
+  <h2>Trois mois, quatre jalons de décision.</h2>
+  <table class="t">
+    <tr><th style="width:250px">Mois</th><th>Ce qu'on fait</th><th style="width:520px">Ce qu'on livre</th></tr>
+    <tr><td><b>1 · Préparer</b></td><td>S1 cadrage MINPROFF/UNICEF, contrat psychologue · S2 délégation, relais, atelier de co-conception · S3 tests d'usage (parents peu lettrés, organisation de personnes handicapées) · S4 corpus enregistré et validé, démarche numéro court</td><td>Note de cadrage, circuit de référencement, rapport de test, corpus validé, app v1</td></tr>
+    <tr><td><b>2 · Lancer</b></td><td>S5 formation des 60 relais, téléphones et kits · S6 canal Voix ouvert, enquête de base · S7-S8 premières séances, supervision hebdomadaire</td><td>60 relais formés, canal Voix ouvert, rapport mensuel n° 1</td></tr>
+    <tr><td><b>3 · Monter en charge</b></td><td>S9-S10 deuxième vague, premiers certificats · S11 enquête de sortie, entretiens · S12 rapport, remise du code et de la documentation</td><td>Rapport final, feuille de route nationale</td></tr>
+  </table>
+  <div class="jalons" style="grid-template-columns:repeat(4,1fr);margin-top:30px"><div class="jal">Fin S2 : accord écrit de la délégation régionale</div><div class="jal">Fin S4 : corpus validé par le MINPROFF</div><div class="jal">Fin S5 : 80 % des relais réussissent une séance test</div><div class="jal">Fin S8 : fidélité &gt; 75 % avant de monter en charge</div></div>
+  <aside class="notes"><p><em>[Si question sur le calendrier.]</em> Les dates d'août sont passées : le plan court sur douze semaines à compter du démarrage convenu avec l'UNICEF.</p></aside>
+</section>
+
+<section class="slide light annex" data-label="Annexe A5" data-annex="A5">
+  <div class="kick">Annexe A5 · Indicateurs et mesure du changement</div>
+  <h2>Mesurer sans surpromettre, en trois niveaux.</h2>
+  <div class="levels">
+    <div class="box"><div class="n">1</div><h3>Participation et qualité</h3><ul><li>Automatique, depuis les téléphones</li><li>Parents inscrits, présents, certifiés</li><li>Assiduité, complétion par module</li><li>Fidélité d'exécution, mesurée par le déroulé</li></ul></div>
+    <div class="box"><div class="n">2</div><h3>Acquis</h3><ul><li>Questions d'évaluation du guide à la fin de chaque séance</li><li>Usage de TOKAM Voix : appels, réponses, « je ne sais pas »</li><li>Ventilation : sexe, rôle, langue, tranche d'âge, handicap</li></ul></div>
+    <div class="box"><div class="n">3</div><h3>Pratiques</h3><ul><li>Enquête avant / après sur un échantillon tiré au sort</li><li>Item national sur le châtiment corporel</li><li>Entretiens relais et parents</li><li>Suivi à 6-12 mois : les parents restent joignables par Voix</li></ul></div>
+  </div>
+  <p class="src" style="margin-top:26px">Le protocole est à valider avec les équipes UNICEF et MINPROFF. Les chiffres du tableau de bord actuel sont des données de démonstration.</p>
+  <aside class="notes"><p><em>[Si question sur le changement de comportement.]</em> En trois mois, on mesure un changement déclaré ; un changement durable demande un suivi à six ou douze mois.</p></aside>
+</section>
+
+<section class="slide light annex" data-label="Annexe A6" data-annex="A6">
+  <div class="kick">Annexe A6 · Risques et parades</div>
+  <h2>Chaque risque a sa parade.</h2>
+  <table class="t">
+    <tr><th style="width:560px">Risque</th><th>Ce qu'on fait</th></tr>
+    <tr><td>Pas de réseau</td><td>Hors ligne d'abord ; synchro opportuniste ; QR code et fichier en secours</td></tr>
+    <tr><td>Pas de reconnaissance vocale en yemba</td><td>Navigation par touches et mots-clés courts</td></tr>
+    <tr><td>Numéro court MTN / Orange non obtenu</td><td>Notes vocales et rappel par le relais : le pilote n'est pas bloqué</td></tr>
+    <tr><td>L'IA dit une bêtise</td><td>Impossible par construction : elle joue des voix validées ou dit « je ne sais pas »</td></tr>
+    <tr><td>Un enfant en danger</td><td>Détection avant toute recherche, mise en relation avec un travailleur social</td></tr>
+    <tr><td>Contenu enregistré faux</td><td>Double validation : psychologue, puis MINPROFF ; le manquant est marqué, jamais inventé</td></tr>
+    <tr><td>Fidélité gonflée par un relais</td><td>Elle vient de la navigation et des durées réelles, pas d'une case cochée</td></tr>
+    <tr><td>Porteur unique indisponible</td><td>Code ouvert, documentation continue, engagement de transfert de 12 mois</td></tr>
+  </table>
+  <aside class="notes"><p><em>[Si question sur les risques.]</em> Commencer par la réponse, puis la preuve.</p></aside>
+</section>
+
+<section class="slide dark annex" data-label="Secours B1" data-annex="B1">
+  <div class="kick">Démo de secours · B1 · TOKAM Terrain, en mode avion</div>
+  <div class="secours">
+    <div><div class="phone"><img src="assets/img/tel-10-liste-de-presence.webp" alt=""></div><p class="scap" style="color:#A9BCD3">Présences, sans nom</p></div>
+    <div><div class="phone"><img src="assets/img/tel-12-sequence-en-cours.webp" alt=""></div><p class="scap" style="color:#A9BCD3">Séquence minutée</p></div>
+    <div><div class="phone"><img src="assets/img/tel-14-seance-signee-certificats.webp" alt=""></div><p class="scap" style="color:#A9BCD3">Séance signée, certificats</p></div>
+    <div><div class="phone"><img src="assets/img/tel-15-tableau-de-bord.webp" alt=""></div><p class="scap" style="color:#A9BCD3">Tableau de bord du relais</p></div>
+    <div><div class="phone"><img src="assets/img/tel-19-envoi-file-attente.webp" alt=""></div><p class="scap" style="color:#A9BCD3">Envoi, QR, fichier</p></div>
+  </div>
+  <aside class="notes"><p><em>[Plan B si le téléphone ne s'affiche pas.]</em> Commenter chaque écran de gauche à droite, comme dans le script de démo.</p></aside>
+</section>
+
+<section class="slide light annex" data-label="Secours B2" data-annex="B2">
+  <div class="kick">Démo de secours · B2 · TOKAM Voix</div>
+  <div class="grid2">
+    <div><div class="browser"><div class="bar"><i></i><i></i><i></i><span>Menu en yemba</span></div><img src="assets/img/voix-02b-appel-menu-yemba.webp" alt=""></div></div>
+    <div><div class="browser"><div class="bar"><i></i><i></i><i></i><span>Réponse validée, module 8</span></div><img src="assets/img/voix-03-appel-reponse-yemba.webp" alt=""></div></div>
+    <div><div class="browser"><div class="bar"><i></i><i></i><i></i><span>« Je ne sais pas », sans deviner</span></div><img src="assets/img/voix-06-question-je-ne-sais-pas.webp" alt=""></div></div>
+    <div><div class="browser"><div class="bar"><i></i><i></i><i></i><span>Alerte : un humain, tout de suite</span></div><img src="assets/img/voix-04-appel-alerte.webp" alt=""></div></div>
+  </div>
+  <aside class="notes"><p><em>[Plan B si TOKAM Voix ne charge pas.]</em> Montrer les quatre écrans ; rejouer la voix de la slide 1 avec la touche A.</p></aside>
+</section>
+
+<section class="slide light annex" data-label="Secours B3" data-annex="B3">
+  <div class="kick">Démo de secours · B3 · Plateforme : pilotage et cours</div>
+  <div class="grid2">
+    <div><div class="browser" style="position:relative;overflow:visible"><span class="badge-demo">Données de démonstration</span><div style="border-radius:20px;overflow:hidden"><div class="bar"><i></i><i></i><i></i><span>/pilotage</span></div><img src="assets/img/pil-haut.webp" alt=""></div></div></div>
+    <div><div class="browser"><div class="bar"><i></i><i></i><i></i><span>/pilotage · progression</span></div><img src="assets/img/pil-progression.webp" alt=""></div></div>
+    <div><div class="browser"><div class="bar"><i></i><i></i><i></i><span>/cours</span></div><img src="assets/img/cours.webp" alt=""></div></div>
+    <div><div class="browser"><div class="bar"><i></i><i></i><i></i><span>/cours · module 8, déroulé minuté</span></div><img src="assets/img/module8.webp" alt=""></div></div>
+  </div>
+  <aside class="notes"><p><em>[Plan B si pas de réseau dans la salle.]</em> Dire clairement : données de démonstration, qui reproduisent le pilote prévu.</p></aside>
+</section>
+
+</main>
+
+<div id="hud"><i></i></div>
+<div id="black"></div>
+<div id="pv"></div>
+<audio id="voix" preload="auto"></audio>
+
+<script>
+(() => {
+  const WAVE = [0.16,0.67,0.5,0.53,0.55,0.7,0.05,1.0,0.75,0.5,0.44,0.18,0.35,0.21,0.43,0.57,0.67,0.67,0.61,0.35,0.33,0.26,0.28,0.05,0.28,0.39,0.69,0.22,0.03,0.01,0.51,0.66,0.6,0.57,0.88,0.46,0.51,0.65,0.37,0.24,0.33,0.21,0.15,0.26,0.18,0.15,0.32,0.12,0.24,0.56,0.32,0.16,0.01,0.01,0.0,0.9,0.72,0.55,0.34,0.94,0.64,0.9,0.52,0.42,0.54,0.3,0.09,0.29,0.39,0.58,0.22,0.02];
+  const qs = new URLSearchParams(location.search);
+  const PRESENTER = qs.has('presenter');
+  const STATIC = qs.has('static') || matchMedia('print').matches;
+  if (STATIC) document.documentElement.classList.add('static');
+
+  const deck = document.getElementById('deck');
+  const slides = [...deck.querySelectorAll(':scope > .slide')];
+  const mainCount = slides.filter(s => !s.dataset.annex).length;
+  const audio = document.getElementById('voix');
+  let cur = 0, step = 0, t0 = null, popup = null, digits = '';
+
+  /* pied de page + vague */
+  slides.forEach((s, i) => {
+    const f = document.createElement('div');
+    f.className = 'foot';
+    const n = s.dataset.annex ? s.dataset.annex : String(i + 1).padStart(2, '0') + ' / ' + String(mainCount).padStart(2, '0');
+    f.innerHTML = '<span class="b"><img src="assets/img/logo-tokam.svg" alt="">TOKAM</span><span class="n">' + (s.dataset.label || '') + ' · ' + n + '</span>';
+    if (!s.classList.contains('s-hook')) s.appendChild(f);
+  });
+  document.querySelectorAll('.wave').forEach(w => {
+    w.innerHTML = WAVE.map(v => '<i style="height:' + Math.max(10, Math.round(v * 130)) + 'px"></i>').join('');
+  });
+  const hook = slides[0];
+  const bars = [...hook.querySelectorAll('.wave i')];
+
+  const nsteps = s => Math.max(0, ...[...s.querySelectorAll('[data-f]')].map(e => +e.dataset.f));
+  const fmt = (v) => Math.round(v).toLocaleString('fr-FR').replace(/ | /g, ' ');
+
+  function count(root) {
+    if (STATIC) return;
+    root.querySelectorAll('.num[data-to]').forEach(el => {
+      const to = +el.dataset.to, d = 1500, st = performance.now();
+      const tick = (now) => {
+        const p = Math.min(1, (now - st) / d), e = 1 - Math.pow(1 - p, 3);
+        el.textContent = fmt(to * e);
+        if (p < 1) requestAnimationFrame(tick); else el.textContent = fmt(to);
+      };
+      el.textContent = '0';
+      setTimeout(() => requestAnimationFrame(tick), 350);
+    });
+  }
+
+  function fit() {
+    const k = Math.min(innerWidth / 1920, innerHeight / 1080);
+    document.documentElement.style.setProperty('--k', k);
+  }
+  addEventListener('resize', fit); fit();
+
+  function applySteps(s, st, animate) {
+    s.querySelectorAll('[data-f]').forEach(e => {
+      const v = +e.dataset.f <= st;
+      if (v && !e.classList.contains('vis')) { e.classList.add('vis'); if (animate) count(e); }
+      else if (!v) e.classList.remove('vis');
+    });
+    if (s === hook) hook.classList.toggle('done', st >= 1);
+  }
+
+  function render(animate = true) {
+    slides.forEach((s, i) => s.classList.toggle('on', i === cur));
+    applySteps(slides[cur], step, animate);
+    document.querySelector('#hud i').style.width = ((cur + 1) / slides.length * 100) + '%';
+    if (!PRESENTER && !STATIC) history.replaceState(null, '', '#' + (cur + 1));
+    sendState();
+    renderPV();
+  }
+
+  function go(i, st = 0) {
+    i = Math.max(0, Math.min(slides.length - 1, i));
+    if (i !== cur) {
+      stopAudio();
+      cur = i; step = st;
+      render(false);
+      const s = slides[cur];
+      s.querySelectorAll('.num[data-to]').forEach(el => { if (!el.closest('[data-f]')) count({querySelectorAll: () => [el]}); });
+      if (cur > 0 && t0 === null) t0 = Date.now();
+    } else { step = st; render(true); }
+  }
+
+  /* audio de l'accroche */
+  function playAudio() {
+    audio.src = hook.dataset.audio;
+    audio.currentTime = 0;
+    audio.play().catch(() => {});
+    hook.classList.add('playing');
+    if (t0 === null) t0 = Date.now();
+    sendState();
+  }
+  function stopAudio() { audio.pause(); hook.classList.remove('playing'); }
+  audio.addEventListener('timeupdate', () => {
+    const p = audio.duration ? audio.currentTime / audio.duration : 0;
+    const n = Math.floor(p * bars.length);
+    bars.forEach((b, i) => b.classList.toggle('lit', i < n));
+  });
+  audio.addEventListener('ended', () => {
+    hook.classList.remove('playing');
+    bars.forEach(b => b.classList.add('lit'));
+    if (cur === 0 && step < 1) { step = 1; render(true); }
+  });
+
+  function next() {
+    const s = slides[cur];
+    if (s === hook && step === 0 && audio.paused && !hook.dataset.played) { hook.dataset.played = '1'; playAudio(); return; }
+    if (step < nsteps(s)) { step++; render(true); }
+    else go(cur + 1);
+  }
+  function prev() {
+    if (step > 0) { step--; render(false); }
+    else if (cur > 0) { const p = cur - 1; go(p, nsteps(slides[p])); }
+  }
+
+  /* ---- liaison avec la fenetre presentateur ---- */
+  function sendState() {
+    const msg = { tokam: 1, type: 'state', cur, step, t0 };
+    if (popup && !popup.closed) popup.postMessage(msg, '*');
+    if (PRESENTER && opener) { /* rien : le presentateur ne pousse que des commandes */ }
+  }
+  function command(cmd, arg) {
+    if (PRESENTER && opener && !opener.closed) { opener.postMessage({ tokam: 1, type: 'cmd', cmd, arg }, '*'); return; }
+    if (cmd === 'next') next(); else if (cmd === 'prev') prev();
+    else if (cmd === 'go') go(arg); else if (cmd === 'reset') { t0 = Date.now(); sendState(); renderPV(); }
+    else if (cmd === 'audio') { go(0); hook.dataset.played = '1'; playAudio(); }
+    else if (cmd === 'black') document.getElementById('black').classList.toggle('on');
+  }
+  addEventListener('message', (e) => {
+    const d = e.data; if (!d || !d.tokam) return;
+    if (d.type === 'cmd' && !PRESENTER) command(d.cmd, d.arg);
+    if (d.type === 'hello' && !PRESENTER) { popup = e.source; sendState(); }
+    if (d.type === 'state' && PRESENTER) { cur = d.cur; step = d.step; t0 = d.t0; slides.forEach((s, i) => s.classList.toggle('on', i === cur)); renderPV(); }
+  });
+
+  /* ---- vue presentateur ---- */
+  const pv = document.getElementById('pv');
+  function cloneSlide(i, st) {
+    const c = slides[i].cloneNode(true);
+    c.classList.add('on'); c.querySelectorAll('[data-f]').forEach(e => e.classList.toggle('vis', +e.dataset.f <= st));
+    if (i === 0 && st >= 1) c.classList.add('done');
+    c.querySelectorAll('.notes').forEach(n => n.remove());
+    return c;
+  }
+  function mini(box, i, st) {
+    box.innerHTML = '';
+    if (i >= slides.length) { box.innerHTML = '<div style="color:#7F93AD;padding:20px;font-size:22px">Fin</div>'; return; }
+    const c = cloneSlide(i, st); box.appendChild(c);
+    const k = box.clientWidth / 1920; c.style.transform = 'scale(' + k + ')'; c.style.width = '1920px'; c.style.height = '1080px';
+  }
+  const mmss = (ms) => { const s = Math.max(0, Math.round(ms / 1000)); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); };
+  const toMs = (c) => { const m = /^(\d+):(\d\d)$/.exec(c || ''); return m ? (+m[1] * 60 + +m[2]) * 1000 : null; };
+  function renderPV() {
+    if (!pv.classList.contains('on')) return;
+    if (!pv.dataset.built) {
+      pv.dataset.built = 1;
+      pv.innerHTML = '<div class="top"><span class="clock" id="pvclock">0:00</span><span id="pvpos"></span><span class="cue" id="pvcue"></span><span class="delta" id="pvdelta"></span>' +
+        '<span class="hint">→ / Espace : suivant · ← : précédent · T : chrono à zéro · A : voix yemba<br>B : écran noir · F : plein écran · chiffres + Entrée : aller à · Échap : fermer</span></div>' +
+        '<div class="col"><span class="lbl">Écran projeté</span><div class="mini" id="pvcur"></div><span class="lbl">Notes</span><div class="notesbox" id="pvnotes"></div></div>' +
+        '<div class="col"><span class="lbl">Ensuite</span><div class="mini" id="pvnext"></div><span class="lbl">Repères</span><div class="notesbox" id="pvcues" style="font-size:22px"></div></div>';
+    }
+    const s = slides[cur], ns = nsteps(s);
+    const nxt = step < ns ? [cur, step + 1] : [cur + 1, 0];
+    mini(document.getElementById('pvcur'), cur, step);
+    mini(document.getElementById('pvnext'), nxt[0], nxt[0] < slides.length ? (nxt[0] === cur ? nxt[1] : nsteps(slides[nxt[0]])) : 0);
+    const notes = s.querySelector('.notes');
+    document.getElementById('pvnotes').innerHTML = (ns ? '<p class="stepinfo">Étape ' + step + ' / ' + ns + '</p>' : '') + (notes ? notes.innerHTML : '');
+    document.getElementById('pvpos').textContent = (s.dataset.annex || (cur + 1) + ' / ' + mainCount) + ' · ' + (s.dataset.label || '');
+    document.getElementById('pvcue').textContent = s.dataset.cue ? 'fin visée : ' + s.dataset.cue : '';
+    document.getElementById('pvcues').innerHTML = slides.filter(x => x.dataset.cue).map((x) => {
+      const i = slides.indexOf(x);
+      return '<div style="' + (i === cur ? 'color:#F2A516;font-weight:700' : '') + '">' + (i + 1) + '. ' + x.dataset.label + ' → ' + x.dataset.cue + '</div>';
+    }).join('');
+    tickPV();
+  }
+  function tickPV() {
+    if (!pv.classList.contains('on')) return;
+    const el = t0 ? Date.now() - t0 : 0;
+    document.getElementById('pvclock').textContent = mmss(el);
+    const cue = toMs(slides[cur].dataset.cue), d = document.getElementById('pvdelta');
+    if (cue !== null && t0) { const diff = el - cue; d.textContent = diff > 0 ? '+' + mmss(diff) + ' de retard possible' : 'marge ' + mmss(-diff); d.className = 'delta ' + (diff > 0 ? 'late' : 'ok'); }
+    else d.textContent = '';
+  }
+  setInterval(tickPV, 500);
+  function togglePV(force) {
+    pv.classList.toggle('on', force ?? !pv.classList.contains('on'));
+    renderPV();
+  }
+
+  /* ---- clavier / clic ---- */
+  addEventListener('keydown', (e) => {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    const k = e.key;
+    if (/^[0-9]$/.test(k)) { digits += k; return; }
+    if (k === 'Enter' && digits) { command('go', +digits - 1); digits = ''; return; }
+    digits = '';
+    if (['ArrowRight', 'PageDown', ' ', 'Enter', 'ArrowDown'].includes(k)) { e.preventDefault(); command('next'); }
+    else if (['ArrowLeft', 'PageUp', 'ArrowUp', 'Backspace'].includes(k)) { e.preventDefault(); command('prev'); }
+    else if (k === 'Home') command('go', 0);
+    else if (k === 'End') command('go', mainCount - 1);
+    else if (k === 'f' || k === 'F') { if (!document.fullscreenElement) document.documentElement.requestFullscreen().catch(() => {}); else document.exitFullscreen(); }
+    else if (k === 'p' && !PRESENTER) {
+      popup = window.open(location.pathname + '?presenter', 'tokam-presentateur', 'width=1500,height=950');
+      if (!popup) togglePV(); else setTimeout(sendState, 600);
+    }
+    else if (k === 'P' || k === 'n' || k === 'N') togglePV();
+    else if (k === 'Escape' && !PRESENTER) togglePV(false);
+    else if (k === 't' || k === 'T') command('reset');
+    else if (k === 'a' || k === 'A') command('audio');
+    else if (k === 'b' || k === 'B' || k === '.') command('black');
+  });
+  deck.addEventListener('click', (e) => {
+    if (e.target.closest('.play')) { e.stopPropagation(); hook.dataset.played = '1'; playAudio(); return; }
+    command('next');
+  });
+
+  /* ---- demarrage ---- */
+  const h = parseInt(location.hash.slice(1), 10);
+  if (h > 0) cur = Math.min(slides.length - 1, h - 1);
+  if (STATIC) { step = nsteps(slides[cur]); bars.forEach(b => b.classList.add('lit')); }
+  slides[cur].classList.add('on');
+  applySteps(slides[cur], step, false);
+  render(false);
+  if (PRESENTER) {
+    document.title = 'TOKAM — Présentateur';
+    togglePV(true);
+    if (opener) opener.postMessage({ tokam: 1, type: 'hello' }, '*');
+  } else if (!STATIC) {
+    const t = document.createElement('div'); t.className = 'toast';
+    t.innerHTML = '<b>F</b> plein écran · <b>P</b> fenêtre présentateur · <b>N</b> notes ici · <b>→</b> suivant';
+    document.body.appendChild(t); setTimeout(() => t.style.opacity = 0, 4500); setTimeout(() => t.remove(), 5200);
+  }
+})();
+</script>
+</body>
+</html>

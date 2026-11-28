@@ -1,71 +1,75 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 
+import 'app/etat_app.dart';
+import 'app/localisation.dart';
 import 'data/base_locale.dart';
-import 'data/depot_contenu.dart';
-import 'data/depot_session.dart';
-import 'domain/module.dart';
-import 'ui/accueil/ecran_accueil.dart';
+import 'l10n/app_localizations.dart';
+import 'ui/coquille.dart';
+import 'ui/demarrage.dart';
 import 'ui/theme_tokam.dart';
 
-void main() => runApp(const AppTokam());
+void main() {
+  WidgetsFlutterBinding.ensureInitialized();
+  runApp(AppTokam(etat: EtatApp(base: BaseLocale())));
+}
 
-class AppTokam extends StatelessWidget {
-  const AppTokam({super.key});
+/// Root widget. Nothing in the startup path touches a network: the app must be
+/// usable in airplane mode from the very first launch.
+class AppTokam extends StatefulWidget {
+  const AppTokam({required this.etat, this.accueil, super.key});
+
+  final EtatApp etat;
+
+  /// Replaces the startup screen — used by the screenshot tests.
+  final Widget? accueil;
 
   @override
-  Widget build(BuildContext context) {
-    return MaterialApp(
-      title: 'TOKAM Terrain',
-      debugShowCheckedModeBanner: false,
-      theme: themeTokam(),
-      home: const _ChargementModule(),
-    );
+  State<AppTokam> createState() => _AppTokamState();
+}
+
+class _AppTokamState extends State<AppTokam> with WidgetsBindingObserver {
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addObserver(this);
   }
-}
-
-/// Loads the module from the bundled asset. This is the only startup path, and
-/// it never touches the network: the app must be usable in airplane mode from
-/// first launch.
-class _ChargementModule extends StatefulWidget {
-  const _ChargementModule();
 
   @override
-  State<_ChargementModule> createState() => _ChargementModuleState();
-}
+  void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
+    super.dispose();
+  }
 
-class _ChargementModuleState extends State<_ChargementModule> {
-  late final Future<Module> _module = const DepotContenu().chargerModule08();
-
-  /// Opened once for the whole app: SQLite lives on the device, and nothing in
-  /// this startup path touches a network.
-  late final DepotSession _depot = DepotSession(BaseLocale());
+  /// Coming back to the app is a good moment to try the queue: the relay may
+  /// just have walked into network coverage.
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.resumed && widget.etat.pret) {
+      unawaited(widget.etat.envoyerSiPossible());
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
-    return FutureBuilder<Module>(
-      future: _module,
-      builder: (context, snapshot) {
-        if (snapshot.hasError) {
-          return Scaffold(
-            body: Center(
-              child: Padding(
-                padding: const EdgeInsets.all(24),
-                child: Text(
-                  'Le module n a pas pu etre lu : ${snapshot.error}',
-                  style: Theme.of(context).textTheme.bodyLarge,
-                ),
-              ),
-            ),
-          );
-        }
-        final module = snapshot.data;
-        if (module == null) {
-          return const Scaffold(
-            body: Center(child: CircularProgressIndicator()),
-          );
-        }
-        return EcranAccueil(module: module, depot: _depot);
-      },
+    return FournisseurEtat(
+      etat: widget.etat,
+      child: ListenableBuilder(
+        listenable: widget.etat,
+        builder: (context, _) => MaterialApp(
+          onGenerateTitle: (context) => AppLocalizations.of(context).appTitre,
+          debugShowCheckedModeBanner: false,
+          theme: themeTokam(),
+          locale: widget.etat.langueInterface,
+          supportedLocales: AppLocalizations.supportedLocales,
+          localizationsDelegates: delegatesTokam,
+          localeResolutionCallback: resoudreLocale,
+          home:
+              widget.accueil ??
+              Demarrage(etat: widget.etat, ensuite: (_) => const Coquille()),
+        ),
+      ),
     );
   }
 }

@@ -1,1 +1,16 @@
 include: package:flutter_lints/flutter.yaml
+
+analyzer:
+  exclude:
+    - lib/l10n/app_localizations*.dart
+    - lib/**.g.dart
+    - build/**
+    - android/**
+  errors:
+    # Flutter 3.47+ deprecates `package:flutter/material.dart` in favour of the
+    # separate `material_ui` package. That package is a distinct copy of the
+    # Material library whose types do not mix with flutter_localizations,
+    # flutter_test or qr_flutter yet. We stay on the SDK library until the
+    # ecosystem has moved. This silences every SDK deprecation notice: comment
+    # the line out from time to time to review the others.
+    deprecated_member_use: ignore

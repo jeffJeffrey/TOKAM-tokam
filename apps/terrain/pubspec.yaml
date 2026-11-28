@@ -1,7 +1,7 @@
 name: terrain
 description: "TOKAM Terrain — l'application hors-ligne du relais communautaire."
 publish_to: 'none'
-version: 0.1.0+1
+version: 2.0.0+20
 
 environment:
   sdk: ^3.12.0
@@ -18,7 +18,9 @@ dependencies:
   path: ^1.9.1
   path_provider: ^2.1.6
   sqlite3_flutter_libs: ^0.6.0+eol
-
+  # Pure Dart QR encoder: the sync packet travels as a QR code when there is no
+  # network at all. No platform code, no network, nothing paid.
+  qr_flutter: ^4.1.0
 dev_dependencies:
   flutter_test:
     sdk: flutter
@@ -31,5 +33,20 @@ flutter:
   generate: true
   assets:
     # Synchronise depuis packages/contenu par `pnpm terrain:contenu`.
-    # L'application ne telecharge rien : le module voyage dans l'APK.
+    # L'application ne telecharge rien : les modules voyagent dans l'APK.
     - assets/contenu/
+    - assets/marque/
+    # Voix humaines enregistrees (jamais de synthese) : reponses aux parents.
+    - assets/audio/
+  fonts:
+    # Noto Sans couvre l'orthographe des langues camerounaises (yemba compris) :
+    # caracteres speciaux et marques de ton. SIL OFL 1.1, voir assets/fonts.
+    - family: NotoSans
+      fonts:
+        - asset: assets/fonts/NotoSans-Regular.ttf
+        - asset: assets/fonts/NotoSans-Bold.ttf
+          weight: 700
+    - family: NotoSansDisplay
+      fonts:
+        - asset: assets/fonts/NotoSansDisplay-Bold.ttf
+          weight: 800

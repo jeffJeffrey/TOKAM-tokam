@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:just_audio/just_audio.dart';
 
 /// Plays the human recordings of the corpus, from local files only.
@@ -29,12 +31,19 @@ class LecteurAudio {
       await _lecteur
           .setAsset('assets/audio/$identifiantSegment.opus')
           .timeout(delaiDeGarde);
-      await _lecteur.play().timeout(delaiDeGarde);
+      // `play()` only completes when playback stops: awaiting it would turn
+      // every clip longer than the guard delay into a false "unavailable".
+      unawaited(_lecteur.play().catchError((_) {}));
       return true;
     } catch (_) {
       return false;
     }
   }
+
+  /// Fires when a clip reaches its end, so the listen button can reset.
+  Stream<void> get finDeLecture => _lecteur.playerStateStream.where(
+    (etat) => etat.processingState == ProcessingState.completed,
+  );
 
   Future<void> pause() async => _instance?.pause();
   Future<void> arreter() async => _instance?.stop();

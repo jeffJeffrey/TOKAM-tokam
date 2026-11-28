@@ -1,0 +1,205 @@
+{
+  "numero": 7,
+  "titre": "Communiquer avec les enfants selon leur âge",
+  "objectifs": [
+    "Objectif général : améliorer l'interaction entre les parents et les enfants pour établir une relation harmonieuse dans la famille.",
+    "Aider les parents à comprendre les frustrations d'un enfant.",
+    "Aider les parents et leurs enfants à exprimer leurs émotions de façon positive.",
+    "Aider les parents à établir un climat de confiance qui permet à l'enfant de s'ouvrir au dialogue.",
+    "Donner des outils aux parents pour une communication efficace adaptée au stade de développement de l'enfant (jeu…)."
+  ],
+  "dureeTotaleMinutes": 120,
+  "slogan": null,
+  "devoirMaison": "Devoir 1 : parlez avec vos enfants, quel que soit leur âge, apprenez à les connaître ; jouez avec vos enfants ; parlez avec vos enfants de la sexualité. Devoir 2 : essayez l'empathie en 4 étapes avec vos enfants : identifier le sentiment, déterminer la raison, honorer le sentiment, aider l'enfant à exprimer ses sentiments. Passez du temps à jouer avec vos enfants : pas travailler, mais jouer.",
+  "messagesCles": [
+    "Chaque enfant comme chaque adulte est unique (franc-parler, timide, introverti, dynamique, bavard…).",
+    "Nous comprenons et nous communiquons notre point de vue basé sur les expériences et les connaissances. Les enfants ont peu d'expériences et de connaissances, mais celles-ci ne doivent pas être sous-estimées.",
+    "Les enfants ne sont pas si différents des adultes quant à leur besoin de créer des liens et de communiquer avec les autres. Nous avons besoin de communiquer, de raconter, de parler.",
+    "Attentes appropriées en termes de communication : vous ne pouvez pas attendre d'un enfant de répondre à son nom avant qu'il ait au moins 9 mois par exemple. Vous ne pouvez pas attendre d'un enfant de ne pas pleurer (principal moyen de communication pour les enfants), c'est comme demander à un adulte de ne pas parler !",
+    "Établir une bonne communication avec votre tout-petit permet d'avoir une relation positive avec lui.",
+    "Pour favoriser la communication, il est important de prendre le temps d'être à l'écoute de votre enfant, de l'aider à mettre des mots sur ce qu'il vit et de lui donner toute votre attention.",
+    "Parler de sujets qui intéressent votre enfant et raconter votre journée sont de bons moyens de l'encourager à vous parler."
+  ],
+  "sequences": [
+    {
+      "ordre": 1,
+      "titre": "Introduction de la session",
+      "type": "accueil",
+      "dureeMinutes": 5,
+      "responsable": "animateur",
+      "scriptAnimation": "• Salutations.\n\n• Recueillez les avis des uns et des autres pour la session passée (revoyez le travail à faire à la maison au besoin), faites un rappel de la session passée.\n\nPrésentation du sujet : « Nous allons voir comment communiquer avec votre enfant. » Pendant une journée, votre enfant vit plusieurs émotions et il peut accumuler certaines tensions. Comme il n'a pas toujours les mots pour dire ce qu'il ressent, il a besoin de votre aide pour comprendre et exprimer ce qu'il vit. Lorsque vous êtes à l'écoute de votre tout-petit et que vous mettez des mots sur ce qu'il ressent, vous l'aidez à évacuer du stress et à se sentir mieux. Il développe ainsi un sentiment de sécurité. Il sent que ce qu'il vit est normal et il apprend peu à peu à mieux gérer ses émotions. Il est important de le faire, car c'est grâce à la communication que vous pouvez développer une relation positive avec votre enfant. »",
+      "segmentsAudio": [
+        "m07-s01-introduction-fr",
+        "m07-s01-introduction-pcm",
+        "m07-s01-introduction-ybb"
+      ]
+    },
+    {
+      "ordre": 2,
+      "titre": "Présentation de l'objectif général et des objectifs spécifiques",
+      "type": "objectifs",
+      "dureeMinutes": 5,
+      "responsable": "animateur",
+      "scriptAnimation": "TODO_CONTENU_MINPROFF — le guide liste cette séquence au déroulement séquentiel du module 7 (p. 76) sans en donner le script ; les objectifs à présenter figurent p. 75.",
+      "segmentsAudio": [
+        "m07-s02-objectifs-fr",
+        "m07-s02-objectifs-pcm",
+        "m07-s02-objectifs-ybb"
+      ]
+    },
+    {
+      "ordre": 3,
+      "titre": "Séquence 1 : Quelques principes de la communication (les clés d'une bonne communication, l'empathie dans la communication, les défis de la communication)",
+      "type": "jeu_de_role",
+      "dureeMinutes": 20,
+      "responsable": "les_deux",
+      "scriptAnimation": "Engagez la discussion avec les parents en les amenant à partager leurs connaissances et expériences au sujet de ces 3 points : les clés d'une bonne communication, l'empathie et que faire lorsque l'enfant ne parle pas. Le texte suivant peut vous servir de guide pour faciliter la discussion avec les participants.\n\n1.1 Les clés d'une bonne communication\n\nPour établir une bonne communication avec votre enfant, certains éléments sont essentiels.\n\n• Privilégier un environnement calme et sans distractions. La communication avec votre enfant sera plus facile s'il sent que vous êtes attentif. Limitez aussi les doubles tâches, comme répondre à votre téléphone ou parler à quelqu'un d'autre pendant que votre enfant vous parle. Il doit sentir qu'il a toute votre attention.\n\n• Choisir un moment où votre enfant est disponible. Votre enfant risque de ne pas vouloir parler s'il est absorbé par une émission de télévision ou un jeu. Il vaut donc mieux attendre à un autre moment pour discuter avec lui.\n\nL'heure du repas, après la prière, dans une activité commune (au champ, à la cuisine...) peuvent être des moments propices à la discussion, pourvu qu'on évite les sujets qui risquent de perturber l'enfant.\n\n• Être bref et clair. Votre enfant comprendra mieux le message si vous utilisez un niveau de langage adapté à son développement. Privilégiez des mots simples et des phrases courtes. Évitez aussi les longs sermons. Le but de la discussion est d'avoir des échanges positifs.\n\n• Être attentif au non-verbal. Par son attitude et ses gestes, votre enfant vous envoie des messages qui peuvent vous aider à mieux entrer en relation avec lui. Ainsi, les regards détournés et une position de fermeté peuvent témoigner d'un inconfort chez votre enfant.\n\n• Avoir une attitude respectueuse.\n\nIl faut éviter de faire des reproches à son enfant ou de généraliser en utilisant des mots comme « toujours » ou « jamais ». Par exemple, les phrases « tu oublies toujours ton livre à l'école » ou « tu n'es jamais content de la nourriture qu'on te donne », « tu es toujours avec tes amis » peuvent amener un enfant à se refermer sur lui-même.\n\n• Se montrer ouvert. Si vous n'êtes pas d'accord avec votre enfant, faites-lui comprendre qu'il est normal de ne pas s'entendre sur tout et essayez d'envisager les choses selon son point de vue. Ne portez pas de jugement. En revanche, expliquez-lui les valeurs qui sont importantes dans votre famille et qu'il doit respecter.\n\n• Préserver des espaces d'échanges.\n\nEn situation de conflit, certains parents, se sentant désarmés, ont tendance à éviter de discuter et à fuir le problème.\n\nNe pas réagir immédiatement peut être effectivement une bonne solution.\n\n1.2 L'empathie dans la communication\n\n• L'empathie est la capacité d'une personne à percevoir les émotions, les besoins et les désirs d'une autre personne. C'est la capacité d'une personne à ressentir ce que l'autre personne ressent.\n\n• Pour un parent, l'empathie est la capacité de percevoir les émotions, les besoins et les désirs de l'enfant, et être en mesure de répondre de manière positive, en gardant le bien-être de l'enfant au centre de la réponse.\n\nÊtre empathique, comprendre les sentiments et les besoins des autres nous aidera à comprendre pourquoi les enfants se comportent d'une certaine manière et, par conséquent, les parents peuvent communiquer de manière plus constructive et plus enrichissante.\n\nNous allons voir comment améliorer votre empathie, comment mieux comprendre les sentiments de vos enfants et échanger à propos avec eux. Cette technique s'appelle « Identifier et honorer les sentiments de votre enfant ».\n\nElle comprend 4 étapes :\n\n• Étape 1 : Identifier le sentiment\n\n• Étape 2 : Déterminer la raison\n\n• Étape 3 : Honorer le sentiment\n\n• Étape 4 : Aider l'enfant à exprimer ses sentiments et passer à l'action.\n\n• La première étape est d'essayer d'identifier ce que quelqu'un ressent. Lorsque vous avez identifié le sentiment (peur, honte, joie, tristesse etc…) c'est bien de le nommer face à l'enfant. Posez-lui la question suivante : « Pierre, tu as vraiment peur en ce moment, n'est-ce pas? ». Vous devez enseigner à votre enfant comment il peut identifier ses propres sentiments et les nommer, leur donner un nom. Enseigner le langage émotionnel à votre enfant est essentiel parce qu'il a besoin de mettre des mots sur les sentiments qui sont nouveaux pour lui ou pour elle.\n\n• La deuxième étape est de comprendre pourquoi Pierre ressent de la peur. A cette étape, demandez-lui : « Pourquoi as-tu tellement peur? ». Pierre vous dira pourquoi, s'il sait pourquoi. Parfois, les enfants ont des sentiments et ne savent pas pourquoi (comme les adultes). Honorer leurs sentiments est encore plus important lorsque les enfants ne savent pas pourquoi. Pour les jeunes enfants, nous pouvons essayer de deviner pourquoi ils ont ce sentiment, mais c'est mieux de le leur demander directement et de les laisser exprimer les causes de ce sentiment si c'est possible. Si cela n'est pas possible on peut essayer de trouver nous même les raisons de ce sentiment. Par exemple, si nous l'avons vu tomber vers le bas, on peut dire, «Oh tu es triste parce que tu es tombé».\n\n• La troisième étape est d'honorer, de respecter les sentiments. Si Pierre sait pourquoi, il faut reconnaitre son droit à avoir ce sentiment en raison des circonstances.\n\n« Avoir peur qu'il y ait des monstres dans le placard est très effrayant. »\n\nNe pas rejeter cette raison ou la minimiser. Reconnaître et respecter le pourquoi. S'il ne sait pas pourquoi, honorer sa confusion. « Avoir peur sans savoir pourquoi, est inquiétant, je comprends ». Dans les deux cas, Pierre et ses sentiments ont été honorés.\n\nDiscutez avec les parents, et donnez des exemples à ne pas suivre, quand quelqu'un n'exprime pas d'empathie.\n\nVoici quelques exemples : «Eh bien, c'est la chose la plus stupide que j'ai jamais entendue - peur des monstres dans l'armoire!» Ou « Il n'y a rien qui peut te faire peur ici. Il n'y a pas de monstres. Tout est dans ton imagination. Arrête tes bêtises » Ces deux déclarations rabaissent l'enfant et méprisent ses sentiments, inhibent l'imagination et l'expression de l'enfant. Si vous rabaissez l'enfant pourquoi pensez-vous qu'il vous parlera encore des sentiments qu'il ressent ?\n\n• La quatrième étape est d'aider l'enfant avec ses sentiments. Vous pouvez réfléchir avec l'enfant sur ce qui peut l'aider, ou si vous pouvez faire quelque chose pour l'aider.\n\nParfois, la situation peut exiger que le parent et l'enfant réfléchissent à des actions possibles pour remédier à la situation. « Nous allons réfléchir à ce que nous pouvons faire pour t'aider à ne plus avoir peur » . Parfois, la situation n'a pas besoin d'une action autre que juste réconforter l'enfant ou partager sa joie. «Hier soir tu as dormi tout seul dans ton lit et tu as surmonté ta peur. Tu te sentais vraiment fier, n'est-ce pas! »\n\nOrganisez un jeu de rôle pour mettre en pratique les quatre étapes d'empathie. Vous allez entraîner deux parents à faire cette pratique et tous les autres les regarderont. Dites au parent dans le rôle d'enfant qu'il aura 8 ans. Cet enfant s'est disputé avec son ami et il se sent triste. Ensuite, ils travailleront à travers les 4 étapes et si nécessaire, vous pouvez les aider avec le script suivant.\n\nPremièrement, le parent aidera l'enfant à identifier ce qu'il ressent en disant quelque chose comme : « oh tu as l'air triste ». Ensuite, le parent peut demander : « Que s'est-il passé ?». L'enfant peut dire: « Je me suis disputé avec mon ami et il n'est pas gentil ».\n\nLe parent passe ensuite à la troisième étape et dit quelque chose comme : « Cela ne fait pas du bien de se disputer avec nos amis, je sais que tu dois être triste à ce sujet ». Ensuite, le parent peut dire à l'enfant : « Comment veux-tu que je t'aide ?»\n\nUne fois que vous avez terminé, demandez aux parents du groupe de faire des commentaires positifs et de les féliciter pour leurs efforts.\n\nS'il reste du temps, vous pouvez demander aux parents de se mettre par deux et de pratiquer les 4 étapes (c'est mieux que tous les participants jouent chacun le jeu de rôle).\n\n1.3 Défis de la communication\n\nQue faire quand l'enfant ne parle pas, quand l'enfant est distant et n'est pas intéressé ?\n\n• Certains enfants semblent n'avoir rien à raconter. En effet, même les enfants d'âge scolaire ont de la difficulté à répondre à une question vague. Posez des questions ouvertes au lieu de celles qui se répondent par oui ou non.\n\nSi votre enfant n'arrive pas à se souvenir de sa journée, aidez-le en le situant dans le temps.\n\n• Il est également possible que votre enfant ne trouve pas les mots pour exprimer ce qu'il ressent. Une bonne façon de l'aider à le faire autrement est de jouer avec lui. Votre enfant pourra révéler ses préoccupations dans le jeu.\n\n• Enfin, certains enfants refusent les contacts et se montrent distants.\n\nPour éviter ce genre de situation, assurez-vous de réserver du temps pour votre enfant. En effet, un enfant peut s'isoler parce qu'il craint de déranger un parent souvent absent. Votre enfant sait que vous êtes là pour lui s'il voit que vous êtes disponible. Avec tous les membres de la famille, réservez un moment de la soirée que tous s'assureront de respecter.",
+      "segmentsAudio": [
+        "m07-s03-principes-fr",
+        "m07-s03-principes-pcm",
+        "m07-s03-principes-ybb"
+      ]
+    },
+    {
+      "ordre": 4,
+      "titre": "Séquence 2 : Communiquer avec les enfants de 0-5 ans",
+      "type": "jeu_de_role",
+      "dureeMinutes": 30,
+      "responsable": "les_deux",
+      "scriptAnimation": "2.1 Discussion autour de la communication avec l'enfant de 0-5 ans (10 min)\n\nÀ quel âge les enfants commencent à comprendre et ça vaut la peine de parler avec eux ? Comment vous communiquez avec vos enfants ? Les facilitateurs peuvent commencer un dialogue.\n\nLes parents ont besoin de réfléchir à nouveau sur les attentes appropriées.\n\nPleurer est un moyen important de communication. Les enfants communiquent de manière différente et nous devons nous adapter, pas l'inverse.\n\n• Vous devez parler à vos enfants avec le vocabulaire approprié, pas trop simple (il faut aussi apprendre plus de mots) mais compréhensible dès la naissance. Des phrases complètes, expliquez à vos enfants ce qu'ils ne comprennent pas : les mots, les sentiments, les émotions, etc.\n\n• Parlez à votre enfant, écoutez votre enfant : Les enfants sont imaginatifs et ils ont leur propre monde de fantaisie. Il s'agit d'une belle partie du développement humain. Beaucoup d'enfants parlent à des amis imaginaires et croient en des choses qui surprennent les adultes (nous aussi les adultes avons notre monde imaginaire).\n\nNe les découragez pas, ne les ridiculisez pas. L'imagination est une étape fondamentale dans le développement du cerveau et contribue à le rendre plus fort ; encouragez les enfants à vous parler de quoi que ce soit dans leur propre langue, mais il ne faut pas les forcer. Les enfants ont leur propre rythme.\n\n• Si vous voulez que votre enfant vous écoute ou fasse ce que vous désirez, vous avez besoin de parler à l'enfant dans une langue qu'il ou elle va comprendre, et vous devez écouter ce que l'enfant communique afin que vous puissiez comprendre. Avant de développer le même langage que vous (le Gbaya, Fufuldé, Maka, Bassa, Doula, Ewondo, français, anglais…), l'enfant a son propre langage (pleurs, cris, sourire, mimique du visage, sons, etc.).\n\n• Vous avez besoin de quelques règles de base pour la communication avec l'enfant pour la rendre efficace, une langue commune qui n'est parfois pas par des mots (comme chez les adultes):\n\no Elle exige le respect mutuel !\n\nDemandez aux parents comment ils perçoivent la communication avec leurs enfants. N'ont-ils jamais entendu l'expression méprisante « c'est juste un enfant, ce n'est pas grave ce qu'il dit », «ne perdez pas votre temps à expliquer quoi que ce soit à un enfant, il ne va pas réussir à comprendre de toute façon » « qui se soucie de ce qu'il/elle pense» » ?...\n\no Vous avez besoin de consacrer du temps !!! Vous avez besoin de passer du temps pour communiquer, c'est une façon de créer des liens avec votre enfant, nourrir l'amour.\n\nCombien de temps passez-vous avec vos enfants ? Que faites-vous quand vous êtes avec vos enfants ? Communiquent-ils ?\n\n• La communication exige des informations des deux côtés. C'est donc un dialogue et non un monologue à sens unique.\n\n2.2 Pratique… jeu de rôle : je communique avec mon bébé (20 min)\n\nDemandez aux participants comment communiquent les bébés.\n\n• Demandez aux participants de dire quelque chose de chacun des mots suivants :\n\no Pleur\n\no Sourire (à partir du deuxième mois)\n\no Signe du visage\n\no Mouvements\n\no Rire\n\no Cri\n\no Allaitement\n\no Regarde dans les yeux\n\no Etc.\n\n• L'interaction avec les bébés est essentielle pour le développement du cerveau. Les interactions avec les parents activent les neurones au cerveau. On appelle ça « réponses et réactions ». Elles aident à construire des attachements dès la naissance.\n\nFaites le jeu de rôle avec deux volontaires et après demandez à tous les participants de faire le jeu de rôle pendant une minute en paires et échanger les rôles.\n\nDemandez aux parents de se mettre par pair : un sera l'enfant et l'autre le parent et inversement. Invitez le parent à faire tout ce que fait l'enfant/le bébé, il va copier le bébé…c'est comme cela que l'on communique avec le bébé en faisant attention à tous les signes de communication qu'il nous adresse et à répondre à ses signes de la même façon pour engager une communication.",
+      "segmentsAudio": [
+        "m07-s04-zero-cinq-ans-fr",
+        "m07-s04-zero-cinq-ans-pcm",
+        "m07-s04-zero-cinq-ans-ybb"
+      ],
+      "notes": "Le corps du module se termine par « Organisez un jeu pour briser la glace », sans brise-glace au tableau du déroulement ni durée."
+    },
+    {
+      "ordre": 5,
+      "titre": "Séquence 3 : Communiquer avec son enfant adolescent",
+      "type": "brainstorming",
+      "dureeMinutes": 30,
+      "responsable": "les_deux",
+      "scriptAnimation": "3.1 Discussion autour de la communication avec l'adolescent\n\nRelisez les séquences 1.1 sur les clés d'une bonne communication et 1.3 les défis de la communication et discuter avec les parents sur les éléments importants à retenir pour bien communiquer avec les enfants. Insister sur les éléments suivants :\n\n• Avoir une attitude respectueuse. Il faut éviter de faire des reproches à son enfant ou de généraliser en utilisant des mots comme « toujours » ou « jamais ». Par exemple, les phrases « tu oublies toujours ton livre à l'école » ou « tu n'es jamais content de la nourriture qu'on te donne », « tu es toujours avec tes amis » peuvent amener un enfant à se refermer sur lui-même.\n\n• Se montrer ouvert. Si vous n'êtes pas d'accord avec votre enfant, faites-lui comprendre qu'il est normal de ne pas s'entendre sur tout et essayez d'envisager les choses selon son point de vue. Ne portez pas de jugement. Toutefois, expliquez-lui les valeurs qui sont importantes dans votre famille et qu'il doit respecter.\n\n3.2 Les défis de la communication avec les adolescents\n\nPour aborder les défis de la communication avec l'enfant, vous pouvez dire : Enfant, il vous racontait tout.\n\nMaintenant, il ne vous dit plus rien.\n\nQuand vous essayez de discuter, soit il vous répond sèchement, soit il déclenche une dispute qui transforme votre maison en champ de bataille.\n\nRecueillez les difficultés ou défis que les parents rencontrent et discutez-en pendant quelques minutes pour développer des solutions ou des stratégies.\n\nAutant que possible, guidez, n'imposez pas. La capacité à raisonner de façon abstraite est comme un muscle qui a besoin d'être développé. Alors, quand votre adolescent est face à un choix, ne faites pas « l'exercice » à sa place.\n\nDans la conversation, donnez-lui l'occasion de trouver une solution par lui-même. Puis, après avoir discuté de différentes possibilités, vous pourriez dire : « Réfléchis à chacune de ces options pendant un jour ou deux, et on en reparle ensemble. Tu pourras me dire celle que tu préfères et pourquoi. »\n\nPartagez vos propres expériences. En lui parlant de ce que vous avez vécu pendant votre propre adolescence, ça le rendra plus à l'aise de vous parler de ce qu'il vit maintenant.\n\n3.3 Bonnes pratiques parentales pour faciliter la communication avec les adolescents\n\nFaites un brainstorming avec les parents pour identifier les bonnes pratiques qui peuvent faciliter la communication avec les adolescents :\n\n• mener des activités avec l'adolescent (faire la cuisine, aller au champ, tendre les pièges, jouer à un jeu de société, faire du sport, etc.) ;\n\n• groupe de soutien entre parents ;\n\n• causeries intergénérationnelles (adolescents/parents) dans des groupes ;\n\n• jeux adaptés ;\n\n• être plus proches des enfants en général et plus particulièrement de la jeune fille ;\n\n• discuter de l'utilisation des réseaux sociaux avec les enfants ;\n\n• prévenir les enfants sur les mauvaises fréquentations et les méfaits des stupéfiants (tabac, drogue, etc…) ;\n\n• mener des causeries éducatives sur l'hygiène menstruelle et la sexualité.",
+      "segmentsAudio": [
+        "m07-s05-adolescent-fr",
+        "m07-s05-adolescent-pcm",
+        "m07-s05-adolescent-ybb"
+      ]
+    },
+    {
+      "ordre": 6,
+      "titre": "Séquence 4 : Jouer avec son enfant (quelques principes ; pratiquer le jeu avec son enfant)",
+      "type": "jeu_de_role",
+      "dureeMinutes": 20,
+      "responsable": "les_deux",
+      "scriptAnimation": "• Le jeu est nécessaire et c'est une expérience agréable de la parentalité. Jouez et amusez-vous avec vos enfants et passez du temps avec eux !\n\n• Le jeu doit être approprié à l'âge et paisible.\n\n• Les enfants ne cherchent pas à vous ennuyer ; ils sont en train de se développer et d'expérimenter, de découvrir le monde qui les entoure. Ainsi, la découverte par le jeu est une excellente façon de le faire.\n\nAmusez-vous avec eux et vous pouvez également redécouvrir le monde autour de vous avec eux.\n\n• Les enfants ont besoin de jouer seul ou avec leurs pairs, mais ils ont besoin de jouer avec leurs parents et les parents aussi ont besoin de jouer avec leurs enfants, mères et pères.\n\nDemandez aux parents les jeux qu'ils connaissent et les jeux auxquels ils jouent avec leurs enfants, les jeux que les enfants jouent entre eux ... Les jeux qu'ils jouaient avec leurs parents ? C'est merveilleux ! L'imagination, la culture, les compétences sociales, le développement intellectuel, des défis physiques et sportifs ... se construisent à travers le jeu.\n\n4.1 Quelques principes\n\nJouer est un des meilleurs moyens de communication avec les enfants.\n\nJouer avec les enfants nécessite des règles. Lesquelles ? Les parents peuvent discuter des règles mentionnées dans l'encadré ci-dessous (Où sont-elles ?).\n\n4.2 Pratiquer le jeu avec son enfant\n\nDemandez 2 volontaires pour faire un jeu de rôle. Le jeu de rôle consiste à jouer en respectant toutes les règles. L'un va être un parent et l'autre un enfant. Se mettre d'accord sur l'âge de l'enfant (4 ou 5 ans par exemple).\n\nEtapes :\n\n• S'accorder sur le jeu et l'âge de l'enfant. Vous pouvez suggérer un âge et leur donner un jouet pour jouer avec (rien de luxueux).\n\n• Le reste des participants observeront le jeu pendant 2 minutes (pas plus).\n\n• Analysez ce qui s'est passé. Qu'est-ce qui était bon ? Qu'auraient-ils fait différemment ? Regardez surtout les points positifs au lieu de vous concentrer sur les négatifs.\n\n• Demandez une salve d'applaudissements et félicitez les parents pour l'activité, et les participants pour avoir observé et donné de la rétroaction.\n\n• Vous pouvez changer les rôles ou demander d'autres volontaires.",
+      "segmentsAudio": [
+        "m07-s06-jouer-fr",
+        "m07-s06-jouer-pcm",
+        "m07-s06-jouer-ybb"
+      ],
+      "notes": "Le guide renvoie à « l'encadré ci-dessous » pour les règles du jeu avec l'enfant, puis note lui-même « (Où sont-elles ?) » : l'encadré manque dans le guide. À obtenir auprès du MINPROFF."
+    },
+    {
+      "ordre": 7,
+      "titre": "Évaluation de la session",
+      "type": "evaluation_session",
+      "dureeMinutes": 5,
+      "responsable": "les_deux",
+      "scriptAnimation": "L'évaluation se fait dans le cadre d'une petite discussion de fin de session avec le groupe autour de 4 questions :\n\n1. Qu'est-ce que j'ai aimé le plus durant la session ?\n\n2. Quelle question j'aurais aimé poser mais je n'ai pas eu le temps ou l'opportunité ?\n\n3. Qu'ai-je appris aujourd'hui ?\n\n4. Tout autre commentaire ou suggestion ?\n\nMessages clés :\n\n• Chaque enfant comme chaque adulte est unique (franc-parler, timide, introverti, dynamique, bavard…).\n\n• Nous comprenons et nous communiquons notre point de vue basé sur les expériences et les connaissances. Les enfants ont peu d'expériences et de connaissances, mais celles-ci ne doivent pas être sous-estimées.\n\n• Les enfants ne sont pas si différents des adultes quant à leur besoin de créer des liens et de communiquer avec les autres. Nous avons besoin de communiquer, de raconter, de parler.\n\n• Attentes appropriées en termes de communication : vous ne pouvez pas attendre d'un enfant de répondre à son nom avant qu'il ait au moins 9 mois par exemple. Vous ne pouvez pas attendre d'un enfant de ne pas pleurer (principal moyen de communication pour les enfants), c'est comme demander à un adulte de ne pas parler !\n\n• Établir une bonne communication avec votre tout-petit permet d'avoir une relation positive avec lui.\n\n• Pour favoriser la communication, il est important de prendre le temps d'être à l'écoute de votre enfant, de l'aider à mettre des mots sur ce qu'il vit et de lui donner toute votre attention.\n\n• Parler de sujets qui intéressent votre enfant et raconter votre journée sont de bons moyens de l'encourager à vous parler.",
+      "segmentsAudio": [
+        "m07-s07-evaluation-fr",
+        "m07-s07-evaluation-pcm",
+        "m07-s07-evaluation-ybb"
+      ]
+    },
+    {
+      "ordre": 8,
+      "titre": "Devoirs à domicile",
+      "type": "devoir",
+      "dureeMinutes": 5,
+      "responsable": "les_deux",
+      "scriptAnimation": "Cette semaine vous avez deux devoirs.\n\nDevoir 1 :\n\n1. Parlez avec vos enfants, quel que soit leur âge ! Apprenez à les connaître !\n\n2. Jouez avec vos enfants ! Amusez-vous bien !\n\n3. Parlez avec vos enfants de la sexualité.\n\nDevoir 2 : cette semaine, nous allons essayer une nouvelle technique fantastique, peut-être l'outil parental le plus important que vous puissiez apprendre : l'empathie. Profitez des découvertes des sentiments de vos enfants. Vous allez essayer l'approche en 4 étapes :\n\n• Étape 1 : identifier le sentiment ;\n\n• Étape 2 : déterminer la raison ;\n\n• Étape 3 : honorer le sentiment ;\n\n• Étape 4 : aider l'enfant à exprimer ses sentiments.\n\nPassez à l'action avec les sentiments de vos enfants, surtout s'ils sont particulièrement tristes ou bouleversés, très joyeux et heureux. Les sentiments sont nombreux et peuvent être complexes.\n\nNous pouvons également suivre le processus en 4 étapes pour comprendre nos propres sentiments : qu'est-ce que je ressens ? Pourquoi ? Ce n'est pas grave, acceptez que ce soit ce que je ressens, peu importe à quel point c'est logique ou inapproprié, je le ressens. J'honore mes sentiments. Et enfin, comment gérer ces sentiments de manière sûre et constructive ? Que faire ?\n\nConvenez avec les parents qu'ils passeront du temps à jouer avec leurs enfants : pas travailler, mais jouer.",
+      "segmentsAudio": [
+        "m07-s08-devoir-fr",
+        "m07-s08-devoir-pcm",
+        "m07-s08-devoir-ybb"
+      ]
+    }
+  ],
+  "pages": {
+    "debut": 74,
+    "fin": 85
+  },
+  "materiel": [
+    "Flip charts et markers",
+    "Cartes conseils et affiches A4 sur la communication avec les enfants",
+    "Jeux de société"
+  ],
+  "questionsEvaluation": [
+    {
+      "question": "Qu'est-ce que j'ai aimé le plus durant la session ?"
+    },
+    {
+      "question": "Quelle question j'aurais aimé poser mais je n'ai pas eu le temps ou l'opportunité ?"
+    },
+    {
+      "question": "Qu'ai-je appris aujourd'hui ?"
+    },
+    {
+      "question": "Tout autre commentaire ou suggestion ?"
+    }
+  ],
+  "fichesParent": [
+    {
+      "id": "m07-r01-bien-communiquer",
+      "question": "Comment bien parler avec mon enfant ?",
+      "reponse": "Choisissez un endroit calme et un moment où votre enfant est disponible : l'heure du repas, après la prière, une activité commune au champ ou à la cuisine. Posez votre téléphone : il doit sentir qu'il a toute votre attention. Soyez bref et clair, avec des mots simples. Évitez les reproches et les mots « toujours » ou « jamais ». Et montrez-vous ouvert, sans juger.",
+      "sourcePages": [
+        78
+      ],
+      "sequenceOrdre": 3
+    },
+    {
+      "id": "m07-r02-empathie",
+      "question": "Mon enfant a peur ou il est triste. Que dire ?",
+      "reponse": "Suivez quatre étapes. Un : nommez son sentiment : « Tu as vraiment peur en ce moment, n'est-ce pas ? ». Deux : demandez-lui pourquoi. Trois : respectez son sentiment, ne vous moquez pas : « Avoir peur sans savoir pourquoi, c'est inquiétant, je comprends. » Quatre : aidez-le : « Nous allons réfléchir à ce que nous pouvons faire pour t'aider à ne plus avoir peur. »",
+      "sourcePages": [
+        79,
+        80
+      ],
+      "sequenceOrdre": 3
+    },
+    {
+      "id": "m07-r03-parler-bebe",
+      "question": "Faut-il parler à mon bébé alors qu'il ne comprend pas ?",
+      "reponse": "Oui, dès la naissance. Avant de parler comme vous, l'enfant a son propre langage : pleurs, cris, sourires, mimiques, sons. Pleurer est un moyen important de communication. Répondez à ses signes : ces échanges activent les neurones de son cerveau et construisent l'attachement. Parlez-lui avec des phrases complètes et expliquez-lui les mots, les sentiments, les émotions.",
+      "sourcePages": [
+        81,
+        82
+      ],
+      "sequenceOrdre": 4
+    },
+    {
+      "id": "m07-r04-adolescent",
+      "question": "Mon adolescent ne me dit plus rien. Que faire ?",
+      "reponse": "Guidez, n'imposez pas. Quand il doit faire un choix, laissez-le trouver une solution lui-même, puis dites : « Réfléchis à chacune de ces options pendant un jour ou deux, et on en reparle ensemble. » Partagez votre propre adolescence : il sera plus à l'aise pour parler de ce qu'il vit. Faites des activités avec lui : cuisine, champ, jeu, sport.",
+      "sourcePages": [
+        83,
+        84
+      ],
+      "sequenceOrdre": 5
+    },
+    {
+      "id": "m07-r05-jouer",
+      "question": "Pourquoi jouer avec mon enfant ?",
+      "reponse": "Jouer est un des meilleurs moyens de communiquer avec les enfants. L'imagination, la culture, les compétences sociales, le développement intellectuel se construisent à travers le jeu. Le jeu doit être adapté à l'âge et paisible. Les enfants ne cherchent pas à vous ennuyer : ils découvrent le monde. Jouez et amusez-vous avec eux, mères et pères.",
+      "sourcePages": [
+        84
+      ],
+      "sequenceOrdre": 6
+    }
+  ],
+  "notes": "Le guide n'annonce pas de durée totale : 120 min est la somme du tableau (p. 76). Pas de brise-glace au tableau alors que le corps demande d'« organiser un jeu pour briser la glace » (p. 82). L'encadré des règles du jeu avec l'enfant (p. 84) est absent du guide, qui le signale lui-même (« Où sont-elles ? »). Aucun script pour la présentation des objectifs."
+}

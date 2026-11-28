@@ -1,43 +1,46 @@
 #!/usr/bin/env bash
-# Publie la demo et les APK sur https://tokam-parentalite.vercel.app
+# Publie la vitrine sur https://tokam-parentalite.vercel.app
 #
 #   ./scripts/deployer-vercel.sh
 #
-# Le site est entierement statique : la page, son index de recuperation et les
-# deux APK. Aucune variable d'environnement, aucun secret.
+# Site entièrement statique (apps/vitrine) : une page, ses images WebP, deux
+# enregistrements audio et les polices. Rien à construire, aucun secret.
+# Les anciennes adresses restent valides grâce aux redirections de
+# deploiement/vercel.json :
+#   /voix/  -> https://tokam-voix.vercel.app
+#   /apk/*  -> https://tokam-plateforme.vercel.app/apk/*
+#   /cours, /pilotage -> la Plateforme
+# L'envoi pèse environ 1,5 Mo : il passe sur une connexion mobile limitée.
 set -euo pipefail
 
 racine="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$racine"
 
-echo "Regeneration de l'index et du bundle…"
-pnpm voix:index
-pnpm --filter @tokam/demo-voix build
-
-if [ ! -f livrables/apk/tokam-terrain-arm64-v8a.apk ]; then
-  echo "APK manquants. Lancer d'abord :" >&2
-  echo "  cd apps/terrain && flutter build apk --release --split-per-abi" >&2
-  echo "  cp build/app/outputs/flutter-apk/app-arm64-v8a-release.apk ../../livrables/apk/tokam-terrain-arm64-v8a.apk" >&2
-  exit 1
-fi
-
-# Dossier de sortie fixe : Vercel tire le nom du projet du dossier deploye,
-# donc un repertoire temporaire donnerait un nom de projet illisible.
+# Dossier de sortie fixe : Vercel tire le nom du projet du dossier déployé,
+# donc un répertoire temporaire donnerait un nom de projet illisible.
 sortie="$racine/deploiement/site"
 rm -rf "$sortie"
+mkdir -p "$sortie"
 
-mkdir -p "$sortie/apk" "$sortie/voix"
-# La vitrine a la racine, la demonstration du moteur sous /voix/.
 cp -r apps/vitrine/. "$sortie/"
-cp apps/demo-voix/index.html apps/demo-voix/demo-voix.js apps/demo-voix/index-corpus.json "$sortie/voix/"
-cp livrables/apk/*.apk "$sortie/apk/"
+
+# Les fichiers audio sont exclus de git (*.mp3, *.opus) : si la copie locale
+# manque, on reprend les enregistrements du corpus de TOKAM Voix.
+mkdir -p "$sortie/audio"
+for f in m08-r01-frapper-ybb m08-r01-frapper-fr; do
+  for ext in opus mp3; do
+    [ -f "$sortie/audio/$f.$ext" ] || cp "apps/demo-voix/corpus-audio/$f.$ext" "$sortie/audio/"
+  done
+done
 cp deploiement/vercel.json "$sortie/vercel.json"
 
-echo "Deploiement…"
-# Le lien du projet doit se trouver DANS le dossier deploye, sinon Vercel
-# deduit le nom du projet du nom de dossier et en cree un nouveau.
+# Le lien du projet doit se trouver DANS le dossier déployé, sinon Vercel
+# déduit le nom du projet du nom de dossier et en crée un nouveau.
 cp -r "$racine/deploiement/lien-vercel" "$sortie/.vercel"
-(cd "$sortie" && vercel deploy --prod --yes --archive=tgz)
+
+echo "Contenu envoyé : $(du -sh "$sortie" --exclude=.vercel | cut -f1)"
+echo "Déploiement…"
+(cd "$sortie" && vercel deploy --prod --yes)
 
 echo
 echo "En ligne : https://tokam-parentalite.vercel.app"

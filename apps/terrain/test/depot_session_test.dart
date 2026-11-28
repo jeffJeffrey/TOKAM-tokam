@@ -28,7 +28,10 @@ void main() {
     langue: 'ybb',
   );
 
-  Future<void> tenirSession(num module, {required List<String> presents}) async {
+  Future<void> tenirSession(
+    num module, {
+    required List<String> presents,
+  }) async {
     final id = 'session-$module';
     await depot.ouvrirSession(
       id: id,
@@ -110,23 +113,33 @@ void main() {
 
       final lignes = await base.select(base.lignesFidelite).get();
       expect(lignes, hasLength(2));
-      expect(lignes.firstWhere((l) => l.sequenceOrdre == 1).dureeReelleMinutes, 6);
+      expect(
+        lignes.firstWhere((l) => l.sequenceOrdre == 1).dureeReelleMinutes,
+        6,
+      );
       expect(lignes.firstWhere((l) => l.sequenceOrdre == 2).realisee, isFalse);
     });
 
-    test('remplace le releve d une sequence rejouee au lieu de le doubler', () async {
-      await tenirSession(8, presents: const []);
-      await depot.enregistrerFidelite('session-8', const [
-        LigneFidelite(sequenceOrdre: 1, realisee: false),
-      ]);
-      await depot.enregistrerFidelite('session-8', const [
-        LigneFidelite(sequenceOrdre: 1, realisee: true, dureeReelleMinutes: 5),
-      ]);
+    test(
+      'remplace le releve d une sequence rejouee au lieu de le doubler',
+      () async {
+        await tenirSession(8, presents: const []);
+        await depot.enregistrerFidelite('session-8', const [
+          LigneFidelite(sequenceOrdre: 1, realisee: false),
+        ]);
+        await depot.enregistrerFidelite('session-8', const [
+          LigneFidelite(
+            sequenceOrdre: 1,
+            realisee: true,
+            dureeReelleMinutes: 5,
+          ),
+        ]);
 
-      final lignes = await base.select(base.lignesFidelite).get();
-      expect(lignes, hasLength(1));
-      expect(lignes.single.realisee, isTrue);
-    });
+        final lignes = await base.select(base.lignesFidelite).get();
+        expect(lignes, hasLength(1));
+        expect(lignes.single.realisee, isTrue);
+      },
+    );
   });
 
   group('regle du certificat', () {
@@ -180,26 +193,29 @@ void main() {
       );
     });
 
-    test('une presence marquee puis annulee ne donne pas droit au certificat', () async {
-      await inscrire(parent);
-      for (final module in cycle) {
-        await tenirSession(module, presents: [parent]);
-      }
-      await depot.marquerPresence(
-        sessionId: 'session-8',
-        telephoneHache: parent,
-        present: false,
-      );
-
-      expect(
-        await depot.delivrerCertificat(
+    test(
+      'une presence marquee puis annulee ne donne pas droit au certificat',
+      () async {
+        await inscrire(parent);
+        for (final module in cycle) {
+          await tenirSession(module, presents: [parent]);
+        }
+        await depot.marquerPresence(
+          sessionId: 'session-8',
           telephoneHache: parent,
-          modulesDuCycle: cycle,
-          facilitateurRef: 'facilitateur-1',
-        ),
-        isNull,
-      );
-    });
+          present: false,
+        );
+
+        expect(
+          await depot.delivrerCertificat(
+            telephoneHache: parent,
+            modulesDuCycle: cycle,
+            facilitateurRef: 'facilitateur-1',
+          ),
+          isNull,
+        );
+      },
+    );
 
     test('refuse le certificat sur un cycle vide', () async {
       await inscrire(parent);
@@ -222,7 +238,13 @@ void main() {
         ...base.certificats.$columns.map((c) => c.name),
       ].map((nom) => nom.toLowerCase()).toList();
 
-      for (final interdit in ['nom', 'prenom', 'photo', 'enfant', 'telephone_clair']) {
+      for (final interdit in [
+        'nom',
+        'prenom',
+        'photo',
+        'enfant',
+        'telephone_clair',
+      ]) {
         expect(
           colonnes.any((colonne) => colonne == interdit),
           isFalse,

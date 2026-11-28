@@ -1,7 +1,17 @@
+import java.util.Properties
+
 plugins {
     id("com.android.application")
     // The Flutter Gradle Plugin must be applied after the Android and Kotlin Gradle plugins.
     id("dev.flutter.flutter-gradle-plugin")
+}
+
+// Release key lives outside git (android/key.properties -> ~/.tokam/). Without
+// it, the release build falls back to the debug key so `flutter run --release`
+// still works on a fresh checkout.
+val proprietesCle = Properties().apply {
+    val fichier = rootProject.file("key.properties")
+    if (fichier.exists()) fichier.inputStream().use { load(it) }
 }
 
 android {
@@ -15,23 +25,35 @@ android {
     }
 
     defaultConfig {
-        // TODO: Specify your own unique Application ID (https://developer.android.com/studio/build/application-id.html).
         applicationId = "cm.tokam.terrain"
-        // You can update the following values to match your application needs.
-        // For more information, see: https://flutter.dev/to/review-gradle-config.
-        // Android bas de gamme : contrainte produit, voir CLAUDE.md.
-        // Flutter 3.44 propose 24 par defaut ; on descend a 21 volontairement.
+        // Android bas de gamme : contrainte produit, voir CLAUDE.md. Flutter 3.50
+        // ne supporte plus que l'API 24 (Android 7.0) et au-dela : l'outil
+        // `flutter build` reecrit toute valeur inferieure en flutter.minSdkVersion.
+        // Couvrir Android 5/6 exigerait de figer une version de Flutter anterieure.
         minSdk = flutter.minSdkVersion
         targetSdk = flutter.targetSdkVersion
         versionCode = flutter.versionCode
         versionName = flutter.versionName
     }
 
+    signingConfigs {
+        create("release") {
+            if (proprietesCle.getProperty("storeFile") != null) {
+                storeFile = file(proprietesCle.getProperty("storeFile"))
+                storePassword = proprietesCle.getProperty("storePassword")
+                keyAlias = proprietesCle.getProperty("keyAlias")
+                keyPassword = proprietesCle.getProperty("keyPassword")
+            }
+        }
+    }
+
     buildTypes {
         release {
-            // TODO: Add your own signing config for the release build.
-            // Signing with the debug keys for now, so `flutter run --release` works.
-            signingConfig = signingConfigs.getByName("debug")
+            signingConfig = if (proprietesCle.getProperty("storeFile") != null) {
+                signingConfigs.getByName("release")
+            } else {
+                signingConfigs.getByName("debug")
+            }
         }
     }
 }
@@ -44,4 +66,10 @@ kotlin {
 
 flutter {
     source = "../.."
+}
+
+dependencies {
+    // FileProvider, pour partager le paquet de synchronisation en fichier
+    // (Bluetooth, WhatsApp, cable) quand il n'y a pas de reseau.
+    implementation("androidx.core:core:1.13.1")
 }

@@ -47,7 +47,7 @@ export type StatutValidation = z.infer<typeof StatutValidationSchema>;
 export const SegmentAudioSchema = z
   .object({
     /** Stable identifier, e.g. `m08-s04-conte-ybb`. Also the recording script id. */
-    id: z.string().regex(/^m\d{2}-s\d{2}-[a-z0-9-]+-(fr|en|pcm|ybb)$/, {
+    id: z.string().regex(/^m\d{2}b?-s\d{2}-[a-z0-9-]+-(fr|en|pcm|ybb)$/, {
       message: 'Format attendu : m08-s04-nom-court-ybb',
     }),
     moduleNumero: z.number().nonnegative(),

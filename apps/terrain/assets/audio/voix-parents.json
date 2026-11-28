@@ -1,0 +1,75 @@
+{
+  "source": "apps/demo-voix/src/catalogue.ts — enregistrements humains de la seance du 27-28 nov. 2026",
+  "clips": [
+    {
+      "id": "m08-r01-frapper",
+      "module": 8,
+      "sequenceOrdre": 2,
+      "pages": "89",
+      "titre": {
+        "fr": "Faut-il frapper un enfant qui désobéit ?",
+        "en": "Should I hit a child who disobeys?"
+      },
+      "langues": [
+        "fr",
+        "ybb"
+      ]
+    },
+    {
+      "id": "m08-r02-feliciter",
+      "module": 8,
+      "sequenceOrdre": 5,
+      "pages": "90-91",
+      "titre": {
+        "fr": "Comment féliciter mon enfant",
+        "en": "How to praise my child"
+      },
+      "langues": [
+        "fr",
+        "ybb"
+      ]
+    },
+    {
+      "id": "m08-r03-ignorer",
+      "module": 8,
+      "sequenceOrdre": 6,
+      "pages": "91",
+      "titre": {
+        "fr": "Mon enfant fait des caprices",
+        "en": "My child throws tantrums"
+      },
+      "langues": [
+        "fr",
+        "ybb"
+      ]
+    },
+    {
+      "id": "m08-r04-regles",
+      "module": 8,
+      "sequenceOrdre": 7,
+      "pages": "92",
+      "titre": {
+        "fr": "Mettre des règles à la maison",
+        "en": "Setting rules at home"
+      },
+      "langues": [
+        "fr",
+        "ybb"
+      ]
+    },
+    {
+      "id": "m08-r05-conseil-semaine",
+      "module": 8,
+      "sequenceOrdre": 8,
+      "pages": "92",
+      "titre": {
+        "fr": "Le conseil de la semaine",
+        "en": "This week's advice"
+      },
+      "langues": [
+        "fr",
+        "ybb"
+      ]
+    }
+  ]
+}

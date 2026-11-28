@@ -1,0 +1,116 @@
+/* TOKAM Plateforme — jetons et socle. Couleurs de brand/tokens.css ; sombre choisi, pas inverse. */
+@font-face { font-family: 'Archivo'; src: url('/fonts/Archivo-800.woff2') format('woff2'); font-weight: 600 900; font-display: swap; }
+@font-face { font-family: 'Noto Sans'; src: url('/fonts/NotoSans-400.woff2') format('woff2'); font-weight: 400; font-display: swap; }
+@font-face { font-family: 'Noto Sans'; src: url('/fonts/NotoSans-700.woff2') format('woff2'); font-weight: 600 800; font-display: swap; }
+
+:root {
+  --indigo: #1f3a5f; --encre: #12233a; --safran: #f2a516; --feuille: #2e7d5b; --brique: #c2452d;
+  --papier: #fdfcfa; --trame: #e7e3db;
+  --fond: #f6f3ee; --surface: #fdfcfa; --surface-2: #f1ede6; --bord: #e2ddd3; --bord-fort: #cfc8bb;
+  --texte: #12233a; --texte-2: #3d4b60; --texte-3: #5b6676;
+  --accent: #1f3a5f; --accent-texte: #fdfcfa; --lien: #1f4f8a;
+  --action: #f2a516; --action-texte: #12233a;
+  --ok: #1d6b4b; --ok-fond: #e3f1ea; --alerte: #b13a23; --alerte-fond: #fbe9e4; --attention: #8a5a00; --attention-fond: #fdf0d5;
+  /* Series categorielles validees (scripts/validate_palette.js, mode clair) */
+  --s1: #2f5e9e; --s2: #d68c00; --s3: #16855a; --s4: #8a5cc2;
+  --seq-0: #e8edf5; --seq-1: #c3d1e6; --seq-2: #8fa9cf; --seq-3: #5a80b6; --seq-4: #2f5e9e; --seq-5: #1f3a5f;
+  --grille: #e7e3db; --ombre: 0 1px 2px rgb(18 35 58 / 0.06), 0 8px 24px -12px rgb(18 35 58 / 0.18);
+  --rayon: 16px; --rayon-s: 10px; --tap: 48px;
+  --display: 'Archivo', 'Noto Sans', system-ui, sans-serif;
+  --corps: 'Noto Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='clair']) {
+    --fond: #0b1522; --surface: #101b2b; --surface-2: #16243a; --bord: #22324a; --bord-fort: #33465f;
+    --texte: #eef1f5; --texte-2: #c3ccd8; --texte-3: #9aa6b6;
+    --accent: #f2a516; --accent-texte: #12233a; --lien: #9cc1f5; --action: #f2a516; --action-texte: #12233a;
+    --ok: #5cc596; --ok-fond: #12302a; --alerte: #f08a72; --alerte-fond: #3a1a14; --attention: #f2c25e; --attention-fond: #33270e;
+    --s1: #5b8fe0; --s2: #c78000; --s3: #2fa371; --s4: #a77be0;
+    --seq-0: #18273d; --seq-1: #213a5c; --seq-2: #2d5288; --seq-3: #3f6fb4; --seq-4: #5b8fe0; --seq-5: #a9c6f2;
+    --grille: #1e2d44; --ombre: 0 1px 2px rgb(0 0 0 / 0.4), 0 12px 28px -16px rgb(0 0 0 / 0.7);
+    color-scheme: dark;
+  }
+}
+:root[data-theme='sombre'] {
+  --fond: #0b1522; --surface: #101b2b; --surface-2: #16243a; --bord: #22324a; --bord-fort: #33465f;
+  --texte: #eef1f5; --texte-2: #c3ccd8; --texte-3: #9aa6b6;
+  --accent: #f2a516; --accent-texte: #12233a; --lien: #9cc1f5; --action: #f2a516; --action-texte: #12233a;
+  --ok: #5cc596; --ok-fond: #12302a; --alerte: #f08a72; --alerte-fond: #3a1a14; --attention: #f2c25e; --attention-fond: #33270e;
+  --s1: #5b8fe0; --s2: #c78000; --s3: #2fa371; --s4: #a77be0;
+  --seq-0: #18273d; --seq-1: #213a5c; --seq-2: #2d5288; --seq-3: #3f6fb4; --seq-4: #5b8fe0; --seq-5: #a9c6f2;
+  --grille: #1e2d44; --ombre: 0 1px 2px rgb(0 0 0 / 0.4), 0 12px 28px -16px rgb(0 0 0 / 0.7);
+  color-scheme: dark;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body {
+  margin: 0; background: var(--fond); color: var(--texte); font-family: var(--corps);
+  font-size: 1rem; line-height: 1.55; -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility;
+}
+img, svg { display: block; max-width: 100%; }
+a { color: var(--lien); text-underline-offset: 0.18em; }
+a:hover { text-decoration-thickness: 2px; }
+h1, h2, h3 { font-family: var(--display); line-height: 1.12; letter-spacing: -0.01em; margin: 0; text-wrap: balance; }
+h1 { font-size: clamp(1.9rem, 1.3rem + 2.2vw, 2.9rem); font-weight: 800; }
+h2 { font-size: clamp(1.3rem, 1.1rem + 0.8vw, 1.65rem); font-weight: 800; }
+h3 { font-size: 1.1rem; font-weight: 700; }
+p { margin: 0; text-wrap: pretty; }
+:focus-visible { outline: 3px solid var(--safran); outline-offset: 3px; border-radius: 6px; }
+.chiffre { font-variant-numeric: tabular-nums; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+.evitement { position: absolute; left: 12px; top: -60px; z-index: 50; background: var(--safran); color: var(--encre); padding: 12px 16px; border-radius: 10px; font-weight: 700; }
+.evitement:focus { top: 12px; }
+
+.conteneur { width: min(1240px, 100% - 32px); margin-inline: auto; }
+
+/* En-tete */
+.entete { position: sticky; top: 0; z-index: 20; background: color-mix(in srgb, var(--surface) 88%, transparent); backdrop-filter: saturate(1.4) blur(10px); border-bottom: 1px solid var(--bord); }
+.entete__ligne { display: flex; align-items: center; gap: 16px; min-height: 64px; }
+.marque { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--texte); margin-right: auto; }
+.marque svg { width: 40px; height: auto; }
+.marque__nom { font-family: var(--display); font-weight: 800; font-size: 1.3rem; letter-spacing: 0.02em; }
+.marque__sous { font-size: 0.8rem; color: var(--texte-3); font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; }
+.nav { display: flex; gap: 4px; flex-wrap: wrap; }
+.nav a { display: inline-flex; align-items: center; min-height: var(--tap); padding: 0 14px; border-radius: 999px; color: var(--texte-2); text-decoration: none; font-weight: 600; }
+.nav a:hover { background: var(--surface-2); color: var(--texte); }
+.nav a[aria-current='page'] { background: var(--accent); color: var(--accent-texte); }
+.reglages { display: flex; gap: 6px; align-items: center; }
+.pastille { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; padding: 0 10px; border-radius: 999px; border: 1px solid var(--bord); color: var(--texte-2); text-decoration: none; font-weight: 700; font-size: 0.85rem; background: var(--surface); }
+.pastille[aria-current='true'] { background: var(--texte); color: var(--surface); border-color: var(--texte); }
+.pastille svg { width: 20px; height: 20px; }
+
+@media (max-width: 860px) {
+  .entete__ligne { flex-wrap: wrap; padding-block: 8px; gap: 8px; }
+  .nav { order: 3; width: 100%; overflow-x: auto; flex-wrap: nowrap; scrollbar-width: none; }
+  .nav a { white-space: nowrap; padding: 0 12px; }
+  .marque__sous { display: none; }
+}
+
+/* Pied */
+.pied { margin-top: 64px; border-top: 1px solid var(--bord); background: var(--surface); color: var(--texte-3); font-size: 0.9rem; }
+.pied .conteneur { padding-block: 28px; display: grid; gap: 6px; }
+
+/* Boutons et puces */
+.bouton { display: inline-flex; align-items: center; gap: 10px; min-height: var(--tap); padding: 0 20px; border-radius: 999px; font-weight: 700; text-decoration: none; border: 2px solid transparent; cursor: pointer; font: inherit; font-weight: 700; }
+.bouton--plein { background: var(--action); color: var(--action-texte); }
+.bouton--plein:hover { filter: brightness(1.05); }
+.bouton--contour { border-color: var(--bord-fort); color: var(--texte); background: var(--surface); }
+.bouton svg { width: 20px; height: 20px; flex: none; }
+.puce { display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px; border-radius: 999px; font-size: 0.8rem; font-weight: 700; background: var(--surface-2); color: var(--texte-2); }
+.puce--ok { background: var(--ok-fond); color: var(--ok); }
+.puce--alerte { background: var(--alerte-fond); color: var(--alerte); }
+.puce--attention { background: var(--attention-fond); color: var(--attention); }
+
+.carte { background: var(--surface); border: 1px solid var(--bord); border-radius: var(--rayon); box-shadow: var(--ombre); }
+
+@keyframes monter { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+@keyframes pousser { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes pousserY { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+.apparait { animation: monter 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-delay: 0ms !important; transition-duration: 0.01ms !important; }
+}
+@media print { .entete, .pied, .bandeau-demo, .bouton { display: none !important; } body { background: #fff; } }

@@ -1,0 +1,773 @@
+// ignore: unused_import
+import 'package:intl/intl.dart' as intl;
+import 'app_localizations.dart';
+
+// ignore_for_file: type=lint
+
+/// The translations for Nigerian Pidgin (`pcm`).
+class AppLocalizationsPcm extends AppLocalizations {
+  AppLocalizationsPcm([String locale = 'pcm']) : super(locale);
+
+  @override
+  String get appTitre => 'TOKAM Terrain';
+
+  @override
+  String get splashDevise => 'Tok am.';
+
+  @override
+  String get splashSousTitre => 'Parentalité positive — MINPROFF · UNICEF';
+
+  @override
+  String get navAccueil => 'Haus';
+
+  @override
+  String get navCours => 'Skul';
+
+  @override
+  String get navSuivi => 'Progres';
+
+  @override
+  String get navEnvoi => 'Sen';
+
+  @override
+  String get demoBandeau => 'Na demo data';
+
+  @override
+  String get horsLigne => 'E di wok witout netwok';
+
+  @override
+  String get ecouter => 'Hia';
+
+  @override
+  String ecouterEn(Object langue) {
+    return 'Hia fo $langue';
+  }
+
+  @override
+  String get audioIndisponible => 'Recording neva dey fo dis langwej.';
+
+  @override
+  String get audioEnCours => 'Lecture en cours';
+
+  @override
+  String get arreter => 'Arrêter';
+
+  @override
+  String get fermer => 'Klos';
+
+  @override
+  String get enregistrer => 'Kip am';
+
+  @override
+  String get oui => 'Yes';
+
+  @override
+  String get non => 'No';
+
+  @override
+  String get nonDit => 'Ne sait pas';
+
+  @override
+  String minutesCourt(Object n) {
+    return '$n min';
+  }
+
+  @override
+  String moduleCode(Object code) {
+    return 'Module $code';
+  }
+
+  @override
+  String get langueFr => 'Français';
+
+  @override
+  String get langueEn => 'English';
+
+  @override
+  String get languePcm => 'Pidgin camerounais';
+
+  @override
+  String get langueYbb => 'Yemba';
+
+  @override
+  String get accueilBonjour => 'How na';
+
+  @override
+  String get accueilGroupe => 'Ya grup';
+
+  @override
+  String get accueilProchaineSeance => 'Neks sesion';
+
+  @override
+  String get accueilCommencer => 'Start di sesion';
+
+  @override
+  String get accueilPreparer => 'Redi ma sesion';
+
+  @override
+  String accueilProgression(Object faits, Object total) {
+    return '$faits module don finis fo $total';
+  }
+
+  @override
+  String accueilParents(Object n) {
+    return '$n papa an mami dem don rejista';
+  }
+
+  @override
+  String get accueilAucunGroupe => 'No grup dey fo dis fon';
+
+  @override
+  String get accueilAucunGroupeAide =>
+      'Créez votre groupe de parents, ou chargez la démonstration pour découvrir l\'application.';
+
+  @override
+  String get accueilCreerGroupe => 'Mek grup';
+
+  @override
+  String get accueilInstallerDemo => 'Lod di demo';
+
+  @override
+  String get accueilDemoExplication =>
+      'Deux groupes de la Menoua avec des séances déjà tenues. Données fictives, toujours étiquetées comme telles.';
+
+  @override
+  String get accueilCycleTermine =>
+      'Cycle terminé : tous les modules ont été tenus.';
+
+  @override
+  String get accueilChangerGroupe => 'Chenj grup';
+
+  @override
+  String get accueilSignaler => 'Tok fo some bad ting';
+
+  @override
+  String get accueilReglages => 'Setin';
+
+  @override
+  String get accueilModuleIndisponible =>
+      'Ce module n\'est pas encore transcrit dans l\'application.';
+
+  @override
+  String syncEnAttente(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n sesion di wet fo sen',
+      one: '1 sesion di wet fo sen',
+      zero: 'Notin di wet fo sen',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get syncAJour => 'All ting don sen';
+
+  @override
+  String get coursTitre => 'Skul ples';
+
+  @override
+  String get coursSousTitre => 'Le guide du facilitateur, module par module';
+
+  @override
+  String get etatNonCommence => 'E neva start';
+
+  @override
+  String get etatEnCours => 'E di go';
+
+  @override
+  String get etatTermine => 'E don finis';
+
+  @override
+  String get coursATranscrire => 'Contenu en cours de transcription';
+
+  @override
+  String coursSequences(Object n) {
+    return '$n séquences';
+  }
+
+  @override
+  String get coursIllisible => 'Fichier de module illisible';
+
+  @override
+  String get coursHorsCycle => 'Séance complémentaire';
+
+  @override
+  String get moduleObjectifs => 'Wetin we wan rich';
+
+  @override
+  String get moduleMessagesCles => 'Big mesej dem';
+
+  @override
+  String get moduleSlogan => 'Slogan';
+
+  @override
+  String get moduleDeroule => 'Déroulé minute par minute';
+
+  @override
+  String get moduleMateriel => 'Matériel et outils visuels';
+
+  @override
+  String get moduleAucunMateriel =>
+      'Le guide ne liste pas de matériel pour ce module.';
+
+  @override
+  String get moduleDevoir => 'Wok fo haus';
+
+  @override
+  String get moduleEvaluation => 'Questions d\'évaluation';
+
+  @override
+  String get moduleVoix => 'Voice fo papa an mami';
+
+  @override
+  String get moduleVoixAide =>
+      'Réponses du guide enregistrées par un locuteur natif. Aucune voix de synthèse.';
+
+  @override
+  String get moduleAudio => 'Audio des séquences';
+
+  @override
+  String get moduleAudioAucun => 'Pas encore d\'enregistrement pour ce module.';
+
+  @override
+  String modulePages(Object debut, Object fin) {
+    return 'Guide du facilitateur, pages $debut à $fin';
+  }
+
+  @override
+  String moduleADebut(Object minute) {
+    return 'à $minute min';
+  }
+
+  @override
+  String get moduleDureeInconnue => 'durée à relever';
+
+  @override
+  String get moduleEtatGroupe => 'Pour votre groupe';
+
+  @override
+  String moduleDuree(Object n) {
+    return '$n minutes au total';
+  }
+
+  @override
+  String get preparerTitre => 'Redi ma sesion';
+
+  @override
+  String get preparerAide =>
+      'Cochez au fur et à mesure. Tout reste sur l\'appareil.';
+
+  @override
+  String get preparerApporter => 'À apporter';
+
+  @override
+  String get preparerRelire => 'À relire avant la séance';
+
+  @override
+  String get preparerLangue => 'Langue du groupe';
+
+  @override
+  String preparerPret(Object faits, Object total) {
+    return '$faits sur $total prêts';
+  }
+
+  @override
+  String get typeAccueil => 'Accueil';
+
+  @override
+  String get typeEvaluationDevoir => 'Retour sur le devoir';
+
+  @override
+  String get typeObjectifs => 'Objectifs';
+
+  @override
+  String get typeExpose => 'Exposé';
+
+  @override
+  String get typeBrainstorming => 'Brainstorming';
+
+  @override
+  String get typeConte => 'Conte';
+
+  @override
+  String get typeJeuDeRole => 'Jeu de rôle';
+
+  @override
+  String get typeTravauxGroupe => 'Travaux de groupe';
+
+  @override
+  String get typeBriseGlace => 'Brise-glace';
+
+  @override
+  String get typeEvaluationSession => 'Évaluation';
+
+  @override
+  String get typeDevoir => 'Devoir à la maison';
+
+  @override
+  String get typeCloture => 'Clôture';
+
+  @override
+  String get respAnimateur => 'Le facilitateur';
+
+  @override
+  String get respParticipants => 'Les parents';
+
+  @override
+  String get respLesDeux => 'Facilitateur et parents';
+
+  @override
+  String get presencesTitre => 'Lis fo pipul weh dey';
+
+  @override
+  String presencesCompteur(Object inscrits, Object presents) {
+    return '$presents présents sur $inscrits inscrits';
+  }
+
+  @override
+  String get presencesVide =>
+      'Aucun parent inscrit dans ce groupe. Inscrivez le premier parent.';
+
+  @override
+  String get presencesInscrire => 'Rejista papa or mami';
+
+  @override
+  String get presencesDemarrer => 'Start di sesion';
+
+  @override
+  String get presencesComplet =>
+      'Groupe complet : le guide fixe 20 parents maximum par facilitateur.';
+
+  @override
+  String get presencesToucher => 'Touchez un parent pour le marquer présent.';
+
+  @override
+  String parentN(Object n) {
+    return 'Parent $n';
+  }
+
+  @override
+  String parentDetails(Object langue, Object tranche) {
+    return 'Enfant $tranche ans · $langue';
+  }
+
+  @override
+  String get inscriptionTitre => 'Inscrire un parent';
+
+  @override
+  String get inscriptionAide =>
+      'Le numéro sert seulement à reconnaître le parent d\'une séance à l\'autre. Il est transformé dès la saisie et n\'est jamais conservé en clair.';
+
+  @override
+  String get inscriptionTelephone => 'Numéro de téléphone';
+
+  @override
+  String get inscriptionErreurTelephone =>
+      'Numéro attendu : 9 chiffres commençant par 6, par exemple 6 99 00 11 22.';
+
+  @override
+  String get inscriptionSexe => 'Le parent est';
+
+  @override
+  String get sexeF => 'Woman';
+
+  @override
+  String get sexeM => 'Man';
+
+  @override
+  String get inscriptionRole => 'Rôle auprès de l\'enfant';
+
+  @override
+  String get roleMere => 'Mami';
+
+  @override
+  String get rolePere => 'Papa';
+
+  @override
+  String get roleGrandParent => 'Grand-parent';
+
+  @override
+  String get roleTuteur => 'Tuteur';
+
+  @override
+  String get roleAutre => 'Autre';
+
+  @override
+  String get inscriptionTranche => 'Âge de l\'enfant';
+
+  @override
+  String get inscriptionLangue => 'Langue du parent';
+
+  @override
+  String get inscriptionHandicap => 'Situation de handicap (parent ou enfant)';
+
+  @override
+  String get inscriptionValider => 'Rejista';
+
+  @override
+  String get inscriptionSansDonneeEnfant =>
+      'Aucun nom, aucune photo, aucune date de naissance.';
+
+  @override
+  String sequenceNsurM(Object n, Object total) {
+    return 'Séquence $n sur $total';
+  }
+
+  @override
+  String get tempsRestant => 'Temps restant';
+
+  @override
+  String get tempsDepasse => 'Temps dépassé';
+
+  @override
+  String get tempsEcouleSansDuree =>
+      'Temps écoulé (durée à relever dans le guide)';
+
+  @override
+  String get sequenceSuivante => 'Neks sekwens';
+
+  @override
+  String get terminerSeance => 'Finis di sesion';
+
+  @override
+  String get precedente => 'Bifo';
+
+  @override
+  String get passer => 'Pas am';
+
+  @override
+  String get pause => 'Mettre en pause';
+
+  @override
+  String get reprendre => 'Reprendre';
+
+  @override
+  String get titreARelever => 'Titre à relever dans le guide';
+
+  @override
+  String get contenuManquant => 'Texte officiel manquant — ne pas lire';
+
+  @override
+  String get contenuManquantSemantique =>
+      'Contenu officiel manquant. Ne pas lire aux parents.';
+
+  @override
+  String imageAbsente(Object chemin) {
+    return 'Image de la boîte à images pas encore dans le pack : $chemin';
+  }
+
+  @override
+  String get finTitre => 'Sesion don finis';
+
+  @override
+  String get finCeQuiAEteFait => 'Ce qui a été fait';
+
+  @override
+  String get finFidelite => 'des séquences du module réalisées';
+
+  @override
+  String get finPresents => 'parents présents';
+
+  @override
+  String get finMesureAuto =>
+      'Ces chiffres viennent du déroulé de la séance. Personne ne les a saisis.';
+
+  @override
+  String get finDevoirRevu => 'Le devoir de la séance précédente a été revu';
+
+  @override
+  String get finEvaluation => 'Évaluation du groupe';
+
+  @override
+  String finEvaluationAide(Object n) {
+    return 'Part des parents qui ont bien répondu aux $n questions d\'évaluation.';
+  }
+
+  @override
+  String finEvaluationValeur(Object pourcent) {
+    return '$pourcent % de bonnes réponses';
+  }
+
+  @override
+  String get finSignature => 'Signature du facilitateur';
+
+  @override
+  String get finSignatureAide =>
+      'Le guide demande votre signature sur la liste de présence et sur le contrôle de fidélité. La mesure automatique ne la remplace pas.';
+
+  @override
+  String get finSignatureChamp => 'Nom et qualité';
+
+  @override
+  String get finSignatureExemple => 'Ex. : NGUEMO Marie, relais communautaire';
+
+  @override
+  String get finSigner => 'Sain an klos';
+
+  @override
+  String get finEnregistree => 'Séance signée et enregistrée sur l\'appareil.';
+
+  @override
+  String get finEnFile =>
+      'Elle partira vers la plateforme dès que le réseau revient.';
+
+  @override
+  String get finCertificats => 'Certificats';
+
+  @override
+  String get finAucunPresent =>
+      'Aucun parent présent : aucun certificat à examiner.';
+
+  @override
+  String finCertificatsDelivres(Object n) {
+    return 'Certificats délivrés : $n';
+  }
+
+  @override
+  String finCertificatsAttente(Object cycle, Object n) {
+    return '$n parents n\'ont pas encore droit au certificat : le guide le réserve à ceux qui ont suivi les $cycle séances du cycle. Il leur reste des séances, ce n\'est pas un refus.';
+  }
+
+  @override
+  String get finRetourAccueil => 'Go bak fo haus';
+
+  @override
+  String get suiviTitre => 'Dashboard';
+
+  @override
+  String get suiviCalculLocal => 'Calculé sur l\'appareil, sans réseau.';
+
+  @override
+  String get kpiParents => 'Papa an mami weh dem rejista';
+
+  @override
+  String get kpiAssiduite => 'Assiduité moyenne';
+
+  @override
+  String get kpiCompletion => 'Cycle réalisé';
+
+  @override
+  String get kpiFidelite => 'Fidélité au guide';
+
+  @override
+  String get kpiCertificats => 'Certificats';
+
+  @override
+  String get kpiAlertes => 'Alertes transmises';
+
+  @override
+  String get kpiAJour => 'Parents à jour';
+
+  @override
+  String kpiPourcent(Object n) {
+    return '$n %';
+  }
+
+  @override
+  String get kpiAucun => '—';
+
+  @override
+  String get suiviFrise => 'Progression du cycle';
+
+  @override
+  String get suiviAssiduiteParSeance => 'Assiduité par séance';
+
+  @override
+  String get suiviParents => 'Parents du groupe';
+
+  @override
+  String get suiviAucuneSeance => 'Aucune séance clôturée pour l\'instant.';
+
+  @override
+  String parentSeances(Object suivies, Object tenues) {
+    return '$suivies séances sur $tenues';
+  }
+
+  @override
+  String get parentCertifie => 'Certifié';
+
+  @override
+  String get parentAJour => 'À jour';
+
+  @override
+  String parentManquees(Object n) {
+    return 'Absences : $n';
+  }
+
+  @override
+  String get parentModulesSuivis => 'Modules suivis';
+
+  @override
+  String get parentConfidentialite =>
+      'Aucune donnée sur l\'enfant n\'est enregistrée, hormis la tranche d\'âge.';
+
+  @override
+  String get parentSeancesSuivies => 'Séances suivies';
+
+  @override
+  String get parentPresence => 'Présence';
+
+  @override
+  String get envoiTitre => 'Sen di data';
+
+  @override
+  String envoiAlertesAttente(Object n) {
+    return 'Alertes en attente d\'envoi : $n';
+  }
+
+  @override
+  String get envoiMaintenant => 'Sen am nau';
+
+  @override
+  String get envoiEnCours => 'Envoi en cours…';
+
+  @override
+  String envoiReussi(Object n) {
+    return 'Envoyé : $n séances reçues par la plateforme.';
+  }
+
+  @override
+  String get envoiRien => 'Rien à envoyer.';
+
+  @override
+  String get envoiHorsLigne =>
+      'Pas de réseau. Les séances restent sur l\'appareil et partiront plus tard.';
+
+  @override
+  String envoiRefuse(Object detail) {
+    return 'La plateforme a refusé le paquet ($detail). Rien n\'est perdu.';
+  }
+
+  @override
+  String get envoiAuto =>
+      'L\'envoi se fait tout seul dès que le réseau revient.';
+
+  @override
+  String get envoiSansReseau => 'Pas de réseau du tout ?';
+
+  @override
+  String get envoiFichier => 'Sher di fayl';
+
+  @override
+  String envoiFichierFait(Object chemin) {
+    return 'Fichier prêt : $chemin';
+  }
+
+  @override
+  String get envoiQr => 'Shaw di QR code';
+
+  @override
+  String get envoiQrTitre => 'Paquet en QR code';
+
+  @override
+  String envoiQrN(Object i, Object n) {
+    return 'Code $i sur $n';
+  }
+
+  @override
+  String get envoiQrAide =>
+      'Le superviseur scanne chaque code, dans n\'importe quel ordre.';
+
+  @override
+  String get envoiSuivant => 'Code suivant';
+
+  @override
+  String get envoiIdempotent =>
+      'Un paquet envoyé deux fois ne crée aucun doublon.';
+
+  @override
+  String get envoiJournal => 'Derniers envois';
+
+  @override
+  String get envoiAdresse => 'Adresse de la plateforme';
+
+  @override
+  String get canalReseau => 'Réseau';
+
+  @override
+  String get canalFichier => 'Fichier';
+
+  @override
+  String get canalQr => 'QR code';
+
+  @override
+  String get reglagesTitre => 'Setin';
+
+  @override
+  String get reglagesLangue => 'Langue de l\'application';
+
+  @override
+  String get reglagesDemo => 'Démonstration';
+
+  @override
+  String get reglagesDemoActive =>
+      'Les données de démonstration sont chargées.';
+
+  @override
+  String reglagesAPropos(Object version) {
+    return 'TOKAM Terrain $version. Fonctionne entièrement hors ligne. Aucune donnée identifiant un enfant.';
+  }
+
+  @override
+  String get alerteTitre => 'Tok fo some bad ting';
+
+  @override
+  String get alerteConsigne =>
+      'Si un enfant est en danger, alertez d\'abord une personne : centre social, police ou centre de santé. L\'application ne répond jamais seule.';
+
+  @override
+  String get alerteNiveau => 'Gravité';
+
+  @override
+  String get alerteDanger => 'Danger immédiat';
+
+  @override
+  String get alertePreoccupation => 'Préoccupation';
+
+  @override
+  String get alerteDestinataire => 'J\'ai alerté';
+
+  @override
+  String get destCentreSocial => 'Le centre social';
+
+  @override
+  String get destPolice => 'La police ou la gendarmerie';
+
+  @override
+  String get destSante => 'Le centre de santé';
+
+  @override
+  String get alerteEnregistrer => 'Kip di alert';
+
+  @override
+  String get alerteEnregistree =>
+      'Alerte enregistrée. Elle est comptée dans le suivi, sans aucun détail.';
+
+  @override
+  String get alerteSansDetail =>
+      'Aucun détail n\'est enregistré : ni nom, ni description.';
+
+  @override
+  String get groupeTitre => 'Nouveau groupe';
+
+  @override
+  String get groupeNom => 'Nom du groupe';
+
+  @override
+  String get groupeNomExemple => 'Ex. : Foto — groupe 2';
+
+  @override
+  String get groupeCommune => 'Commune';
+
+  @override
+  String get groupeLangue => 'Langue du groupe';
+
+  @override
+  String get groupeCreer => 'Mek di grup';
+
+  @override
+  String journalSeances(Object n) {
+    return '$n séances';
+  }
+}

@@ -2,54 +2,62 @@
   "numero": 8,
   "titre": "Discipline positive",
   "objectifs": [
-    "Objectif general : renforcer les connaissances des parents sur la discipline positive des enfants.",
-    "Reduire les violences faites aux enfants du fait des chatiments.",
-    "Donner aux parents des methodes alternatives pour mieux discipliner les enfants en fonction de leur age.",
+    "Objectif général : renforcer les connaissances des parents sur la discipline positive des enfants.",
+    "Réduire les violences faites aux enfants du fait des châtiments.",
+    "Donner aux parents des méthodes alternatives pour mieux discipliner les enfants en fonction de leur age.",
     "Partager les bonnes pratiques culturelles/traditionnelles de discipline positive des enfants."
   ],
   "dureeTotaleMinutes": 120,
   "slogan": null,
-  "devoirMaison": "Cette semaine vous avez plusieurs devoirs : 1. Felicitez vos enfants pour de bons comportements. 2. Ne tapez pas vos enfants, comme on l'a vu c'est inutile pour arreter les mauvais comportements. 3. Ignorez les mauvais comportements de vos enfants. 4. Mettez en place des regles a la maison.",
+  "devoirMaison": "Cette semaine vous avez plusieurs devoirs : 1. Félicitez vos enfants pour de bons comportements. 2. Ne tapez pas vos enfants, comme on l'a vu c'est inutile pour arrêter les mauvais comportements. 3. Ignorez les mauvais comportements de vos enfants. 4. Mettez en place des règles à la maison.",
   "messagesCles": [
-    "Les parents doivent differentier les types de discipline positive a donner a leur enfant en fonction des ages.",
-    "Les sanctions punitives ont un impact sur le developpement physique, psychique et emotionnel de l'enfant.",
-    "La communication et les conseils participent a la discipline positive des enfants.",
-    "La privation des droits de l'enfant ne saurait etre un mode alternatif de discipline positive."
+    "Les parents doivent différentier les types de discipline positive à donner à leur enfant en fonction des âges.",
+    "Les sanctions punitives ont un impact sur le développement physique, psychique et émotionnel de l'enfant.",
+    "La communication et les conseils participent à la discipline positive des enfants.",
+    "La privation des droits de l'enfant ne saurait être un mode alternatif de discipline positive."
   ],
   "sequences": [
     {
       "ordre": 1,
-      "titre": "Accueil et installation des participants — mot de bienvenue et presentation de l'agenda",
+      "titre": "Accueil et installation des participants — mot de bienvenue et présentation de l'agenda",
       "type": "accueil",
       "dureeMinutes": 10,
       "responsable": "animateur",
-      "scriptAnimation": "Salutations. Recueillir les avis des uns et des autres pour la session passee (revoir le travail a faire a la maison au besoin), faire un rappel de la session passee.\n\nPresentation du sujet : « Nous allons voir comment les comportements des enfants peuvent etre renforces par une attention positive. En effet, une discipline positive permet d'obtenir a long terme de l'enfant le comportement desire. Au cours de cette session, nous allons voir comment y arriver. »\n\nLa discipline positive est une methode d'education basee sur l'encouragement et la valorisation. Appelee egalement education bienveillante, la discipline positive propose aux parents, aux enseignants et aux educateurs un ensemble d'outils et une methode ni permissive ni punitive mais collaborative et efficace.",
-      "segmentsAudio": ["m08-s01-accueil-fr", "m08-s01-accueil-pcm", "m08-s01-accueil-ybb"],
-      "notes": "Le guide fond dans cette seule sequence l'accueil, le retour sur le devoir de la seance precedente et la presentation de l'agenda."
+      "scriptAnimation": "Salutations. Recueillir les avis des uns et des autres pour la session passée (revoir le travail à faire à la maison au besoin), faire un rappel de la session passée.\n\nPrésentation du sujet : « Nous allons voir comment les comportements des enfants peuvent être renforcés par une attention positive. En effet, une discipline positive permet d'obtenir à long terme de l'enfant le comportement désiré. Au cours de cette session, nous allons voir comment y arriver. »\n\nLa discipline positive est une méthode d'éducation basée sur l'encouragement et la valorisation. Appelée également éducation bienveillante, la discipline positive propose aux parents, aux enseignants et aux éducateurs un ensemble d'outils et une méthode ni permissive ni punitive mais collaborative et efficace.",
+      "segmentsAudio": [
+        "m08-s01-accueil-fr",
+        "m08-s01-accueil-pcm",
+        "m08-s01-accueil-ybb"
+      ],
+      "notes": "Le guide fond dans cette seule séquence l'accueil, le retour sur le devoir de la séance précédente et la présentation de l'agenda."
     },
     {
       "ordre": 2,
-      "titre": "Sequence 1 : Science et discipline (que dit la science sur la discipline positive ?)",
+      "titre": "Séquence 1 : Science et discipline (que dit la science sur la discipline positive ?)",
       "type": "expose",
       "dureeMinutes": 20,
       "responsable": "animateur",
-      "scriptAnimation": "Qu'est-ce que la science nous dit par rapport a la discipline ?\n\nExpliquez aux participants que ce n'est pas facile d'etre un parent, particulierement si vous avez beaucoup d'enfants et pas assez de moyens pour les prendre en charge. Parfois nous sommes frustres quand les enfants ne nous ecoutent pas et quand ils agissent d'une facon que nous n'aimons pas. Cette frustration est normale, car chaque parent souhaite le meilleur pour son enfant.\n\nExpliquez que les enfants ne naissent pas avec une connaissance des regles de la vie et qu'ils doivent d'abord apprendre a se comporter en bonnes petites filles et en bons petits garcons. Ils ont donc droit a des erreurs.\n\n« Une bonne discipline ne veut pas dire chatiment. »\n\nLes enfants ont besoin d'encadrement et de discipline pour naviguer dans la vie, dans leur communaute et dans la societe. Les parents sont la pour les guider, leur fournir ce cadre socioculturel necessaire.\n\nQuelle est la meilleure maniere d'obtenir les comportements desires des enfants ? Les enfants veulent et ont besoin d'attention, quel que soit le comportement : positif ou negatif. Si nous pretons attention aux comportements negatifs, le cerveau va dire a notre enfant : il suffit de repeter ce comportement parce que maman va faire attention a moi. Quand vous frappez votre enfant parce qu'elle/il a fait quelque chose de « mal » (comportement non desire), vous renforcez ce « mauvais » comportement. Si vous embrassez et encouragez un enfant a faire quelque chose de « bien » (comportement desire), vous renforcez le « bon » comportement.\n\nIl faut ignorer les comportements non desires et encourager positivement les comportements desires. Ce sont les deux techniques positives de base pour la bonne parentalite. La majorite des autres techniques derivent de cette base.\n\nLe comportement de l'enfant est toujours oriente vers un but. Soit : attirer l'attention ; prendre le pouvoir (etre en position de force) ; prendre une revanche (faire souffrir l'autre) ; confirmer la croyance d'incapacite (se desengager).",
-      "segmentsAudio": ["m08-s02-science-fr", "m08-s02-science-pcm", "m08-s02-science-ybb"],
-      "notes": "Sequence d'expose : le facilitateur explique, les participants questionnent."
+      "scriptAnimation": "Qu'est-ce que la science nous dit par rapport à la discipline ?\n\nExpliquez aux participants que ce n'est pas facile d'être un parent, particulièrement si vous avez beaucoup d'enfants et pas assez de moyens pour les prendre en charge. Parfois nous sommes frustrés quand les enfants ne nous écoutent pas et quand ils agissent d'une façon que nous n'aimons pas. Cette frustration est normale, car chaque parent souhaite le meilleur pour son enfant.\n\nExpliquez que les enfants ne naissent pas avec une connaissance des règles de la vie et qu'ils doivent d'abord apprendre à se comporter en bonnes petites filles et en bons petits garçons. Ils ont donc droit à des erreurs.\n\n« Une bonne discipline ne veut pas dire châtiment. »\n\nLes enfants ont besoin d'encadrement et de discipline pour naviguer dans la vie, dans leur communauté et dans la société. Les parents sont la pour les guider, leur fournir ce cadre socioculturel nécessaire.\n\nQuelle est la meilleure manière d'obtenir les comportements désirés des enfants ? Les enfants veulent et ont besoin d'attention, quel que soit le comportement : positif ou négatif. Si nous prêtons attention aux comportements négatifs, le cerveau va dire à notre enfant : il suffit de répéter ce comportement parce que maman va faire attention à moi. Quand vous frappez votre enfant parce qu'elle/il a fait quelque chose de « mal » (comportement non désiré), vous renforcez ce « mauvais » comportement. Si vous embrassez et encouragez un enfant à faire quelque chose de « bien » (comportement désiré), vous renforcez le « bon » comportement.\n\nIl faut ignorer les comportements non désirés et encourager positivement les comportements désirés. Ce sont les deux techniques positives de base pour la bonne parentalité. La majorité des autres techniques dérivent de cette base.\n\nLe comportement de l'enfant est toujours orienté vers un but. Soit : attirer l'attention ; prendre le pouvoir (être en position de force) ; prendre une revanche (faire souffrir l'autre) ; confirmer la croyance d'incapacité (se désengager).",
+      "segmentsAudio": [
+        "m08-s02-science-fr",
+        "m08-s02-science-pcm",
+        "m08-s02-science-ybb"
+      ],
+      "notes": "Séquence d'exposé : le facilitateur expliqué, les participants questionnent."
     },
     {
       "ordre": 3,
-      "titre": "Sequence 2 : Brainstorming sur les techniques de discipline positive",
+      "titre": "Séquence 2 : Brainstorming sur les techniques de discipline positive",
       "type": "brainstorming",
       "dureeMinutes": 15,
       "responsable": "les_deux",
-      "scriptAnimation": "Quand vous etiez enfants, quelles methodes vos parents utilisaient-ils pour vous discipliner ? Comment vous sentiez-vous apres avoir ete disciplines ? Comment souhaitiez-vous etre disciplines ?\n\nDans votre communaute, quelles sont les methodes de discipline non violentes que les parents utilisent ?",
+      "scriptAnimation": "Quand vous étiez enfants, quelles méthodes vos parents utilisaient-ils pour vous discipliner ? Comment vous sentiez-vous après avoir été disciplinés ? Comment souhaitiez-vous être disciplinés ?\n\nDans votre communauté, quelles sont les méthodes de discipline non violentes que les parents utilisent ?",
       "segmentsAudio": [
         "m08-s03-brainstorming-fr",
         "m08-s03-brainstorming-pcm",
         "m08-s03-brainstorming-ybb"
       ],
-      "notes": "Le guide intitule cette sequence « Brainstorming sur les bonnes pratiques de discipline positive » dans le tableau du deroulement, et « Brainstorming sur les techniques de discipline positive » dans le corps du module."
+      "notes": "Le guide intitulé cette séquence « Brainstorming sur les bonnes pratiques de discipline positive » dans le tableau du déroulement, et « Brainstorming sur les techniques de discipline positive » dans le corps du module."
     },
     {
       "ordre": 4,
@@ -63,15 +71,15 @@
         "m08-s04-brise-glace-pcm",
         "m08-s04-brise-glace-ybb"
       ],
-      "notes": "Le guide ne detaille pas l'animation : elle est laissee au facilitateur et a la communaute."
+      "notes": "Le guide ne détaille pas l'animation : elle est laissée au facilitateur et à la communauté."
     },
     {
       "ordre": 5,
-      "titre": "Sequence 3 : Encouragement — Felicitations",
+      "titre": "Séquence 3 : Encouragement — Félicitations",
       "type": "jeu_de_role",
       "dureeMinutes": 20,
       "responsable": "les_deux",
-      "scriptAnimation": "Les pratiques parentales positives sont la base d'une bonne education. Les enfants pourront repeter les comportements qui sont loues. Les felicitations contribuent a renforcer la confiance en soi, l'empathie, l'interaction sociale, l'optimisme, la bonne conduite, de solides relations avec les parents, ainsi que le bon developpement du cerveau. La louange et l'amour sont les cles de l'intelligence et du developpement.\n\nNous devons faire comprendre aux enfants que leur comportement positif attire beaucoup d'attention de notre part, que nous y accordons une grande importance et que nous apprecions cela. Nous devons donner de l'attention positive pour le comportement positif.\n\nOrganisez un jeu de role pour mettre en pratique cette regle : feliciter un enfant pour un bon comportement.\n\nExemple : votre enfant est eleve en classe de CE1. Vous attendez de lui interieurement qu'il vous ramene une moyenne superieure ou egale a 18/20. A la fin du trimestre, il revient avec 16 de moyenne. Comment reagirez-vous ? Discutez quelques minutes de la reaction des parents et proposez le scenario suivant pour un jeu de role :\n\nDites : « Felicitation champion ! Je sais que tu as donne le meilleur de toi-meme. Je suis fier de toi ! »\nDemandez a l'enfant : « Qui etait premier de la classe ? Quelle etait sa moyenne ? »\nDites-lui : « Tu peux faire mieux que lui. Il n'est pas plus intelligent que toi ! »\nFaites-lui un calin, ou tapotez-le pour qu'il ressente que vous etes fier de lui.\n\nEchangez quelques minutes supplementaires pour savoir comment les acteurs se sont sentis. Si vous avez plus de temps, proposez a un autre groupe de pratiquer le jeu de role. Felicitez les parents pour leur participation et encouragez-les a pratiquer cet exercice de felicitations et d'encouragements avec leurs enfants.",
+      "scriptAnimation": "Les pratiques parentales positives sont la base d'une bonne éducation. Les enfants pourront répéter les comportements qui sont loués. Les félicitations contribuent à renforcer la confiance en soi, l'empathie, l'interaction sociale, l'optimisme, la bonne conduite, de solides relations avec les parents, ainsi que le bon développement du cerveau. La louange et l'amour sont les clés de l'intelligence et du développement.\n\nNous devons faire comprendre aux enfants que leur comportement positif attire beaucoup d'attention de notre part, que nous y accordons une grande importance et que nous apprécions cela. Nous devons donner de l'attention positive pour le comportement positif.\n\nOrganisez un jeu de rôle pour mettre en pratique cette règle : féliciter un enfant pour un bon comportement.\n\nExemple : votre enfant est élève en classe de CE1. Vous attendez de lui intérieurement qu'il vous ramène une moyenne supérieure ou égale à 18/20. À la fin du trimestre, il revient avec 16 de moyenne. Comment réagirez-vous ? Discutez quelques minutes de la réaction des parents et proposez le scénario suivant pour un jeu de rôle :\n\nDites : « Félicitation champion ! Je sais que tu as donne le meilleur de toi-même. Je suis fier de toi ! »\nDemandez à l'enfant : « Qui était premier de la classe ? Quelle était sa moyenne ? »\nDites-lui : « Tu peux faire mieux que lui. Il n'est pas plus intelligent que toi ! »\nFaites-lui un câlin, ou tapotez-le pour qu'il ressente que vous êtes fier de lui.\n\nEchangez quelques minutes supplémentaires pour savoir comment les acteurs se sont sentis. Si vous avez plus de temps, proposez à un autre groupe de pratiquer le jeu de rôle. Félicitez les parents pour leur participation et encouragez-les à pratiquer cet exercice de félicitations et d'encouragements avec leurs enfants.",
       "segmentsAudio": [
         "m08-s05-encouragement-fr",
         "m08-s05-encouragement-pcm",
@@ -80,42 +88,123 @@
     },
     {
       "ordre": 6,
-      "titre": "Sequence 4 : IGNORER — methode de discipline positive avec les jeunes enfants",
+      "titre": "Séquence 4 : IGNORER — méthode de discipline positive avec les jeunes enfants",
       "type": "jeu_de_role",
       "dureeMinutes": 25,
       "responsable": "les_deux",
-      "scriptAnimation": "Nous savons que les enfants aiment l'attention de leurs parents, que ce soit positif ou negatif, meme si l'attention negative doit etre evitee pour le bon developpement de l'enfant. Nous devons faire comprendre a l'enfant que quand il agit mal, quand il a un mauvais comportement, nous ne sommes pas d'accord et que nous lui retirons notre attention. Or, c'est ce qu'il prefere le plus au monde ! Nous faisons cela en ignorant le comportement negatif. Pas toujours facile ! Mais nous allons voir comment faire.\n\nIl y a trois etapes importantes pour ignorer un mauvais comportement :\n\n1. Ignorer le comportement negatif. Si votre enfant se met a pleurer parce qu'il/elle ne veut pas faire ses devoirs, ne pretez pas attention a ses pleurs. Ne lui parlez pas, ne le/la regardez pas, ne souriez pas, n'y portez aucune attention et faites autre chose, occupez-vous pour vous aider a ignorer l'action de l'enfant. Vous pouvez par exemple tourner le dos et commencer a faire une corvee autour de la maison.\n\n2. Ignorer le comportement tout au long. Ignorer peut etre difficile, mais il ne faut pas ceder ni lacher, il faut tenir. Les enfants n'aiment pas etre ignores, et parfois, quand vous commencez a les ignorer, ils agiront encore plus. Ils vont essayer differentes choses pour voir s'ils peuvent attirer votre attention. Par exemple, ils pourraient commencer a pleurer ou a crier encore plus fort. Assurez-vous de garder votre calme en ignorant les comportements negatifs. Vous ne pouvez pas commencer a ignorer, puis accorder toute votre attention lorsque votre enfant commence a crier plus fort. Cela va lui apprendre a attirer votre attention par un comportement encore plus negatif. Alors tenez bon ! Et vous allez voir, c'est votre enfant qui va se lasser et finir par arreter.\n\n3. Felicitez votre enfant une fois qu'il arrete le comportement negatif : « J'aime vraiment quand tu es tranquille » ou « Merci pour t'etre calme ; tu me demontres que tu es raisonnable, que tu sais comment controler tes emotions et tes sentiments negatifs. Il faut etre courageux et mature pour faire une chose comme ca. Je suis fier de toi mon enfant. » Cela apprendra a votre enfant que le comportement negatif ne recoit pas l'attention, mais un comportement positif oui.\n\nOrganiser un jeu de role pour mettre en pratique : ignorer un enfant qui a un mauvais comportement.",
-      "segmentsAudio": ["m08-s06-ignorer-fr", "m08-s06-ignorer-pcm", "m08-s06-ignorer-ybb"],
-      "notes": "ECART DANS LE GUIDE : le tableau du deroulement sequentiel indique 25 min, le titre de la sequence dans le corps du module indique 30 min. La valeur du tableau est retenue ici parce qu'elle est la seule des deux qui fait tomber le total a 120 min. A faire trancher par le MINPROFF."
+      "scriptAnimation": "Nous savons que les enfants aiment l'attention de leurs parents, que ce soit positif ou négatif, même si l'attention négative doit être évitée pour le bon développement de l'enfant. Nous devons faire comprendre à l'enfant que quand il agit mal, quand il a un mauvais comportement, nous ne sommes pas d'accord et que nous lui retirons notre attention. Or, c'est ce qu'il préfère le plus au monde ! Nous faisons cela en ignorant le comportement négatif. Pas toujours facile ! Mais nous allons voir comment faire.\n\nIl y a trois étapes importantes pour ignorer un mauvais comportement :\n\n1. Ignorer le comportement négatif. Si votre enfant se met à pleurer parce qu'il/elle ne veut pas faire ses devoirs, ne prêtez pas attention à ses pleurs. Ne lui parlez pas, ne le/la regardez pas, ne souriez pas, n'y portez aucune attention et faites autre chose, occupez-vous pour vous aider à ignorer l'action de l'enfant. Vous pouvez par exemple tourner le dos et commencer à faire une corvée autour de la maison.\n\n2. Ignorer le comportement tout au long. Ignorer peut être difficile, mais il ne faut pas céder ni lâcher, il faut tenir. Les enfants n'aiment pas être ignorés, et parfois, quand vous commencez à les ignorer, ils agiront encore plus. Ils vont essayer différentes choses pour voir s'ils peuvent attirer votre attention. Par exemple, ils pourraient commencer à pleurer ou à crier encore plus fort. Assurez-vous de garder votre calme en ignorant les comportements négatifs. Vous ne pouvez pas commencer à ignorer, puis accorder toute votre attention lorsque votre enfant commence à crier plus fort. Cela va lui apprendre à attirer votre attention par un comportement encore plus négatif. Alors tenez bon ! Et vous allez voir, c'est votre enfant qui va se lasser et finir par arrêter.\n\n3. Félicitez votre enfant une fois qu'il arrête le comportement négatif : « J'aimé vraiment quand tu es tranquille » ou « Merci pour t'être calme ; tu me démontres que tu es raisonnable, que tu sais comment contrôler tes émotions et tes sentiments négatifs. Il faut être courageux et mature pour faire une chose comme ça. Je suis fier de toi mon enfant. » Cela apprendra à votre enfant que le comportement négatif ne reçoit pas l'attention, mais un comportement positif oui.\n\nOrganiser un jeu de rôle pour mettre en pratique : ignorer un enfant qui a un mauvais comportement.",
+      "segmentsAudio": [
+        "m08-s06-ignorer-fr",
+        "m08-s06-ignorer-pcm",
+        "m08-s06-ignorer-ybb"
+      ],
+      "notes": "ÉCART DANS LE GUIDE : le tableau du déroulement séquentiel indique 25 min, le titre de la séquence dans le corps du module indique 30 min. La valeur du tableau est retenue ici parce qu'elle est la seule des deux qui fait tomber le total à 120 min. À faire trancher par le MINPROFF."
     },
     {
       "ordre": 7,
-      "titre": "Sequence 5 : Mettre en place des regles",
+      "titre": "Séquence 5 : Mettre en place des règles",
       "type": "travaux_groupe",
       "dureeMinutes": 15,
       "responsable": "animateur",
-      "scriptAnimation": "Les trois conseils cles pour la mise en place de regles sont :\n\n1. Etablir des limites claires pour le comportement de votre enfant / vos enfants. Asseyez-vous avec la famille et discutez des regles qu'il faut respecter dans la maison. Expliquez aux enfants les consequences s'ils ne respectent pas ces regles.\n\n2. Si votre enfant fait quelque chose de mal, restez calme et donnez-lui les instructions claires d'arreter ce mauvais comportement et de faire quelque chose que vous voulez qu'il fasse, par exemple : « Arrete de casser les choses dans la maison, va puiser de l'eau. » Felicitez votre enfant s'il arrete le mauvais comportement. S'il n'arrete pas, il faut suivre avec la consequence appropriee.\n\n3. Avoir des attentes realistes. Tous les enfants et les adultes font des choses mauvaises de temps en temps.\n\nPratique : la mise en place de regles.\n1. Lisez les trois « conseils cles pour les parents » ci-dessus. Discutez avec les participants sur ces trois conseils.\n2. Demandez aux participants de se remettre dans des groupes de 3 a 4 personnes et de reflechir sur les regles de la maison, ainsi que les consequences appropriees si les enfants ne respectent pas ces regles.\n3. Demandez a chaque groupe de partager leurs regles de famille et consequences. Discutez sur les differentes regles proposees. Est-ce que les regles sont appropriees pour les petits enfants et les grands ? Discutez sur les consequences proposees.",
-      "segmentsAudio": ["m08-s07-regles-fr", "m08-s07-regles-pcm", "m08-s07-regles-ybb"],
-      "notes": "Le tableau du deroulement designe l'animateur comme responsable, alors que la pratique se fait en groupes de 3 a 4 participants."
+      "scriptAnimation": "Les trois conseils clés pour la mise en place de règles sont :\n\n1. Établir des limites claires pour le comportement de votre enfant / vos enfants. Asseyez-vous avec la famille et discutez des règles qu'il faut respecter dans la maison. Expliquez aux enfants les conséquences s'ils ne respectent pas ces règles.\n\n2. Si votre enfant fait quelque chose de mal, restez calme et donnez-lui les instructions claires d'arrêter ce mauvais comportement et de faire quelque chose que vous voulez qu'il fasse, par exemple : « Arrête de casser les choses dans la maison, va puiser de l'eau. » Félicitez votre enfant s'il arrête le mauvais comportement. S'il n'arrête pas, il faut suivre avec la conséquence appropriée.\n\n3. Avoir des attentes réalistes. Tous les enfants et les adultes font des choses mauvaises de temps en temps.\n\nPratique : la mise en place de règles.\n1. Lisez les trois « conseils clés pour les parents » ci-dessus. Discutez avec les participants sur ces trois conseils.\n2. Demandez aux participants de se remettre dans des groupes de 3 à 4 personnes et de réfléchir sur les règles de la maison, ainsi que les conséquences appropriées si les enfants ne respectent pas ces règles.\n3. Demandez à chaque groupe de partager leurs règles de famille et conséquences. Discutez sur les différentes règles proposées. Est-ce que les règles sont appropriées pour les petits enfants et les grands ? Discutez sur les conséquences proposées.",
+      "segmentsAudio": [
+        "m08-s07-regles-fr",
+        "m08-s07-regles-pcm",
+        "m08-s07-regles-ybb"
+      ],
+      "notes": "Le tableau du déroulement désigne l'animateur comme responsable, alors que la pratique se fait en groupes de 3 à 4 participants."
     },
     {
       "ordre": 8,
-      "titre": "Devoir a la maison",
+      "titre": "Devoir à la maison",
       "type": "devoir",
       "dureeMinutes": 5,
       "responsable": "les_deux",
-      "scriptAnimation": "Point d'action / travail a faire a la maison. Cette semaine vous avez plusieurs devoirs :\n1. Felicitez vos enfants pour de bons comportements.\n2. Ne tapez pas vos enfants, comme on l'a vu c'est inutile pour arreter les mauvais comportements.\n3. Ignorez les mauvais comportements de vos enfants.\n4. Mettez en place des regles a la maison.",
-      "segmentsAudio": ["m08-s08-devoir-fr", "m08-s08-devoir-pcm", "m08-s08-devoir-ybb"]
+      "scriptAnimation": "Point d'action / travail à faire à la maison. Cette semaine vous avez plusieurs devoirs :\n1. Félicitez vos enfants pour de bons comportements.\n2. Ne tapez pas vos enfants, comme on l'a vu c'est inutile pour arrêter les mauvais comportements.\n3. Ignorez les mauvais comportements de vos enfants.\n4. Mettez en place des règles à la maison.",
+      "segmentsAudio": [
+        "m08-s08-devoir-fr",
+        "m08-s08-devoir-pcm",
+        "m08-s08-devoir-ybb"
+      ]
     },
     {
       "ordre": 9,
-      "titre": "Evaluation de la session",
+      "titre": "Évaluation de la session",
       "type": "evaluation_session",
       "dureeMinutes": 5,
       "responsable": "animateur",
-      "scriptAnimation": "1. Citez 3 methodes alternatives pour la discipline positive de votre enfant.\n2. Citez 4 consequences negatives de la sanction punitive sur votre enfant.\n\nMessages cles a rappeler en cloture :\n1. Les parents doivent differentier les types de discipline positive a donner a leur enfant en fonction des ages.\n2. Les sanctions punitives ont un impact sur le developpement physique, psychique et emotionnel de l'enfant.\n3. La communication et les conseils participent a la discipline positive des enfants.\n4. La privation des droits de l'enfant ne saurait etre un mode alternatif de discipline positive.",
-      "segmentsAudio": ["m08-s09-evaluation-fr", "m08-s09-evaluation-pcm", "m08-s09-evaluation-ybb"],
-      "notes": "L'evaluation du module 8 pose deux questions propres au module, et non les quatre questions generiques evoquees dans docs/01."
+      "scriptAnimation": "1. Citez 3 méthodes alternatives pour la discipline positive de votre enfant.\n2. Citez 4 conséquences négatives de la sanction punitive sur votre enfant.\n\nMessages clés à rappeler en clôture :\n1. Les parents doivent différentier les types de discipline positive à donner à leur enfant en fonction des âges.\n2. Les sanctions punitives ont un impact sur le développement physique, psychique et émotionnel de l'enfant.\n3. La communication et les conseils participent à la discipline positive des enfants.\n4. La privation des droits de l'enfant ne saurait être un mode alternatif de discipline positive.",
+      "segmentsAudio": [
+        "m08-s09-evaluation-fr",
+        "m08-s09-evaluation-pcm",
+        "m08-s09-evaluation-ybb"
+      ],
+      "notes": "L'évaluation du module 8 posé deux questions propres au module, et non les quatre questions génériques évoquées dans docs/01."
     }
-  ]
+  ],
+  "pages": {
+    "debut": 86,
+    "fin": 92
+  },
+  "materiel": [
+    "Papier conférence, marqueurs, ruban adhésif",
+    "Boîte à images"
+  ],
+  "questionsEvaluation": [
+    {
+      "question": "Citez 3 méthodes alternatives pour la discipline positive de votre enfant."
+    },
+    {
+      "question": "Citez 4 conséquences négatives de la sanction punitive sur votre enfant."
+    }
+  ],
+  "fichesParent": [
+    {
+      "id": "m08-r01-frapper",
+      "question": "Mon enfant désobéit. Est-ce que je dois le frapper ?",
+      "reponse": "Frapper un enfant n'arrête pas les mauvais comportements. Une bonne discipline ne veut pas dire châtiment. Les punitions qui font mal abîment le développement de l'enfant : son corps, son esprit et ses émotions. Les enfants ne naissent pas en connaissant les règles : ils ont droit à l'erreur, et c'est à nous de les guider. Il existe d'autres méthodes qui marchent mieux : féliciter les bons comportements, ignorer les caprices, et mettre des règles claires à la maison.",
+      "sourcePages": [
+        89,
+        92
+      ],
+      "sequenceOrdre": 2
+    },
+    {
+      "id": "m08-r02-feliciter",
+      "question": "Comment féliciter mon enfant ?",
+      "reponse": "Les enfants répètent les comportements pour lesquels on les félicite. Quand votre enfant fait quelque chose de bien, dites-le-lui tout de suite, avec chaleur. Par exemple, s'il revient avec 16 de moyenne alors que vous espériez 18, dites : « Félicitations champion ! Je sais que tu as donné le meilleur de toi-même. Je suis fier de toi ! » La louange et l'amour aident son cerveau à bien se développer.",
+      "sourcePages": [
+        90
+      ],
+      "sequenceOrdre": 5
+    },
+    {
+      "id": "m08-r03-ignorer",
+      "question": "Mon enfant fait des caprices. Que faire ?",
+      "reponse": "Quand un jeune enfant fait un caprice, il cherche votre attention. Il y a trois étapes. Un : ignorez le mauvais comportement — ne le regardez pas, ne lui parlez pas, occupez-vous à autre chose. Deux : tenez bon jusqu'au bout, même s'il crie plus fort au début ; c'est lui qui va se lasser. Trois : dès qu'il s'arrête, félicitez-le : « J'aime vraiment quand tu es tranquille. Je suis fier de toi, mon enfant. »",
+      "sourcePages": [
+        91
+      ],
+      "sequenceOrdre": 6
+    },
+    {
+      "id": "m08-r04-regles",
+      "question": "Comment mettre des règles à la maison ?",
+      "reponse": "Pour les règles à la maison, trois conseils. Un : asseyez-vous en famille, fixez des limites claires, et expliquez ce qui se passe si on ne les respecte pas. Deux : si votre enfant fait une bêtise, restez calme et dites-lui clairement d'arrêter et quoi faire à la place, par exemple : « Arrête de casser les choses, va puiser de l'eau. » Félicitez-le s'il arrête. Trois : ayez des attentes réalistes : enfants comme adultes, on fait tous des erreurs.",
+      "sourcePages": [
+        92
+      ],
+      "sequenceOrdre": 7
+    },
+    {
+      "id": "m08-r05-conseil-semaine",
+      "question": "Quel est le conseil de la semaine ?",
+      "reponse": "Le conseil de la semaine : félicitez vos enfants pour leurs bons comportements. Ne les tapez pas : nous l'avons vu, c'est inutile pour arrêter les mauvais comportements. Ignorez les caprices. Et mettez en place des règles à la maison.",
+      "sourcePages": [
+        92
+      ],
+      "sequenceOrdre": 8
+    }
+  ],
+  "notes": "Le guide n'annonce pas de durée totale : 120 min est la somme du tableau du déroulement (p. 88). Écarts : séquence 4 (IGNORER) 25 min au tableau / 30 min dans le corps ; deux titres pour la séquence 2 ; responsable de la séquence 5. Les fiches parent reprennent les textes de corpus/SEANCE-PITCH-ENREGISTREMENT.md."
 }

@@ -12,6 +12,10 @@ export default tseslint.config(
       // Bundles minifies produits par esbuild, jamais edites a la main.
       'apps/demo-voix/demo-voix.js',
       'deploiement/**',
+      // Next.js app: own typecheck + tests; generated .next/.vercel dirs.
+      'apps/plateforme/**',
+      '**/.next/**',
+      '**/.vercel/**',
     ],
   },
   js.configs.recommended,

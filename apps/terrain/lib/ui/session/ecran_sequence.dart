@@ -4,7 +4,9 @@ import '../../data/lecteur_audio.dart';
 import '../../domain/langue.dart';
 import '../../domain/marqueurs.dart';
 import '../../domain/module.dart';
+import '../../l10n/app_localizations.dart';
 import '../composants.dart';
+import '../libelles.dart';
 import '../theme_tokam.dart';
 import 'vue_modele_session.dart';
 
@@ -66,11 +68,11 @@ class _EcranSequenceState extends State<EcranSequence> {
       joue = false;
     }
     if (!mounted) return;
+    if (joue) widget.vueModele.noterAudioJoue(identifiantSegment);
+    final l = AppLocalizations.of(context);
     setState(() {
       _ordreDuMessageAudio = widget.vueModele.ordreCourant;
-      _messageAudio = joue
-          ? null
-          : "Enregistrement pas encore disponible dans cette langue.";
+      _messageAudio = joue ? null : l.audioIndisponible;
     });
   }
 
@@ -85,6 +87,7 @@ class _EcranSequenceState extends State<EcranSequence> {
     return ListenableBuilder(
       listenable: widget.vueModele,
       builder: (context, _) {
+        final l = AppLocalizations.of(context);
         final vm = widget.vueModele;
         final sequence = vm.sequenceCourante;
         final segment = sequence.segmentPourLangue(widget.langue);
@@ -95,16 +98,19 @@ class _EcranSequenceState extends State<EcranSequence> {
 
         return Scaffold(
           appBar: AppBar(
-            title: Text(
-              'Sequence ${sequence.ordre} sur ${vm.nombreDeSequences}',
-            ),
+            title: Text(l.sequenceNsurM(sequence.ordre, vm.nombreDeSequences)),
             bottom: PreferredSize(
-              preferredSize: const Size.fromHeight(6),
-              child: LinearProgressIndicator(
-                value: vm.avancement,
-                minHeight: 6,
-                backgroundColor: Tokam.trame,
-                color: Tokam.safran,
+              preferredSize: const Size.fromHeight(8),
+              child: TweenAnimationBuilder<double>(
+                tween: Tween(end: vm.avancement),
+                duration: Tokam.animation,
+                curve: Tokam.courbe,
+                builder: (context, v, _) => LinearProgressIndicator(
+                  value: v,
+                  minHeight: 8,
+                  backgroundColor: Tokam.trame,
+                  color: Tokam.safran,
+                ),
               ),
             ),
           ),
@@ -128,7 +134,7 @@ class _EcranSequenceState extends State<EcranSequence> {
                   const SizedBox(height: 12),
                   Text(
                     estATranscrire(sequence.titre)
-                        ? 'Titre a relever dans le guide'
+                        ? l.titreARelever
                         : sequence.titre,
                     style: Theme.of(context).textTheme.headlineMedium,
                   ),
@@ -147,8 +153,9 @@ class _EcranSequenceState extends State<EcranSequence> {
                   const SizedBox(height: 24),
                   if (segment != null)
                     GrosBouton(
-                      libelle: 'Ecouter en ${widget.langue.libelle}',
-                      icone: Icons.volume_up,
+                      libelle: l.ecouterEn(l.langue(widget.langue)),
+                      icone: Icons.volume_up_rounded,
+                      couleurTexte: Tokam.encre,
                       couleur: Tokam.safran,
                       onPressed: () => _ecouter(segment),
                     ),
@@ -200,44 +207,61 @@ class _Minuteur extends StatelessWidget {
     final affiche = restant ?? ecoule;
     final couleur = enDepassement ? Tokam.brique : Tokam.indigo;
 
+    final l = AppLocalizations.of(context);
     return Semantics(
       label: restant == null
-          ? 'Temps ecoule ${ecoule.inMinutes} minutes'
-          : 'Temps restant ${restant!.inMinutes} minutes',
-      child: Row(
-        children: [
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  restant == null
-                      ? 'Temps ecoule (duree a relever dans le guide)'
-                      : enDepassement
-                      ? 'Temps depasse'
-                      : 'Temps restant',
-                  style: Theme.of(context).textTheme.bodyMedium,
-                ),
-                Text(
-                  formater(affiche),
-                  style: Theme.of(context).textTheme.displayLarge?.copyWith(
-                    color: couleur,
-                    fontFeatures: const [FontFeature.tabularFigures()],
+          ? '${l.tempsEcouleSansDuree} ${formater(ecoule)}'
+          : '${l.tempsRestant} ${formater(restant!)}',
+      child: Container(
+        padding: const EdgeInsets.all(16),
+        decoration: BoxDecoration(
+          color: enDepassement ? Tokam.briquePale : Tokam.indigoPale,
+          borderRadius: BorderRadius.circular(Tokam.rayonCarte),
+        ),
+        child: Row(
+          children: [
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    restant == null
+                        ? l.tempsEcouleSansDuree
+                        : enDepassement
+                        ? l.tempsDepasse
+                        : l.tempsRestant,
+                    style: Theme.of(context).textTheme.bodyMedium,
+                  ),
+                  Text(
+                    formater(affiche),
+                    style: Theme.of(context).textTheme.displayLarge?.copyWith(
+                      color: couleur,
+                      fontFeatures: const [FontFeature.tabularFigures()],
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            SizedBox(
+              width: Tokam.cibleTactile,
+              height: Tokam.cibleTactile,
+              child: Tooltip(
+                message: enMarche ? l.pause : l.reprendre,
+                child: OutlinedButton(
+                  onPressed: onBasculer,
+                  style: OutlinedButton.styleFrom(
+                    padding: EdgeInsets.zero,
+                    backgroundColor: Tokam.blanc,
+                  ),
+                  child: Icon(
+                    enMarche ? Icons.pause_rounded : Icons.play_arrow_rounded,
+                    size: 36,
                   ),
                 ),
-              ],
+              ),
             ),
-          ),
-          SizedBox(
-            width: Tokam.cibleTactile,
-            height: Tokam.cibleTactile,
-            child: OutlinedButton(
-              onPressed: onBasculer,
-              style: OutlinedButton.styleFrom(padding: EdgeInsets.zero),
-              child: Icon(enMarche ? Icons.pause : Icons.play_arrow, size: 36),
-            ),
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }
@@ -250,38 +274,22 @@ class _EtiquetteType extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
     return Wrap(
-      spacing: 12,
+      spacing: 8,
       runSpacing: 8,
       children: [
-        _Puce(texte: sequence.type.libelle, couleur: Tokam.indigo),
-        _Puce(texte: sequence.responsable.libelle, couleur: Tokam.feuille),
-      ],
-    );
-  }
-}
-
-class _Puce extends StatelessWidget {
-  const _Puce({required this.texte, required this.couleur});
-
-  final String texte;
-  final Color couleur;
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-      decoration: BoxDecoration(
-        color: couleur.withValues(alpha: 0.12),
-        borderRadius: BorderRadius.circular(Tokam.rayon),
-      ),
-      child: Text(
-        texte,
-        style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-          color: couleur,
-          fontWeight: FontWeight.w700,
+        Pastille(
+          texte: l.typeSequence(sequence.type),
+          couleur: Tokam.indigo,
+          icone: iconeSequence(sequence.type),
         ),
-      ),
+        Pastille(
+          texte: l.responsable(sequence.responsable),
+          couleur: Tokam.feuille,
+          icone: Icons.person_rounded,
+        ),
+      ],
     );
   }
 }
@@ -303,7 +311,7 @@ class _BoiteAImages extends StatelessWidget {
           padding: const EdgeInsets.all(24),
           color: Tokam.trame,
           child: Text(
-            'Image de la boite a images pas encore dans le pack : ${image.chemin}',
+            AppLocalizations.of(context).imageAbsente(image.chemin),
             style: Theme.of(context).textTheme.bodyMedium,
           ),
         ),
@@ -320,15 +328,17 @@ class _Navigation extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
     return Column(
       children: [
         GrosBouton(
           libelle: vueModele.estDerniere
-              ? 'Terminer la session'
-              : 'Sequence suivante',
+              ? l.terminerSeance
+              : l.sequenceSuivante,
           icone: vueModele.estDerniere
-              ? Icons.check_circle
-              : Icons.arrow_forward,
+              ? Icons.check_circle_rounded
+              : Icons.arrow_forward_rounded,
+          couleur: vueModele.estDerniere ? Tokam.feuille : null,
           onPressed: () {
             if (vueModele.estDerniere) {
               vueModele.terminer();
@@ -348,16 +358,16 @@ class _Navigation extends StatelessWidget {
             Expanded(
               child: OutlinedButton.icon(
                 onPressed: vueModele.estPremiere ? null : vueModele.precedente,
-                icon: const Icon(Icons.arrow_back),
-                label: const Text('Precedente'),
+                icon: const Icon(Icons.arrow_back_rounded),
+                label: Text(l.precedente),
               ),
             ),
             const SizedBox(width: 12),
             Expanded(
               child: OutlinedButton.icon(
                 onPressed: vueModele.passer,
-                icon: const Icon(Icons.skip_next),
-                label: const Text('Passer'),
+                icon: const Icon(Icons.skip_next_rounded),
+                label: Text(l.passer),
               ),
             ),
           ],

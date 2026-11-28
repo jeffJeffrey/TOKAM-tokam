@@ -2,225 +2,127 @@
 <html lang="fr">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>TOKAM Voix</title>
-    <style>
-      /* Jetons repris de brand/tokens.css */
-      :root {
-        --indigo: #1f3a5f;
-        --encre: #12233a;
-        --safran: #f2a516;
-        --feuille: #2e7d5b;
-        --brique: #c2452d;
-        --papier: #fdfcfa;
-        --trame: #e7e3db;
-        --tap: 64px;
-        --radius: 16px;
-      }
-      * { box-sizing: border-box; }
-      body {
-        margin: 0;
-        background: var(--papier);
-        color: var(--encre);
-        font: 18px/1.55 'Noto Sans', system-ui, sans-serif;
-      }
-      header.bandeau {
-        background: var(--indigo);
-        color: var(--papier);
-        padding: 24px 20px;
-      }
-      .contenu { max-width: 760px; margin: 0 auto; padding: 0 20px 64px; }
-      header.bandeau .contenu { padding-bottom: 0; }
-      .marque { display: flex; align-items: center; gap: 14px; }
-      .marque svg { width: 52px; height: 42px; flex: none; }
-      h1 { font-size: 28px; margin: 0; }
-      .principe {
-        margin: 12px 0 0;
-        font-size: 17px;
-        opacity: 0.92;
-        max-width: 60ch;
-      }
-      form { margin: 32px 0 8px; }
-      label { display: block; font-weight: 700; margin-bottom: 8px; }
-      .ligne { display: flex; gap: 12px; flex-wrap: wrap; }
-      input[type='text'], select {
-        font: inherit;
-        padding: 0 16px;
-        height: var(--tap);
-        border: 3px solid var(--indigo);
-        border-radius: var(--radius);
-        background: #fff;
-        color: inherit;
-      }
-      input[type='text'] { flex: 1 1 320px; }
-      button {
-        font: inherit;
-        font-weight: 700;
-        cursor: pointer;
-        border-radius: var(--radius);
-      }
-      form button {
-        height: var(--tap);
-        padding: 0 28px;
-        border: none;
-        background: var(--indigo);
-        color: var(--papier);
-      }
-      #questions-types {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 10px;
-        margin: 20px 0 8px;
-      }
-      #questions-types button {
-        min-height: 48px;
-        padding: 10px 16px;
-        border: 2px solid var(--trame);
-        background: #fff;
-        text-align: left;
-        font-weight: 400;
-      }
-      #questions-types button:hover { border-color: var(--indigo); }
-      #etat-corpus {
-        font-size: 16px;
-        color: #5a6572;
-        border-left: 4px solid var(--safran);
-        padding-left: 12px;
-        margin: 24px 0;
-      }
-      .resultat {
-        border: 3px solid var(--trame);
-        border-radius: var(--radius);
-        padding: 20px;
-        margin-top: 16px;
-        background: #fff;
-      }
-      .resultat.principal { border-color: var(--feuille); }
-      .resultat.inconnu { border-color: var(--brique); }
-      .resultat.alerte {
-        border-color: var(--brique);
-        border-width: 5px;
-        background: #fdf0ed;
-      }
-      .resultat.alerte h3 { color: var(--brique); }
-      .resultat header {
-        display: flex;
-        justify-content: space-between;
-        gap: 12px;
-        font-size: 15px;
-      }
-      .segment { font-family: 'Noto Sans Mono', ui-monospace, monospace; color: #5a6572; }
-      .score { font-weight: 800; color: var(--feuille); }
-      .resultat h3 { margin: 10px 0 4px; font-size: 22px; }
-      .origine { margin: 0 0 14px; color: #5a6572; font-size: 16px; }
-      blockquote {
-        margin: 14px 0 0;
-        padding-left: 16px;
-        border-left: 4px solid var(--trame);
-        color: #303c4b;
-      }
-      .mots { font-size: 15px; color: #5a6572; }
-      .manquant {
-        background: #fdf3e6;
-        border: 2px dashed var(--safran);
-        border-radius: 10px;
-        padding: 12px 14px;
-        font-size: 16px;
-      }
-      .contact { font-size: 16px; }
-      audio { width: 100%; margin: 8px 0; }
-      .titre-autres { margin: 28px 0 0; font-size: 17px; color: #5a6572; }
-      #telechargement {
-        margin-top: 56px;
-        border-top: 3px solid var(--trame);
-        padding-top: 32px;
-      }
-      #telechargement h2 { font-size: 24px; margin: 0 0 12px; }
-      .telecharger {
-        display: block;
-        flex: 1 1 260px;
-        padding: 18px 22px;
-        border-radius: var(--radius);
-        background: var(--feuille);
-        color: var(--papier);
-        text-decoration: none;
-        font-weight: 700;
-        min-height: var(--tap);
-      }
-      .telecharger span {
-        display: block;
-        font-weight: 400;
-        font-size: 15px;
-        opacity: 0.9;
-        margin-top: 4px;
-      }
-      .telecharger.secondaire { background: var(--indigo); }
-      .telecharger:hover { filter: brightness(1.08); }
-      .telecharger:focus-visible { outline: 3px solid var(--safran); outline-offset: 3px; }
-      .note { font-size: 16px; color: #5a6572; }
-      footer { font-size: 15px; color: #5a6572; margin-top: 48px; }
-    </style>
+    <meta name="description" content="TOKAM Voix : la ligne téléphonique de la parentalité positive. Des voix humaines enregistrées en français et en yemba, retrouvées — jamais synthétisées." />
+    <meta name="theme-color" content="#1f3a5f" />
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="icon" href="icone.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@800&family=Noto+Sans:ital,wght@0,400;0,700;1,400&family=Noto+Sans+Mono:wght@500;700&display=swap" />
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="telephone.css" />
+    <link rel="stylesheet" href="scenes.css" />
   </head>
   <body>
+    <a class="evitement" href="#contenu" data-i18n="onglet.appel">Aller au contenu</a>
+
     <header class="bandeau">
-      <div class="contenu">
-        <div class="marque">
-          <svg viewBox="0 0 128 104" role="img" aria-label="TOKAM">
-            <path
-              d="M23 6 H71 A17 17 0 0 1 88 23 V47 A17 17 0 0 1 71 64 H46 L26 84 L30 64 H23 A17 17 0 0 1 6 47 V23 A17 17 0 0 1 23 6 Z"
-              fill="#FDFCFA"
-            />
-            <path
-              d="M79 44 H107 A15 15 0 0 1 122 59 V71 A15 15 0 0 1 107 86 H104 L104 99 L92 86 H79 A15 15 0 0 1 64 71 V59 A15 15 0 0 1 79 44 Z"
-              fill="#F2A516"
-              stroke="#1F3A5F"
-              stroke-width="7"
-              stroke-linejoin="round"
-            />
-          </svg>
-          <h1>Moteur de recuperation audio</h1>
+      <div class="conteneur">
+        <div class="barre-haut">
+          <div class="marque"><span data-logo></span><h1>TOKAM <span>Voix</span></h1></div>
+          <div class="actions-haut">
+            <button type="button" class="bouton-clair" id="bouton-hl" data-icone="hl"><span data-i18n="hl.preparer">Préparer le hors-ligne</span></button>
+            <button type="button" class="bouton-clair" id="bouton-langue-ui" data-icone="globe"><span data-i18n="langueUi">English</span></button>
+          </div>
         </div>
-        <p class="principe">
-          Posez une question de parent. Le systeme ne compose pas de reponse : il
-          retrouve l'enregistrement d'un locuteur natif, valide par le MINPROFF, et
-          vous dit de quel module et de quelle sequence il vient. Hors du guide, il
-          repond qu'il ne sait pas.
-        </p>
+        <p class="slogan" data-i18n="slogan"></p>
+        <p class="principe"><span data-icone="bouclier"></span><span data-i18n="principe"></span></p>
+        <div class="corpus" id="corpus" aria-live="polite"></div>
       </div>
     </header>
 
-    <main class="contenu">
-      <form id="formulaire">
-        <label for="question">Votre question</label>
-        <div class="ligne">
-          <input
-            type="text"
-            id="question"
-            autocomplete="off"
-            placeholder="Ex. : est-ce que je peux frapper mon enfant ?"
-          />
-          <select id="langue" aria-label="Langue de la reponse">
-            <option value="fr">Francais</option>
-            <option value="pcm">Pidgin camerounais</option>
-            <option value="ybb">Yemba</option>
-          </select>
-          <button type="submit">Chercher</button>
+    <nav class="onglets" aria-label="TOKAM Voix">
+      <div class="conteneur" role="tablist">
+        <button type="button" class="onglet" role="tab" id="onglet-appel" aria-controls="scene-appel" aria-selected="true" data-icone="telephone"><span class="long" data-i18n="onglet.appel"></span><span class="court" data-i18n="onglet.appel.court"></span></button>
+        <button type="button" class="onglet" role="tab" id="onglet-question" aria-controls="scene-question" aria-selected="false" tabindex="-1" data-icone="question"><span class="long" data-i18n="onglet.question"></span><span class="court" data-i18n="onglet.question.court"></span></button>
+        <button type="button" class="onglet" role="tab" id="onglet-note" aria-controls="scene-note" aria-selected="false" tabindex="-1" data-icone="note"><span class="long" data-i18n="onglet.note"></span><span class="court" data-i18n="onglet.note.court"></span></button>
+      </div>
+    </nav>
+
+    <main id="contenu" class="conteneur">
+      <!-- 1. The phone line (SVI / IVR) -->
+      <section class="scene" id="scene-appel" role="tabpanel" aria-labelledby="onglet-appel">
+        <div class="scene-appel">
+          <div>
+            <div class="telephone" id="telephone" data-ecran="repos">
+              <div class="marque-tel" aria-hidden="true">TOKAM</div>
+              <div class="ecran-tel" aria-live="polite">
+                <div class="barre-etat" aria-hidden="true">
+                  <svg viewBox="0 0 22 14"><rect x="0" y="10" width="3" height="4" fill="currentColor"/><rect x="5" y="7" width="3" height="7" fill="currentColor"/><rect x="10" y="4" width="3" height="10" fill="currentColor"/><rect x="15" y="1" width="3" height="13" fill="currentColor"/></svg>
+                  <span>MTN · Orange</span>
+                  <svg viewBox="0 0 22 14"><rect x="1" y="2" width="17" height="10" rx="2" stroke="currentColor" fill="none" stroke-width="1.6"/><rect x="3" y="4" width="11" height="6" fill="currentColor"/><rect x="19" y="5" width="2" height="4" fill="currentColor"/></svg>
+                </div>
+                <div class="ecran-numero" id="ecran-numero" data-i18n="tel.pret"></div>
+                <div class="ecran-etat" id="ecran-etat"></div>
+                <div class="ecran-sous-titre" id="ecran-sous-titre"></div>
+                <div class="ecran-bas"><span id="ecran-touches">&nbsp;</span><span class="ecran-chrono" id="ecran-chrono">00:00</span></div>
+              </div>
+              <div class="commandes-tel">
+                <button type="button" class="btn-appel" id="btn-appel" data-icone="telephone"><span data-i18n="tel.appeler"></span></button>
+                <button type="button" class="btn-raccrocher" id="btn-raccrocher" data-icone="raccrocher" disabled><span data-i18n="tel.raccrocher"></span></button>
+              </div>
+              <div class="clavier" id="clavier"></div>
+            </div>
+            <p class="astuce-tel" data-i18n="tel.astuce"></p>
+          </div>
+
+          <div class="panneau-voix">
+            <article class="carte carte-voix" id="carte-voix" data-etat="vide" aria-live="polite"></article>
+            <div class="carte touches-dispo"><h3 data-i18n="touches"></h3><div class="liste-touches" id="liste-touches"></div></div>
+            <div class="carte parcours"><h3 data-i18n="parcours"></h3><ol class="etapes" id="etapes"></ol></div>
+          </div>
         </div>
-      </form>
+      </section>
 
-      <div id="questions-types"></div>
-      <p id="etat-corpus"></p>
-      <div id="reponse"></div>
+      <!-- 2. Open question -->
+      <section class="scene" id="scene-question" role="tabpanel" aria-labelledby="onglet-question" hidden>
+        <div class="intro-scene">
+          <div><h2 data-i18n="question.titre"></h2><p data-i18n="question.aide"></p></div>
+          <div class="etat-moteur" id="etat-moteur"></div>
+        </div>
+        <form class="carte formulaire-question" id="formulaire-question">
+          <div class="choix-langue" role="radiogroup" id="choix-langue" data-i18n-aria="question.langue"></div>
+          <div class="ligne-question">
+            <label class="visuellement-cache" for="champ-question" data-i18n="question.titre"></label>
+            <input type="text" id="champ-question" autocomplete="off" data-i18n-placeholder="question.placeholder" />
+            <button type="button" class="btn-micro" id="btn-micro" data-icone="micro"><span data-i18n="question.micro"></span></button>
+            <button type="submit" class="btn-chercher" data-icone="envoyer"><span data-i18n="question.chercher"></span></button>
+          </div>
+          <p class="etat-micro" id="etat-micro" aria-live="polite"></p>
+          <h3 class="titre-exemples" data-i18n="question.exemples"></h3>
+          <div class="exemples" id="exemples"></div>
+        </form>
+        <div id="resultat-question" aria-live="polite"></div>
+      </section>
 
+      <!-- 3. Voice-note channel -->
+      <section class="scene" id="scene-note" role="tabpanel" aria-labelledby="onglet-note" hidden>
+        <div class="intro-scene">
+          <div><h2 data-i18n="note.titre"></h2><p data-i18n="note.aide"></p></div>
+          <span class="etiquette-demo" data-i18n="demo"></span>
+        </div>
+        <div class="scene-note">
+          <div class="messagerie" id="messagerie">
+            <div class="entete-messagerie"><span class="avatar-msg" data-logo></span><div><b data-i18n="note.contact"></b><small data-i18n="note.enLigne"></small></div></div>
+            <div class="fil" id="fil" aria-live="polite"></div>
+            <div class="saisie-msg">
+              <button type="button" class="btn-note" id="btn-note" data-icone="micro"><span data-i18n="note.enregistrer"></span></button>
+            </div>
+          </div>
+          <div class="carte exemples-notes"><h3 data-i18n="note.exemples"></h3><div id="exemples-notes"></div></div>
+        </div>
+      </section>
 
-      <p style="margin-top:40px"><a class="telecharger" href="../#terrain">Voir l'application de terrain et la telecharger<span>TOKAM Terrain — Android, hors-ligne</span></a></p>
-
-      <footer>
-        Prototype du concours d'innovation « Parentalite positive » — UNICEF Cameroun
-        et MINPROFF. Contenu : Guide du programme de parentalite positive, module 8.
-        Aucune synthese vocale, aucun appel reseau : l'index voyage avec la page.
-      </footer>
+      <!-- Under the hood -->
+      <details class="capot carte" id="capot">
+        <summary data-icone="capot"><span data-i18n="capot.titre"></span></summary>
+        <div id="contenu-capot"></div>
+      </details>
     </main>
+
+    <footer class="pied"><div class="conteneur"><p data-i18n="pied"></p><p id="etat-evenements"></p></div></footer>
 
     <script type="module" src="demo-voix.js"></script>
   </body>

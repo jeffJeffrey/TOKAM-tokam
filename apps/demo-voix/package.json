@@ -1,12 +1,18 @@
 {
   "name": "@tokam/demo-voix",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "type": "module",
-  "description": "Demo web du moteur de recuperation audio. Page unique, index embarque, aucun serveur.",
+  "description": "TOKAM Voix — simulateur de la ligne telephonique, question libre et note vocale. Retrouve des voix humaines enregistrees, n'en synthetise jamais.",
   "scripts": {
-    "build": "pnpm --filter @tokam/core build && esbuild src/main.ts --bundle --format=esm --minify --outfile=demo-voix.js",
-    "servir": "python3 -m http.server 8080"
+    "build": "node outils/construire.mjs",
+    "test": "vitest run",
+    "voix:audio": "tsx ../../scripts/integrer-audio.ts",
+    "voix:index": "tsx ../../scripts/generer-index-voix.ts",
+    "voix:embeddings": "tsx ../../scripts/generer-index-voix.ts --embeddings",
+    "captures": "tsx outils/captures.ts",
+    "deployer": "node outils/construire.mjs && cd dist && vercel deploy --prod --yes",
+    "servir": "cd dist && python3 -m http.server 8080"
   },
   "dependencies": {
     "@tokam/core": "workspace:*"

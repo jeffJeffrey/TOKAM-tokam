@@ -16,19 +16,18 @@ Sequence sequence(int ordre, int? dureeMinutes) => Sequence(
   segmentsAudio: const [],
 );
 
-Module moduleDeTest({
-  List<Sequence>? sequences,
-  int dureeTotaleMinutes = 30,
-}) => Module(
-  numero: 99,
-  titre: 'Module de test',
-  objectifs: const ['objectif de test'],
-  dureeTotaleMinutes: dureeTotaleMinutes,
-  slogan: 'slogan de test',
-  devoirMaison: 'devoir de test',
-  messagesCles: const [],
-  sequences: sequences ?? [sequence(1, 5), sequence(2, 10), sequence(3, 15)],
-);
+Module moduleDeTest({List<Sequence>? sequences, int dureeTotaleMinutes = 30}) =>
+    Module(
+      numero: 99,
+      titre: 'Module de test',
+      objectifs: const ['objectif de test'],
+      dureeTotaleMinutes: dureeTotaleMinutes,
+      slogan: 'slogan de test',
+      devoirMaison: 'devoir de test',
+      messagesCles: const [],
+      sequences:
+          sequences ?? [sequence(1, 5), sequence(2, 10), sequence(3, 15)],
+    );
 
 void main() {
   group('enchainement des sequences', () {
@@ -36,10 +35,11 @@ void main() {
       final module = moduleDeTest(
         sequences: [sequence(3, 15), sequence(1, 5), sequence(2, 10)],
       );
-      expect(
-        sequencesOrdonnees(module).map((s) => s.ordre).toList(),
-        [1, 2, 3],
-      );
+      expect(sequencesOrdonnees(module).map((s) => s.ordre).toList(), [
+        1,
+        2,
+        3,
+      ]);
     });
 
     test('avance et recule d une sequence', () {
@@ -93,12 +93,15 @@ void main() {
   });
 
   group('cumul des durees', () {
-    test('valide un module dont les sequences totalisent la duree annoncee', () {
-      final minutage = verifierMinutage(moduleDeTest());
-      expect(minutage.cumulMinutes, 30);
-      expect(minutage.coherent, isTrue);
-      expect(minutage.sequencesSansDuree, isEmpty);
-    });
+    test(
+      'valide un module dont les sequences totalisent la duree annoncee',
+      () {
+        final minutage = verifierMinutage(moduleDeTest());
+        expect(minutage.cumulMinutes, 30);
+        expect(minutage.coherent, isTrue);
+        expect(minutage.sequencesSansDuree, isEmpty);
+      },
+    );
 
     test('signale l ecart sans le corriger', () {
       final minutage = verifierMinutage(moduleDeTest(dureeTotaleMinutes: 45));

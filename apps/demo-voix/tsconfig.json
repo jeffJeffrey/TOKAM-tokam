@@ -1,0 +1,16 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "lib": ["ES2023", "DOM", "DOM.Iterable"],
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "noEmit": true,
+    "composite": false,
+    "declaration": false,
+    "declarationMap": false,
+    "sourceMap": false,
+    "paths": { "@tokam/core": ["../../packages/core/src/index.ts"] }
+  },
+  "include": ["src/**/*.ts", "outils/**/*.ts", "../../scripts/generer-index-voix.ts", "../../scripts/integrer-audio.ts"],
+  "exclude": ["src/sw.ts", "dist", "vendor"]
+}

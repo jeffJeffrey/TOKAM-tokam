@@ -1,0 +1,158 @@
+{
+  "consentement-jelf-fr": {
+    "source": "consentement-jelf-fr.webm",
+    "sha256": "348e84272584a9ef5758c973db37657c2cf5c97c4055557ada02612a020ce497",
+    "dureeSecondes": 18.7065,
+    "integreLe": "2026-11-27T22:13:23.736Z"
+  },
+  "ivr-01-accueil-fr": {
+    "source": "ivr-01-accueil-fr.webm",
+    "sha256": "7b166edd893eaf924e093edd7a072ef89799f1e5ea07db3d4afc1f78b28cb61c",
+    "dureeSecondes": 12.9065,
+    "integreLe": "2026-11-27T22:13:25.130Z"
+  },
+  "ivr-01-accueil-ybb": {
+    "source": "ivr-01-accueil-ybb.webm",
+    "sha256": "33d6bd723b5ae7063fef9fe6674c1c54d87cfb56ded231eca05441bbd93a2279",
+    "dureeSecondes": 11.8065,
+    "integreLe": "2026-11-27T22:13:26.318Z"
+  },
+  "ivr-02-langue-fr": {
+    "source": "ivr-02-langue-fr.webm",
+    "sha256": "ed9c6d8b9f2bbf63cce26a87c9594f67ea7eb37b17827cabc2be6af173fda5c3",
+    "dureeSecondes": 5.306521,
+    "integreLe": "2026-11-27T22:13:27.039Z"
+  },
+  "ivr-02-langue-ybb": {
+    "source": "ivr-02-langue-ybb.webm",
+    "sha256": "4a9ae445608db1330a626a0f82426d8227c439b3ad1a726c12273dc3020ac792",
+    "dureeSecondes": 6.3065,
+    "integreLe": "2026-11-27T22:13:27.663Z"
+  },
+  "ivr-03-menu-fr": {
+    "source": "ivr-03-menu-fr.webm",
+    "sha256": "ee577ee818b0089db846fede0eba1b5b48745e5fc78346d21fdcb66b14e5eca5",
+    "dureeSecondes": 15.4065,
+    "integreLe": "2026-11-27T22:13:28.857Z"
+  },
+  "ivr-03-menu-ybb": {
+    "source": "ivr-03-menu-ybb.webm",
+    "sha256": "cea1d232c797b04dbe5b346f44ceb7d77f3cd413222082b6659b59c6a3fbf221",
+    "dureeSecondes": 15.106521,
+    "integreLe": "2026-11-27T22:13:30.198Z"
+  },
+  "ivr-04-themes-fr": {
+    "source": "ivr-04-themes-fr.webm",
+    "sha256": "0ea959715fa07cf6fdd53608516682f8d7c0dd0a021546f1cd7466bf6655584a",
+    "dureeSecondes": 22.106521,
+    "integreLe": "2026-11-27T22:13:32.011Z"
+  },
+  "ivr-04-themes-ybb": {
+    "source": "ivr-04-themes-ybb.webm",
+    "sha256": "d3ff00e0d4bcde2357e232487305558e346a88efefd1d0bc969d7aa305cae6b6",
+    "dureeSecondes": 22.906521,
+    "integreLe": "2026-11-27T22:13:33.961Z"
+  },
+  "ivr-05-question-fr": {
+    "source": "ivr-05-question-fr.webm",
+    "sha256": "409185526cdce8145a0ab0e43db90be8612a1027f82763f14a26376339afdd7a",
+    "dureeSecondes": 9.506521,
+    "integreLe": "2026-11-27T22:13:34.983Z"
+  },
+  "ivr-06-je-ne-sais-pas-fr": {
+    "source": "ivr-06-je-ne-sais-pas-fr.webm",
+    "sha256": "fd8013eeeb67b1758ecc020a692786244d0e668963745e688d3f6e76970dbe4f",
+    "dureeSecondes": 14.3065,
+    "integreLe": "2026-11-27T22:13:36.174Z"
+  },
+  "ivr-06-je-ne-sais-pas-ybb": {
+    "source": "ivr-06-je-ne-sais-pas-ybb.webm",
+    "sha256": "f1ed908b85d3c5fb21f7878aac46c6751a0aee455d1ed2104367e985cbfe3b89",
+    "dureeSecondes": 15.3065,
+    "integreLe": "2026-11-27T22:13:37.549Z"
+  },
+  "ivr-07-alerte-fr": {
+    "source": "ivr-07-alerte-fr.webm",
+    "sha256": "8a573bb1e3c84b881e055f553be89133e1f39b87be8714804043b79398ef49f2",
+    "dureeSecondes": 13.7065,
+    "integreLe": "2026-11-27T22:13:38.761Z"
+  },
+  "ivr-07-alerte-ybb": {
+    "source": "ivr-07-alerte-ybb.webm",
+    "sha256": "c6a508782a290cb11606ddeb9fd1d3a4c76cced73cd8e78d161b17df41e7305c",
+    "dureeSecondes": 14.006521,
+    "integreLe": "2026-11-27T22:13:39.968Z"
+  },
+  "ivr-08-au-revoir-fr": {
+    "source": "ivr-08-au-revoir-fr.webm",
+    "sha256": "035f95e624ac34ae59efb7b088c53af9b50d9476bb24492180a80b5e29111ba7",
+    "dureeSecondes": 11.306521,
+    "integreLe": "2026-11-27T22:13:40.979Z"
+  },
+  "ivr-08-au-revoir-ybb": {
+    "source": "ivr-08-au-revoir-ybb.webm",
+    "sha256": "8513fa156c77ae4ec1a900f14c86d10f3d4b9d0e375fe15524499b5f0d044e97",
+    "dureeSecondes": 10.7065,
+    "integreLe": "2026-11-27T22:13:41.947Z"
+  },
+  "m08-r01-frapper-fr": {
+    "source": "m08-r01-frapper-fr.webm",
+    "sha256": "036807572993b89230b5e87c2d78101faf4038313ab680ab9279d6e57945196d",
+    "dureeSecondes": 33.0065,
+    "integreLe": "2026-11-27T22:13:44.330Z"
+  },
+  "m08-r01-frapper-ybb": {
+    "source": "m08-r01-frapper-ybb.webm",
+    "sha256": "f8edca443fbff595cba4b7a5246190705de4f153829291945351e9c9d3807a02",
+    "dureeSecondes": 42.9065,
+    "integreLe": "2026-11-27T22:13:47.659Z"
+  },
+  "m08-r02-feliciter-fr": {
+    "source": "m08-r02-feliciter-fr.webm",
+    "sha256": "e51fa6e428e37faaebcf628bba8a4bb1da60f0e5628c495aff07a24684c42903",
+    "dureeSecondes": 27.0065,
+    "integreLe": "2026-11-27T22:13:50.114Z"
+  },
+  "m08-r02-feliciter-ybb": {
+    "source": "m08-r02-feliciter-ybb.webm",
+    "sha256": "70c8377cbc24b7f66c6bb30e883d1fd30a4fe737c497910d925d7dd72d75e5e7",
+    "dureeSecondes": 29.906521,
+    "integreLe": "2026-11-27T22:13:52.572Z"
+  },
+  "m08-r03-ignorer-fr": {
+    "source": "m08-r03-ignorer-fr.webm",
+    "sha256": "7e731431a40347939d4ba61bd549625e9a225ad39aa259bcbe9ea60a48844de6",
+    "dureeSecondes": 34.3065,
+    "integreLe": "2026-11-27T22:13:55.247Z"
+  },
+  "m08-r03-ignorer-ybb": {
+    "source": "m08-r03-ignorer-ybb.webm",
+    "sha256": "b370b3ba2cca86d3bcd6b2706f7055def6e297951484a8cb794f9cc8b70f9577",
+    "dureeSecondes": 38.0065,
+    "integreLe": "2026-11-27T22:13:58.230Z"
+  },
+  "m08-r04-regles-fr": {
+    "source": "m08-r04-regles-fr.webm",
+    "sha256": "24766ad33a9f749f852cc568db941c36ef9f52cfaca96fe096f5eaa845787710",
+    "dureeSecondes": 36.8065,
+    "integreLe": "2026-11-27T22:14:01.226Z"
+  },
+  "m08-r04-regles-ybb": {
+    "source": "m08-r04-regles-ybb.webm",
+    "sha256": "4a540b77d1d0f00dd2ddb708422f429b8f2c843cdc90ff5c08b0699cc9f3098a",
+    "dureeSecondes": 59.1065,
+    "integreLe": "2026-11-27T22:14:05.594Z"
+  },
+  "m08-r05-conseil-semaine-fr": {
+    "source": "m08-r05-conseil-semaine-fr.webm",
+    "sha256": "8836093ac3e7856ab29ecdca4e79ba34c79d14fe5401d695bd5347940775d5c6",
+    "dureeSecondes": 15.6065,
+    "integreLe": "2026-11-27T22:14:07.553Z"
+  },
+  "m08-r05-conseil-semaine-ybb": {
+    "source": "m08-r05-conseil-semaine-ybb.webm",
+    "sha256": "dcf1127b9a1fb1dc44962a253e0b1425f40e2c73d01bfb97678e993cb05dc032",
+    "dureeSecondes": 28.7065,
+    "integreLe": "2026-11-27T22:14:09.653Z"
+  }
+}

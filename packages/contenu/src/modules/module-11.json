@@ -1,0 +1,150 @@
+{
+  "numero": 11,
+  "titre": "Module de fin : un processus de changement, un engagement sur l'honneur",
+  "objectifs": [
+    "Objectif de la session : mener les participants à s'engager devant leur communauté à être de bons parents, à pratiquer les techniques apprises et promouvoir la bonne parentalité en famille et dans la communauté."
+  ],
+  "dureeTotaleMinutes": 90,
+  "slogan": null,
+  "devoirMaison": "TODO_CONTENU_MINPROFF — la session de fin ne prescrit pas de devoir : elle ouvre sur le suivi post-formation dans la communauté.",
+  "messagesCles": [],
+  "sequences": [
+    {
+      "ordre": 1,
+      "titre": "Accueil et installation des participants — mot de bienvenue et présentation de l'agenda",
+      "type": "accueil",
+      "dureeMinutes": 5,
+      "responsable": "animateur",
+      "scriptAnimation": "Préparation — s'assurer que :\n\n• les témoins et les activités pratiques sont préparés ;\n\n• les participants sont préparés avec leurs engagements ;\n\n• les maris/femmes des participants et leurs enfants vont venir ;\n\n• la salle est prête pour accueillir les participants et invités (vérifier la checklist du matériel du module).",
+      "segmentsAudio": [
+        "m11-s01-accueil-fr",
+        "m11-s01-accueil-pcm",
+        "m11-s01-accueil-ybb"
+      ],
+      "notes": "Le guide ne donne pas de script d'accueil pour cette session : le texte retenu est la liste de préparation (p. 109)."
+    },
+    {
+      "ordre": 2,
+      "titre": "Séquence 1 : Introduction et présentation des invités",
+      "type": "accueil",
+      "dureeMinutes": 15,
+      "responsable": "les_deux",
+      "scriptAnimation": "1. Commencez la session avec une dynamique : une chanson avec tous les enfants et invités. Applaudir.\n\n2. Commencez la séance avec une introduction de vous-même et les participants.\n\nDemandez aux enfants et invités de se présenter et d'expliquer leur relation avec les participants au programme.\n\nSoyez souriants, amusez-vous bien et mettez tout le monde à l'aise !",
+      "segmentsAudio": [
+        "m11-s02-invites-fr",
+        "m11-s02-invites-pcm",
+        "m11-s02-invites-ybb"
+      ],
+      "notes": "Responsable au tableau : « Tous » (participants, enfants et invités)."
+    },
+    {
+      "ordre": 3,
+      "titre": "Séquence 2 : Revue des attentes et espoirs / témoignages",
+      "type": "evaluation_devoir",
+      "dureeMinutes": 15,
+      "responsable": "les_deux",
+      "scriptAnimation": "Prenez le temps de rappeler les attentes et les espoirs des participants en début de formation. Au besoin, affichez les papiers conférence sur lesquels ils ont été consignés. Demandez aux parents si leurs attentes ont été comblées. Laissez un peu de temps aux échanges et concluez la séquence en introduisant la prochaine séquence qui va permettre d'avoir plus de détails sur ce que les parents ont appris durant les derniers mois.",
+      "segmentsAudio": [
+        "m11-s03-attentes-fr",
+        "m11-s03-attentes-pcm",
+        "m11-s03-attentes-ybb"
+      ],
+      "notes": "Reprend les flipcharts « espoirs » et « attentes » écrits lors de la session introductive."
+    },
+    {
+      "ordre": 4,
+      "titre": "Intermède",
+      "type": "brise_glace",
+      "dureeMinutes": 5,
+      "responsable": "les_deux",
+      "scriptAnimation": "TODO_CONTENU_MINPROFF — le guide liste cet intermède au déroulement séquentiel (p. 109) sans en décrire le contenu.",
+      "segmentsAudio": [
+        "m11-s04-intermede-fr",
+        "m11-s04-intermede-pcm",
+        "m11-s04-intermede-ybb"
+      ]
+    },
+    {
+      "ordre": 5,
+      "titre": "Séquence 3 : Rappel des apprentissages et partage d'expériences",
+      "type": "travaux_groupe",
+      "dureeMinutes": 30,
+      "responsable": "participants",
+      "scriptAnimation": "1. Demandez aux parents de présenter les modules que vous avez faits ensemble pendant les dernières semaines et d'expliquer comment ils s'en sont inspirés.\n\n2. Demandez aux participants de témoigner sur les différentes choses qu'ils ont apprises ainsi que les actions qu'ils ont commencées au sein de leurs familles.\n\n3. Demandez aux maris/femmes/ enfants et autres participants s'ils ont des questions.\n\n4. Expliquez qu'aujourd'hui est une journée importante pour la communauté où les adultes vont exprimer les engagements qu'ils vont prendre pour améliorer la situation des enfants.\n\nCette session peut se faire en utilisant différentes méthodologies : sketches, poèmes, jeux de rôles, etc.\n\nParmi les participants, trouvez ceux qui peuvent témoigner des choses qu'ils ont déjà faites ou changées grâce au programme de parentalité positive.\n\nAssurez-vous que les témoins donnent des exemples de chaque activité.",
+      "segmentsAudio": [
+        "m11-s05-apprentissages-fr",
+        "m11-s05-apprentissages-pcm",
+        "m11-s05-apprentissages-ybb"
+      ]
+    },
+    {
+      "ordre": 6,
+      "titre": "Séquence 4 : Engagement sur l'honneur et remise des certificats",
+      "type": "cloture",
+      "dureeMinutes": 20,
+      "responsable": "les_deux",
+      "scriptAnimation": "1. Il peut y avoir des engagements individuels et des promesses spécifiques s'ils/elles le veulent.\n\n2. Demandez aux participants de se mettre debout devant leur famille, leurs enfants et leur communauté et lire/dire leur engagement sur l'honneur à haute voix.\n\n3. Remettez les certificats à tous les participants qui ont participé à toutes les sessions.\n\n4. Applaudissement.",
+      "segmentsAudio": [
+        "m11-s06-engagement-fr",
+        "m11-s06-engagement-pcm",
+        "m11-s06-engagement-ybb"
+      ],
+      "notes": "ÉCART DANS LE GUIDE : le tableau du déroulement indique 20 min, le titre de la séquence dans le corps 15 min. Valeur du tableau retenue. Responsable au tableau : « Leaders communautaires »."
+    },
+    {
+      "ordre": 7,
+      "titre": "Réjouissances",
+      "type": "cloture",
+      "dureeMinutes": null,
+      "responsable": "les_deux",
+      "scriptAnimation": "Fin : étapes de clôture de la session.\n\nRemerciez les parents une fois de plus d'avoir suivi le programme jusqu'au bout et pour les témoignages et les activités organisées. Remerciez également les leaders pour leur présence et leur facilitation. Prenez le temps d'expliquer les prochaines étapes (le suivi post-formation dans la communauté, l'engagement à l'action, l'évaluation post-formation) et, si les perspectives pour les prochaines formations sont connues, c'est aussi l'occasion de les préciser ainsi que les conditions à remplir.",
+      "segmentsAudio": [
+        "m11-s07-rejouissances-fr",
+        "m11-s07-rejouissances-pcm",
+        "m11-s07-rejouissances-ybb"
+      ],
+      "notes": "Le tableau ne donne pas de durée aux réjouissances (null). Le texte retenu est celui des « étapes de clôture de session » (p. 111)."
+    }
+  ],
+  "pages": {
+    "debut": 108,
+    "fin": 111
+  },
+  "materiel": [
+    "TODO_CONTENU_MINPROFF — le guide renvoie à « la checklist du matériel du module », qui n'est pas reproduite."
+  ],
+  "fichesParent": [
+    {
+      "id": "m11-r01-certificat",
+      "question": "Qui reçoit le certificat du programme ?",
+      "reponse": "Le certificat est remis à tous les participants qui ont participé à toutes les sessions. Si vous manquez une session, il faut la rattraper avec l'appui des facilitateurs ou des membres de votre groupe de soutien parental.",
+      "sourcePages": [
+        111,
+        12
+      ],
+      "sequenceOrdre": 6
+    },
+    {
+      "id": "m11-r02-derniere-session",
+      "question": "Que se passe-t-il à la dernière session ?",
+      "reponse": "La dernière session est une session spéciale, ouverte aux conjoints, aux enfants et à la communauté. Les parents témoignent de ce qu'ils ont appris et changé dans leur famille. Puis chacun se met debout devant sa famille, ses enfants et sa communauté, et dit à haute voix son engagement sur l'honneur à être un bon parent.",
+      "sourcePages": [
+        110,
+        111,
+        12
+      ],
+      "sequenceOrdre": 6
+    },
+    {
+      "id": "m11-r03-apres-programme",
+      "question": "Que se passe-t-il après le programme ?",
+      "reponse": "Après la formation viennent le suivi dans la communauté, l'engagement à l'action et l'évaluation après la formation. Votre groupe de soutien parental continue : vous pouvez vous entraider, échanger avec d'autres parents, vous encourager à pratiquer ce que vous avez appris et sensibiliser d'autres parents.",
+      "sourcePages": [
+        111,
+        13
+      ],
+      "sequenceOrdre": 7
+    }
+  ],
+  "notes": "Session de fin d'engagement (numéro 11). Pas d'évaluation de session, de devoir ni de message clé. Le guide n'annonce pas de durée totale : 90 min est la somme du tableau (p. 109), réjouissances non chiffrées. Écart sur l'engagement sur l'honneur (20 min au tableau, 15 min dans le corps). Les annexes (p. 111-119 : fiche de complétude, fiche de présence, groupes de soutien, visite à domicile, fiche d'évaluation) ne sont pas des séquences et ne sont pas transcrites ici ; elles sont utiles au suivi de fidélité et au tableau de bord."
+}

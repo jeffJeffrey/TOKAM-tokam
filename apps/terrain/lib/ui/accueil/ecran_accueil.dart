@@ -1,257 +1,297 @@
-import 'dart:async';
-
 import 'package:flutter/material.dart';
 
-import '../../domain/langue.dart';
-import '../../domain/marqueurs.dart';
+import '../../app/etat_app.dart';
+import '../../data/depot_contenu.dart';
 import '../../domain/module.dart';
-import '../../domain/moteur_session.dart';
-import '../../data/depot_session.dart';
-import '../../data/jeu_de_demonstration.dart';
+import '../../l10n/app_localizations.dart';
+import '../alerte/ecran_alerte.dart';
 import '../composants.dart';
+import '../coquille.dart';
+import '../cours/ecran_preparer.dart';
+import '../frise.dart';
+import '../groupe/ecran_groupe.dart';
+import '../libelles.dart';
 import '../logo_tokam.dart';
-import '../presences/ecran_presences.dart';
-import '../session/ecran_fin_session.dart';
-import '../session/ecran_sequence.dart';
-import '../session/vue_modele_session.dart';
+import '../reglages/ecran_reglages.dart';
+import '../session/parcours_seance.dart';
 import '../theme_tokam.dart';
 
-/// Entry screen: the module about to be run, and one button to start it.
-class EcranAccueil extends StatefulWidget {
-  const EcranAccueil({required this.module, required this.depot, super.key});
-
-  final Module module;
-  final DepotSession depot;
-
-  @override
-  State<EcranAccueil> createState() => _EcranAccueilState();
-}
-
-class _EcranAccueilState extends State<EcranAccueil> {
-  Langue _langue = Langue.fr;
-
-  /// Prototype values. A real deployment identifies the facilitator at first
-  /// launch and reads the cycle from the programme, not from a constant.
-  static const String _facilitateurRef = 'facilitateur-demonstration';
-
-  /// The cycle a certificate is judged against. Two modules for the demo so both
-  /// outcomes are visible; a real deployment declares the twelve sessions.
-  static const List<num> _cycleDeDemonstration = JeuDeDemonstration.cycle;
-
-  bool _demonstrationInstallee = false;
-
-  /// Full run of one session: attendance sheet, then the module minute by
-  /// minute, then signature and certificates. The session id is derived from the
-  /// module and the day, so reopening the same session on the same device
-  /// continues it instead of creating a second one.
-  Future<void> _demarrerLaSession() async {
-    final maintenant = DateTime.now();
-    final sessionId =
-        'm${widget.module.numero}-${maintenant.toIso8601String().substring(0, 10)}';
-
-    await widget.depot.ouvrirSession(
-      id: sessionId,
-      moduleNumero: widget.module.numero.toDouble(),
-      facilitateurRef: _facilitateurRef,
-      date: maintenant,
-    );
-    if (!mounted) return;
-
-    final vueModele = VueModeleSession(module: widget.module);
-
-    await Navigator.of(context).push(
-      MaterialPageRoute<void>(
-        builder: (contextePresences) => EcranPresences(
-          depot: widget.depot,
-          sessionId: sessionId,
-          onTermine: () {
-            Navigator.of(contextePresences).pushReplacement(
-              MaterialPageRoute<void>(
-                builder: (contexteSequence) => EcranSequence(
-                  vueModele: vueModele,
-                  langue: _langue,
-                  onSessionTerminee: () {
-                    Navigator.of(contexteSequence).pushReplacement(
-                      MaterialPageRoute<void>(
-                        builder: (_) => EcranFinSession(
-                          vueModele: vueModele,
-                          depot: widget.depot,
-                          sessionId: sessionId,
-                          modulesDuCycle: _cycleDeDemonstration,
-                          facilitateurRef: _facilitateurRef,
-                        ),
-                      ),
-                    );
-                  },
-                ),
-              ),
-            );
-          },
-        ),
-      ),
-    );
-
-    vueModele.dispose();
-  }
-
-  /// Seeds the demonstration data set. Explicit, labelled, and never automatic:
-  /// a device in the field must not invent attendance records.
-  Future<void> _installerLaDemonstration() async {
-    await JeuDeDemonstration(widget.depot).installer();
-    if (!mounted) return;
-    setState(() => _demonstrationInstallee = true);
-    ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(
-        content: Text(
-          'Jeu de demonstration installe : 2 parents, dont un absent au module 7.',
-        ),
-      ),
-    );
-  }
+/// Home: the group, the next session and one big button to start it.
+class EcranAccueil extends StatelessWidget {
+  const EcranAccueil({super.key});
 
   @override
   Widget build(BuildContext context) {
-    final module = widget.module;
-    final minutage = verifierMinutage(module);
+    final l = AppLocalizations.of(context);
+    final etat = FournisseurEtat.de(context);
+    final groupe = etat.groupe;
 
     return Scaffold(
       appBar: AppBar(
+        titleSpacing: 20,
         title: Row(
           children: [
-            const LogoTokam(hauteur: 34, monochrome: Tokam.papier),
+            const LogoTokam(hauteur: 36),
             const SizedBox(width: 12),
-            Text(
-              'TOKAM Terrain',
-              style: Theme.of(context).appBarTheme.titleTextStyle,
-            ),
+            Flexible(child: Text(l.appTitre, overflow: TextOverflow.ellipsis)),
           ],
         ),
+        actions: [
+          IconButton(
+            tooltip: l.accueilReglages,
+            icon: const Icon(Icons.settings_rounded),
+            onPressed: () => Navigator.of(context).push(
+              MaterialPageRoute<void>(builder: (_) => const EcranReglages()),
+            ),
+          ),
+          const SizedBox(width: 8),
+        ],
       ),
       body: SafeArea(
-        child: SingleChildScrollView(
-          padding: const EdgeInsets.all(20),
+        child: groupe == null
+            ? const _SansGroupe()
+            : ListView(
+                padding: const EdgeInsets.fromLTRB(20, 8, 20, 32),
+                children: [
+                  _EnTeteGroupe(nom: groupe.nom, commune: groupe.commune),
+                  const SizedBox(height: 16),
+                  const _CarteProchaineSeance(),
+                  const SizedBox(height: 16),
+                  const _CarteProgression(),
+                  const SizedBox(height: 16),
+                  const _CarteEnvoi(),
+                  const SizedBox(height: 24),
+                  BoutonSecondaire(
+                    libelle: l.accueilSignaler,
+                    icone: Icons.shield_rounded,
+                    couleur: Tokam.brique,
+                    onPressed: () => Navigator.of(context).push(
+                      MaterialPageRoute<void>(
+                        builder: (_) => const EcranAlerte(),
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+      ),
+    );
+  }
+}
+
+class _EnTeteGroupe extends StatelessWidget {
+  const _EnTeteGroupe({required this.nom, required this.commune});
+
+  final String nom;
+  final String commune;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
+    final etat = FournisseurEtat.de(context);
+    final theme = Theme.of(context);
+    return Row(
+      children: [
+        Expanded(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              const Center(child: LogoTokam(hauteur: 96)),
-              const SizedBox(height: 24),
-              Text(
-                'Module ${module.numero}',
-                style: Theme.of(context).textTheme.bodyLarge,
-              ),
-              Text(
-                module.titre,
-                style: Theme.of(context).textTheme.displayLarge,
-              ),
-              const SizedBox(height: 20),
-              _Ligne(
-                icone: Icons.schedule,
-                texte: '${module.dureeTotaleMinutes} minutes annoncees',
-              ),
-              _Ligne(
-                icone: Icons.list_alt,
-                texte: '${module.sequences.length} sequences',
-              ),
-              _Ligne(icone: Icons.wifi_off, texte: 'Fonctionne sans reseau'),
-              const SizedBox(height: 20),
-              if (!minutage.coherent)
-                BandeauContenuManquant(
-                  valeur:
-                      '$marqueurTodo — le cumul des sequences fait '
-                      '${minutage.cumulMinutes} min pour '
-                      '${minutage.totalAnnonceMinutes} min annoncees. '
-                      'Sequences sans duree officielle : '
-                      '${minutage.sequencesSansDuree.join(', ')}. '
-                      'Voir docs/EXTRACTION-GUIDE-MODULE-08.md.',
-                ),
-              const SizedBox(height: 24),
-              Text(
-                'Langue du groupe',
-                style: Theme.of(context).textTheme.headlineMedium,
-              ),
-              const SizedBox(height: 12),
-              _ChoixLangue(
-                langue: _langue,
-                onChange: (langue) => setState(() => _langue = langue),
-              ),
-              const SizedBox(height: 32),
-              GrosBouton(
-                libelle: 'Commencer la session',
-                icone: Icons.play_arrow,
-                onPressed: _demarrerLaSession,
-              ),
-              const SizedBox(height: 24),
-              _BoutonDemonstration(
-                installe: _demonstrationInstallee,
-                onInstaller: _installerLaDemonstration,
+              Text(l.accueilBonjour, style: theme.textTheme.bodySmall),
+              Text(nom, style: theme.textTheme.headlineMedium),
+              const SizedBox(height: 4),
+              Row(
+                children: [
+                  const Icon(
+                    Icons.place_rounded,
+                    size: 22,
+                    color: Tokam.brique,
+                  ),
+                  const SizedBox(width: 4),
+                  Flexible(
+                    child: Text(
+                      '$commune · ${l.accueilParents(etat.indicateurs?.parentsInscrits ?? 0)}',
+                      style: theme.textTheme.bodySmall,
+                    ),
+                  ),
+                ],
               ),
             ],
           ),
         ),
-      ),
-    );
-  }
-}
-
-/// Discreet, explicitly labelled: this is a demo affordance, not a feature.
-class _BoutonDemonstration extends StatelessWidget {
-  const _BoutonDemonstration({
-    required this.installe,
-    required this.onInstaller,
-  });
-
-  final bool installe;
-  final Future<void> Function() onInstaller;
-
-  @override
-  Widget build(BuildContext context) {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Text(
-          'Demonstration',
-          style: Theme.of(
-            context,
-          ).textTheme.bodyMedium?.copyWith(fontWeight: FontWeight.w700),
-        ),
-        const SizedBox(height: 4),
-        Text(
-          'Cycle du pilote : modules 7 et 8. Le jeu de demonstration inscrit deux '
-          'parents et tient une seance du module 7 ou le second etait absent — '
-          'il ne recevra donc pas de certificat.',
-          style: Theme.of(context).textTheme.bodyMedium,
-        ),
-        const SizedBox(height: 12),
-        OutlinedButton.icon(
-          onPressed: installe ? null : () => unawaited(onInstaller()),
-          icon: const Icon(Icons.science, size: 28),
-          label: Text(
-            installe
-                ? 'Jeu de demonstration installe'
-                : 'Installer le jeu de demonstration',
+        if (etat.groupes.length > 1)
+          IconButton(
+            tooltip: l.accueilChangerGroupe,
+            icon: const Icon(Icons.swap_horiz_rounded),
+            onPressed: () => _choisirGroupe(context),
           ),
-        ),
       ],
     );
   }
+
+  Future<void> _choisirGroupe(BuildContext context) async {
+    final etat = FournisseurEtat.lire(context);
+    final l = AppLocalizations.of(context);
+    final choisi = await showModalBottomSheet<String>(
+      context: context,
+      builder: (context) => SafeArea(
+        child: ListView(
+          shrinkWrap: true,
+          padding: const EdgeInsets.fromLTRB(20, 0, 20, 20),
+          children: [
+            Text(
+              l.accueilChangerGroupe,
+              style: Theme.of(context).textTheme.titleLarge,
+            ),
+            const SizedBox(height: 12),
+            for (final g in etat.groupes)
+              Padding(
+                padding: const EdgeInsets.only(bottom: 12),
+                child: BoutonSecondaire(
+                  libelle: '${g.nom} — ${g.commune}',
+                  icone: g.id == etat.groupe?.id
+                      ? Icons.radio_button_checked_rounded
+                      : Icons.groups_rounded,
+                  onPressed: () => Navigator.of(context).pop(g.id),
+                ),
+              ),
+            BoutonSecondaire(
+              libelle: l.accueilCreerGroupe,
+              icone: Icons.group_add_rounded,
+              onPressed: () => Navigator.of(context).pop('+'),
+            ),
+          ],
+        ),
+      ),
+    );
+    if (choisi == null || !context.mounted) return;
+    if (choisi == '+') {
+      await Navigator.of(
+        context,
+      ).push(MaterialPageRoute<void>(builder: (_) => const EcranGroupe()));
+    } else {
+      await etat.choisirGroupe(choisi);
+    }
+  }
 }
 
-class _Ligne extends StatelessWidget {
-  const _Ligne({required this.icone, required this.texte});
-
-  final IconData icone;
-  final String texte;
+/// The hero card: next module of the cycle, and the session's one button.
+class _CarteProchaineSeance extends StatelessWidget {
+  const _CarteProchaineSeance();
 
   @override
   Widget build(BuildContext context) {
-    return Padding(
-      padding: const EdgeInsets.symmetric(vertical: 6),
-      child: Row(
+    final l = AppLocalizations.of(context);
+    final etat = FournisseurEtat.de(context);
+    final theme = Theme.of(context);
+    final prochain = etat.indicateurs?.prochainModule;
+
+    if (prochain == null) {
+      return Carte(
+        couleur: Tokam.feuillePale,
+        child: Row(
+          children: [
+            const Icon(
+              Icons.workspace_premium_rounded,
+              color: Tokam.feuille,
+              size: 40,
+            ),
+            const SizedBox(width: 16),
+            Expanded(
+              child: Text(
+                l.accueilCycleTermine,
+                style: theme.textTheme.titleMedium,
+              ),
+            ),
+          ],
+        ),
+      );
+    }
+
+    final EntreeCatalogue? entree = etat.entree(prochain);
+    final module = entree?.module;
+
+    return Container(
+      decoration: BoxDecoration(
+        color: Tokam.indigo,
+        borderRadius: BorderRadius.circular(Tokam.rayonCarte),
+      ),
+      padding: const EdgeInsets.all(20),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Icon(icone, size: 28, color: Tokam.indigo),
-          const SizedBox(width: 12),
-          Expanded(
-            child: Text(texte, style: Theme.of(context).textTheme.bodyLarge),
+          Wrap(
+            spacing: 12,
+            runSpacing: 8,
+            crossAxisAlignment: WrapCrossAlignment.center,
+            children: [
+              Pastille(
+                texte: l.accueilProchaineSeance,
+                couleur: Tokam.safran,
+                icone: Icons.event_rounded,
+                plein: true,
+              ),
+              Text(
+                l.module(codeModule(prochain)),
+                style: theme.textTheme.labelLarge?.copyWith(
+                  color: Tokam.safran,
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 16),
+          Text(
+            entree?.titre ?? '',
+            style: theme.textTheme.headlineMedium?.copyWith(
+              color: Tokam.papier,
+            ),
+          ),
+          const SizedBox(height: 12),
+          if (module != null)
+            Wrap(
+              spacing: 16,
+              runSpacing: 8,
+              children: [
+                _Info(
+                  icone: Icons.schedule_rounded,
+                  texte: l.minutesCourt(module.dureeTotaleMinutes),
+                ),
+                _Info(
+                  icone: Icons.format_list_numbered_rounded,
+                  texte: l.coursSequences(module.sequences.length),
+                ),
+                _Info(icone: Icons.wifi_off_rounded, texte: l.horsLigne),
+              ],
+            )
+          else
+            Text(
+              l.accueilModuleIndisponible,
+              style: theme.textTheme.bodyMedium?.copyWith(color: Tokam.papier),
+            ),
+          const SizedBox(height: 20),
+          GrosBouton(
+            libelle: l.accueilCommencer,
+            icone: Icons.play_arrow_rounded,
+            couleur: Tokam.safran,
+            couleurTexte: Tokam.encre,
+            onPressed: module == null
+                ? null
+                : () => lancerSeance(context, module: module),
+          ),
+          const SizedBox(height: 12),
+          OutlinedButton.icon(
+            onPressed: module == null
+                ? null
+                : () => Navigator.of(context).push(
+                    MaterialPageRoute<void>(
+                      builder: (_) => EcranPreparer(module: module),
+                    ),
+                  ),
+            icon: const Icon(Icons.checklist_rounded),
+            label: Text(l.accueilPreparer),
+            style: OutlinedButton.styleFrom(
+              minimumSize: const Size.fromHeight(Tokam.cibleTactile),
+              foregroundColor: Tokam.papier,
+              side: const BorderSide(color: Tokam.papier, width: 2),
+            ),
           ),
         ],
       ),
@@ -259,45 +299,155 @@ class _Ligne extends StatelessWidget {
   }
 }
 
-/// Languages the group can be run in. Each option carries an icon and a full
-/// label: no screen may require reading alone to be usable.
-class _ChoixLangue extends StatelessWidget {
-  const _ChoixLangue({required this.langue, required this.onChange});
+class _Info extends StatelessWidget {
+  const _Info({required this.icone, required this.texte});
 
-  final Langue langue;
-  final ValueChanged<Langue> onChange;
-
-  static const List<Langue> _proposees = [Langue.fr, Langue.pcm, Langue.ybb];
+  final IconData icone;
+  final String texte;
 
   @override
   Widget build(BuildContext context) {
-    return Column(
+    return Row(
+      mainAxisSize: MainAxisSize.min,
       children: [
-        for (final option in _proposees)
-          Padding(
-            padding: const EdgeInsets.only(bottom: 12),
-            child: SizedBox(
-              height: Tokam.cibleTactile,
-              child: OutlinedButton.icon(
-                onPressed: () => onChange(option),
-                icon: Icon(
-                  option == langue
-                      ? Icons.radio_button_checked
-                      : Icons.radio_button_unchecked,
-                  size: 32,
-                ),
-                label: Align(
-                  alignment: Alignment.centerLeft,
-                  child: Text(option.libelle),
-                ),
-                style: OutlinedButton.styleFrom(
-                  backgroundColor: option == langue
-                      ? Tokam.indigo.withValues(alpha: 0.08)
-                      : null,
-                ),
-              ),
+        Icon(icone, size: 22, color: Tokam.safran),
+        const SizedBox(width: 6),
+        Text(
+          texte,
+          style: Theme.of(
+            context,
+          ).textTheme.bodyMedium?.copyWith(color: Tokam.papier),
+        ),
+      ],
+    );
+  }
+}
+
+class _CarteProgression extends StatelessWidget {
+  const _CarteProgression();
+
+  @override
+  Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
+    final etat = FournisseurEtat.de(context);
+    final ind = etat.indicateurs;
+    if (ind == null) return const SizedBox.shrink();
+    return Carte(
+      onTap: () => Coquille.allerA(context, Coquille.suivi),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          TitreSection(
+            texte: l.suiviFrise,
+            icone: Icons.timeline_rounded,
+            couleur: Tokam.feuille,
+          ),
+          FriseCycle(
+            cycle: ind.cycle,
+            etats: ind.etats,
+            prochain: ind.prochainModule,
+          ),
+          const SizedBox(height: 12),
+          Text(
+            l.accueilProgression(ind.modulesTermines, ind.cycle.length),
+            style: Theme.of(context).textTheme.bodyMedium,
+          ),
+          const SizedBox(height: 8),
+          BarreProgression(valeur: ind.tauxCompletion),
+        ],
+      ),
+    );
+  }
+}
+
+/// Outgoing queue at a glance: "3 séances en attente d'envoi".
+class _CarteEnvoi extends StatelessWidget {
+  const _CarteEnvoi();
+
+  @override
+  Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
+    final etat = FournisseurEtat.de(context);
+    final attente = etat.enAttente > 0;
+    return Carte(
+      couleur: attente ? Tokam.safranPale : Tokam.feuillePale,
+      onTap: () => Coquille.allerA(context, Coquille.envoi),
+      child: Row(
+        children: [
+          Icon(
+            attente ? Icons.cloud_upload_rounded : Icons.cloud_done_rounded,
+            size: 36,
+            color: attente ? Tokam.encre : Tokam.feuille,
+          ),
+          const SizedBox(width: 16),
+          Expanded(
+            child: Text(
+              attente ? l.syncEnAttente(etat.enAttente) : l.syncAJour,
+              style: Theme.of(context).textTheme.titleMedium,
             ),
           ),
+          const Icon(Icons.chevron_right_rounded, size: 30),
+        ],
+      ),
+    );
+  }
+}
+
+class _SansGroupe extends StatelessWidget {
+  const _SansGroupe();
+
+  @override
+  Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
+    final etat = FournisseurEtat.de(context);
+    final theme = Theme.of(context);
+    return ListView(
+      padding: const EdgeInsets.all(20),
+      children: [
+        const SizedBox(height: 16),
+        const Center(child: LogoTokam(hauteur: 110)),
+        const SizedBox(height: 24),
+        Text(
+          l.accueilAucunGroupe,
+          textAlign: TextAlign.center,
+          style: theme.textTheme.headlineMedium,
+        ),
+        const SizedBox(height: 12),
+        Text(
+          l.accueilAucunGroupeAide,
+          textAlign: TextAlign.center,
+          style: theme.textTheme.bodyLarge,
+        ),
+        const SizedBox(height: 32),
+        GrosBouton(
+          libelle: l.accueilCreerGroupe,
+          icone: Icons.group_add_rounded,
+          onPressed: () => Navigator.of(
+            context,
+          ).push(MaterialPageRoute<void>(builder: (_) => const EcranGroupe())),
+        ),
+        const SizedBox(height: 32),
+        Carte(
+          couleur: Tokam.safranPale,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              TitreSection(
+                texte: l.reglagesDemo,
+                icone: Icons.science_rounded,
+                couleur: Tokam.encre,
+              ),
+              Text(l.accueilDemoExplication, style: theme.textTheme.bodyMedium),
+              const SizedBox(height: 16),
+              BoutonSecondaire(
+                libelle: l.accueilInstallerDemo,
+                icone: Icons.download_for_offline_rounded,
+                couleur: Tokam.encre,
+                onPressed: etat.installerDemonstration,
+              ),
+            ],
+          ),
+        ),
       ],
     );
   }

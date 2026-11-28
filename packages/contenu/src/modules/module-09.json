@@ -1,0 +1,170 @@
+{
+  "numero": 9,
+  "titre": "Pratiques néfastes contre les enfants",
+  "objectifs": [
+    "Objectif général : aider les participants à identifier et combattre les pratiques néfastes qui affectent les enfants dans leur communauté, en particulier le mariage d'enfants.",
+    "Doter les parents des compétences nécessaires leur permettant d'identifier les pratiques néfastes et comprendre les conséquences de ces pratiques dans la vie des enfants et adolescents.",
+    "Aider les parents à développer des actions pour prévenir ou combattre les pratiques traditionnelles néfastes."
+  ],
+  "dureeTotaleMinutes": 110,
+  "slogan": null,
+  "devoirMaison": "Dans votre groupe de discussion, continuez les échanges sur ce que vous avez appris aujourd'hui et si possible sur votre décision personnelle concernant le mariage d'enfants. Parlez avec un parent qui ne participe pas à la formation de ce que vous avez compris. La prochaine session est spéciale : venez avec vos enfants adolescents.",
+  "messagesCles": [],
+  "sequences": [
+    {
+      "ordre": 1,
+      "titre": "Accueil et installation des participants",
+      "type": "accueil",
+      "dureeMinutes": 5,
+      "responsable": "animateur",
+      "scriptAnimation": "TODO_CONTENU_MINPROFF — le guide liste cette séquence au déroulement séquentiel du module 9 (p. 95) sans en donner le script.",
+      "segmentsAudio": [
+        "m09-s01-accueil-fr",
+        "m09-s01-accueil-pcm",
+        "m09-s01-accueil-ybb"
+      ]
+    },
+    {
+      "ordre": 2,
+      "titre": "Mot de bienvenue et présentation de l'agenda",
+      "type": "objectifs",
+      "dureeMinutes": 5,
+      "responsable": "animateur",
+      "scriptAnimation": "Dites aux parents que vous allez discuter aujourd'hui des pratiques traditionnelles néfastes qui affectent le bien-être des enfants et des adolescents dans la communauté. Il s'agit des pratiques qui sont acceptées culturellement comme bonnes, mais qui ont un effet négatif sur le développement physique, psychologique et affectif des enfants et des adolescents. Connaissez-vous certaines de ces pratiques ?",
+      "segmentsAudio": [
+        "m09-s02-introduction-fr",
+        "m09-s02-introduction-pcm",
+        "m09-s02-introduction-ybb"
+      ]
+    },
+    {
+      "ordre": 3,
+      "titre": "Séquence 1 : Brainstorming sur les pratiques néfastes qui affectent les enfants dans notre communauté",
+      "type": "brainstorming",
+      "dureeMinutes": 15,
+      "responsable": "les_deux",
+      "scriptAnimation": "Laissez une dizaine de minutes aux parents pour partager leurs idées sur les pratiques traditionnelles néfastes et comment celles-ci affectent les enfants et adolescents dans la communauté.\n\nLes parents pourraient citer : la discrimination entre garçons et filles, la violence comme la bastonnade, l'exploitation sexuelle/sexe pour la survie, les mutilations génitales féminines (excision), le mariage d'enfants etc.\n\nDites aux parents : nous allons discuter en profondeur sur une pratique traditionnelle néfaste en particulier. Essayez de les faire deviner.",
+      "segmentsAudio": [
+        "m09-s03-pratiques-nefastes-fr",
+        "m09-s03-pratiques-nefastes-pcm",
+        "m09-s03-pratiques-nefastes-ybb"
+      ]
+    },
+    {
+      "ordre": 4,
+      "titre": "Séquence 2 : Le mariage d'enfants",
+      "type": "travaux_groupe",
+      "dureeMinutes": 40,
+      "responsable": "les_deux",
+      "scriptAnimation": "Prenez quelques minutes pour définir sur ce qu'est le mariage d'enfants en faisant participer les parents.\n\nLe mariage d'enfants désigne tout mariage officiel ou toute union non officialisée entre un enfant de moins de 18 ans et un adulte ou un autre enfant.\n\nLe mariage d'enfants concerne autant les garçons que les filles, mais il touche beaucoup plus les filles. Dans le monde, une fille sur quatre était mariée avant d'avoir atteint l'âge adulte il y a dix ans contre environ une sur cinq aujourd'hui.\n\nAu Cameroun, les données de l'Enquête Démographique et de Santé (EDS, 2018) indiquent que le taux de prévalence du mariage d'enfants est de 29,8%.\n\nLes régions du nord, de l'Adamaoua, de l'Extrême nord et de l'Est sont les régions avec les taux de prévalence les plus élevés.\n\nDivisez votre assistance en 4 groupes et demandez-leur de réfléchir en 5 minutes sur les questions suivantes (1 question par groupe) :\n\n• Pourquoi le mariage d'enfants touche-t-il plus les filles ?\n\n• Pourquoi le mariage d'enfants est-il une pratique traditionnelle ?\n\n• Pourquoi dit-on que le mariage d'enfants est une pratique néfaste ?\n\n• Pourrait-il y avoir des effets positifs du mariage d'enfants ?\n\nAprès 5 minutes, demandez à chaque groupe de donner ses réponses.\n\nNotez les réponses et apportez un bref commentaire.\n\nDites aux parents que vous allez à présent vous appesantir sur les conséquences des mariages d'enfants. Vous pouvez utiliser le tableau suivant pour faire votre démonstration ou vous pouvez faire participer les parents.\n\nTableau des conséquences du mariage d'enfants, en trois colonnes à remplir avec les parents : plan physique et physiologique ; plan psychologique, affectif et relationnel ; plan social et culturel.",
+      "segmentsAudio": [
+        "m09-s04-mariage-enfants-fr",
+        "m09-s04-mariage-enfants-pcm",
+        "m09-s04-mariage-enfants-ybb"
+      ],
+      "notes": "Le tableau des conséquences (p. 98) est imprimé vide dans le guide : aucune conséquence n'est rédigée. À obtenir auprès du MINPROFF avant toute fiche parent sur ce point."
+    },
+    {
+      "ordre": 5,
+      "titre": "Brise-glace",
+      "type": "brise_glace",
+      "dureeMinutes": 5,
+      "responsable": "les_deux",
+      "scriptAnimation": "TODO_CONTENU_MINPROFF — le guide liste ce brise-glace au déroulement séquentiel (p. 95) sans en décrire le contenu.",
+      "segmentsAudio": [
+        "m09-s05-brise-glace-fr",
+        "m09-s05-brise-glace-pcm",
+        "m09-s05-brise-glace-ybb"
+      ]
+    },
+    {
+      "ordre": 6,
+      "titre": "Séquence 3 : Balance avantages et inconvénients à pratiquer le mariage d'enfants — points d'action pour le futur",
+      "type": "jeu_de_role",
+      "dureeMinutes": 30,
+      "responsable": "les_deux",
+      "scriptAnimation": "Dites aux parents que cette session va être conduite en deux temps : dans la première phase, les parents seront invités à jouer ensemble au jeu de la balance ou du tir à la corde et la deuxième phase sera plus calme avec un moment de réflexion et de décision personnelle.\n\nPhase 1 : jeu\n\nDites aux parents que vous allez mettre en concurrence les « avantages » du mariage d'enfants avec les conséquences dans une balance pour voir de quel côté penche la balance. Les parents sont censés donner à la fois les avantages et les inconvénients. A chaque fois qu'un avantage ou un inconvénient est donné, un objet est mis dans le plateau correspondant de la balance jusqu'à ce que tous les avantages et inconvénients soient explorés. Vous pouvez utiliser des objets qui ont un poids identique comme les stylos à bille par exemple ou discuter avec votre groupe pour utiliser des objets différents selon l'importance de l'avantage ou de l'inconvénient avancé. Cette deuxième approche prend beaucoup plus de temps et vous pouvez faire face à des discussions interminables pour choisir l'objet adéquat.\n\nNous vous recommandons donc d'utiliser des objets de même poids.\n\nAu lieu de la balance, vous pouvez organiser un jeu de tir à la corde (demandez l'avis des parents s'ils se sentent à l'aise avec ce jeu, si ce n'est pas le cas, ne le proposez pas. Vous pouvez juste aligner les parents sans procéder au tir à la corde).\n\nExpliquez aux parents que vous allez former deux camps, celui des avantages et celui des inconvénients : à chaque nouvel avantage, un parent va se placer à votre gauche et à chaque inconvénient donné, un parent va se placer à votre droite. Une fois que tous les avantages et inconvénients sont énoncés, vous pouvez donc organiser le jeu du tir à la corde entre les deux groupes.\n\nPhase 2 : réflexion et décision personnelle\n\nPrenez 5 minutes pour discuter avec les parents de l'activité qui vient de se dérouler, qu'est-ce qu'ils en ont pensé et qu'est-ce qu'ils tirent comme enseignement ?\n\nDemandez aux parents de prendre 5 minutes pour leur réflexion personnelle et la décision qu'ils prennent par rapport au mariage d'enfants. S'il y en a qui souhaitent partager leurs décisions, ils peuvent le faire mais ne prenez pas beaucoup de temps là-dessus.",
+      "segmentsAudio": [
+        "m09-s06-balance-fr",
+        "m09-s06-balance-pcm",
+        "m09-s06-balance-ybb"
+      ]
+    },
+    {
+      "ordre": 7,
+      "titre": "Évaluation de la session",
+      "type": "evaluation_session",
+      "dureeMinutes": 5,
+      "responsable": "les_deux",
+      "scriptAnimation": "1. Qu'est-ce que j'ai aimé le plus durant la session ?\n\n2. Quelle question j'aurais aimé poser mais je n'ai pas eu le temps ou l'opportunité ?\n\nConcluez la session en disant que tous les parents veulent ce qu'il y a de mieux pour leurs enfants et quelquefois, les parents peuvent se tromper. Mais il n'est jamais trop tard pour réviser sa conduite et devant chaque situation, chaque parent doit analyser ce qui est bien pour son enfant à la lumière de sa culture ou tradition, de la loi, des besoins de son enfant et de son bien-être aujourd'hui et dans l'avenir. Félicitez les parents pour cette session et n'oubliez pas les devoirs à faire à la maison.",
+      "segmentsAudio": [
+        "m09-s07-evaluation-fr",
+        "m09-s07-evaluation-pcm",
+        "m09-s07-evaluation-ybb"
+      ],
+      "notes": "Le guide ne donne que 2 questions d'évaluation pour ce module (4 dans les autres modules)."
+    },
+    {
+      "ordre": 8,
+      "titre": "Devoir à faire à la maison",
+      "type": "devoir",
+      "dureeMinutes": 5,
+      "responsable": "les_deux",
+      "scriptAnimation": "Cette semaine, vous avez deux devoirs :\n\n1- Dans votre groupe de discussion, continuez les échanges sur ce que vous avez appris aujourd'hui et si possible sur votre décision personnelle concernant le mariage d'enfants.\n\n2- Parlez avec un parent qui ne participe pas à la formation de ce que vous avez compris.\n\nRappelez aux parents que la prochaine session est spéciale car ils doivent venir avec leurs enfants adolescents.",
+      "segmentsAudio": [
+        "m09-s08-devoir-fr",
+        "m09-s08-devoir-pcm",
+        "m09-s08-devoir-ybb"
+      ]
+    }
+  ],
+  "pages": {
+    "debut": 93,
+    "fin": 99
+  },
+  "materiel": [
+    "Flip charts et markers",
+    "Balance avec deux plateaux",
+    "Corde à tirer",
+    "Dépliants"
+  ],
+  "questionsEvaluation": [
+    {
+      "question": "Qu'est-ce que j'ai aimé le plus durant la session ?"
+    },
+    {
+      "question": "Quelle question j'aurais aimé poser mais je n'ai pas eu le temps ou l'opportunité ?"
+    }
+  ],
+  "fichesParent": [
+    {
+      "id": "m09-r01-mariage-enfants",
+      "question": "Qu'est-ce qu'un mariage d'enfant ?",
+      "reponse": "Le mariage d'enfants, c'est tout mariage officiel ou toute union non officialisée entre un enfant de moins de 18 ans et un adulte ou un autre enfant. Il concerne les garçons comme les filles, mais il touche beaucoup plus les filles. Au Cameroun, près de 3 enfants sur 10 sont concernés (29,8 % selon l'EDS 2018).",
+      "sourcePages": [
+        97
+      ],
+      "sequenceOrdre": 4
+    },
+    {
+      "id": "m09-r02-pratiques-nefastes",
+      "question": "Qu'est-ce qu'une pratique néfaste ?",
+      "reponse": "Ce sont des pratiques acceptées culturellement comme bonnes, mais qui ont un effet négatif sur le développement physique, psychologique et affectif des enfants et des adolescents. Par exemple : la discrimination entre garçons et filles, la violence comme la bastonnade, l'exploitation sexuelle, les mutilations génitales féminines (excision), le mariage d'enfants.",
+      "sourcePages": [
+        96,
+        97
+      ],
+      "sequenceOrdre": 3
+    },
+    {
+      "id": "m09-r03-tradition",
+      "question": "C'est notre tradition. Est-ce que je me trompe ?",
+      "reponse": "Tous les parents veulent ce qu'il y a de mieux pour leurs enfants, et quelquefois les parents peuvent se tromper. Mais il n'est jamais trop tard pour réviser sa conduite. Devant chaque situation, chaque parent doit analyser ce qui est bien pour son enfant à la lumière de sa culture, de la loi, des besoins de son enfant et de son bien-être aujourd'hui et dans l'avenir.",
+      "sourcePages": [
+        99
+      ],
+      "sequenceOrdre": 7
+    }
+  ],
+  "notes": "Le guide n'annonce pas de durée totale : 110 min est la somme du tableau (p. 95). Le tableau des conséquences du mariage d'enfants est vide. Aucun message clé ni slogan. Seulement 2 questions d'évaluation. Pas de séquence d'évaluation du devoir précédent au tableau. Les fiches parent n'abordent pas les conséquences du mariage d'enfants, faute de texte officiel."
+}

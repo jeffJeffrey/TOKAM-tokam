@@ -1,0 +1,12 @@
+{
+  "name": "TOKAM Voix",
+  "short_name": "TOKAM Voix",
+  "description": "La ligne de la parentalité positive : des voix humaines enregistrées, jamais synthétisées.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#fdfcfa",
+  "theme_color": "#1f3a5f",
+  "lang": "fr",
+  "icons": [{ "src": "icone.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }]
+}

@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="fr">
+<head><meta charset="utf-8"><title>TOKAM — calcul des embeddings</title></head>
+<body>
+<p>Calcul des embeddings du corpus (outil de construction, pas une page publique).</p>
+<script type="module">
+  // Same library, same model, same pooling as src/modeles/travailleur.ts.
+  try {
+    const t = await import('../vendor/transformers/transformers.min.js');
+    t.env.allowLocalModels = true;
+    t.env.localModelPath = new URL('../vendor/modeles/', location.href).href;
+    t.env.allowRemoteModels = false;
+    t.env.useBrowserCache = false;
+    t.env.backends.onnx.wasm.wasmPaths = new URL('../vendor/transformers/', location.href).href;
+    t.env.backends.onnx.wasm.numThreads = self.crossOriginIsolated ? 4 : 1;
+    const extracteur = await t.pipeline('feature-extraction', 'Xenova/multilingual-e5-small', { dtype: 'q8', device: 'wasm' });
+    window.vectoriser = async (textes) => {
+      const sortie = await extracteur(textes.map((x) => 'passage: ' + x), { pooling: 'mean', normalize: true });
+      return sortie.tolist();
+    };
+    window.vectoriserRequetes = async (textes) => {
+      const sortie = await extracteur(textes.map((x) => 'query: ' + x), { pooling: 'mean', normalize: true });
+      return sortie.tolist();
+    };
+    window.__pret = true;
+  } catch (e) {
+    window.__erreur = String(e && e.stack || e);
+  }
+</script>
+</body>
+</html>

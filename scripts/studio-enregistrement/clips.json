@@ -1,0 +1,126 @@
+[
+ {
+  "id": "consentement-jelf",
+  "titre": "Consentement",
+  "langues": [
+   "fr"
+  ],
+  "texte": "Je m'appelle Jelf, je suis locuteur natif du yemba. J'accepte que ma voix soit enregistrée et utilisée dans TOKAM pour accompagner les parents dans le cadre du programme national de parentalité positive. Je sais que je peux retirer mon accord à tout moment. Nous sommes le 27 novembre 2026."
+ },
+ {
+  "id": "ivr-01-accueil",
+  "titre": "Ligne téléphonique — accueil",
+  "langues": [
+   "fr",
+   "ybb"
+  ],
+  "texte": "Bonjour, et bienvenue sur TOKAM, la ligne de la parentalité positive du ministère de la Promotion de la Femme et de la Famille. Ici, ce sont de vraies voix de chez nous qui vous parlent."
+ },
+ {
+  "id": "ivr-02-langue",
+  "titre": "Ligne téléphonique — choix de langue",
+  "langues": [
+   "fr",
+   "ybb"
+  ],
+  "texte": "FR : « Pour le français, tapez 1. »  —  YEMBA : « Pour le yemba, tapez 4. » (dit en yemba). Une seule phrase, dans la langue du clip."
+ },
+ {
+  "id": "ivr-03-menu",
+  "titre": "Ligne téléphonique — menu",
+  "langues": [
+   "fr",
+   "ybb"
+  ],
+  "texte": "Pour écouter le conseil de la semaine, tapez 1. Pour choisir un sujet, tapez 2. Si un enfant est en danger, tapez 9. Pour parler à un relais de votre commune, tapez 0."
+ },
+ {
+  "id": "ivr-04-themes",
+  "titre": "Ligne téléphonique — sujets",
+  "langues": [
+   "fr",
+   "ybb"
+  ],
+  "texte": "Choisissez votre sujet. Tapez 1 : mon enfant désobéit, est-ce que je dois le frapper ? Tapez 2 : comment féliciter mon enfant. Tapez 3 : mon enfant fait des caprices. Tapez 4 : mettre des règles à la maison."
+ },
+ {
+  "id": "ivr-05-question",
+  "titre": "Ligne téléphonique — question libre (français seulement)",
+  "langues": [
+   "fr"
+  ],
+  "texte": "Vous pouvez aussi poser votre question avec vos mots. Après le bip, parlez, puis tapez dièse."
+ },
+ {
+  "id": "ivr-06-je-ne-sais-pas",
+  "titre": "Ligne téléphonique — je ne sais pas",
+  "langues": [
+   "fr",
+   "ybb"
+  ],
+  "texte": "Je n'ai pas encore de réponse validée par le ministère pour cette question. Je ne veux pas vous dire n'importe quoi. Je transmets votre demande au relais de votre commune, qui va vous rappeler."
+ },
+ {
+  "id": "ivr-07-alerte",
+  "titre": "Ligne téléphonique — alerte enfant en danger",
+  "langues": [
+   "fr",
+   "ybb"
+  ],
+  "texte": "Merci d'avoir appelé. Si un enfant est en danger, restez en ligne : nous vous mettons tout de suite en relation avec un travailleur social du centre social de votre commune. Vous n'êtes pas seul."
+ },
+ {
+  "id": "ivr-08-au-revoir",
+  "titre": "Ligne téléphonique — au revoir",
+  "langues": [
+   "fr",
+   "ybb"
+  ],
+  "texte": "Merci d'avoir appelé TOKAM. Parlez-lui, écoutez-le : c'est comme ça qu'un enfant grandit bien. À bientôt."
+ },
+ {
+  "id": "m08-r01-frapper",
+  "titre": "Module 8 — Faut-il frapper ?",
+  "langues": [
+   "fr",
+   "ybb"
+  ],
+  "texte": "Frapper un enfant n'arrête pas les mauvais comportements. Une bonne discipline ne veut pas dire châtiment. Les punitions qui font mal abîment le développement de l'enfant : son corps, son esprit et ses émotions. Les enfants ne naissent pas en connaissant les règles : ils ont droit à l'erreur, et c'est à nous de les guider. Il existe d'autres méthodes qui marchent mieux : féliciter les bons comportements, ignorer les caprices, et mettre des règles claires à la maison."
+ },
+ {
+  "id": "m08-r02-feliciter",
+  "titre": "Module 8 — Féliciter",
+  "langues": [
+   "fr",
+   "ybb"
+  ],
+  "texte": "Les enfants répètent les comportements pour lesquels on les félicite. Quand votre enfant fait quelque chose de bien, dites-le-lui tout de suite, avec chaleur. Par exemple, s'il revient avec 16 de moyenne alors que vous espériez 18, dites : « Félicitations champion ! Je sais que tu as donné le meilleur de toi-même. Je suis fier de toi ! » La louange et l'amour aident son cerveau à bien se développer."
+ },
+ {
+  "id": "m08-r03-ignorer",
+  "titre": "Module 8 — Les caprices (ignorer)",
+  "langues": [
+   "fr",
+   "ybb"
+  ],
+  "texte": "Quand un jeune enfant fait un caprice, il cherche votre attention. Il y a trois étapes. Un : ignorez le mauvais comportement — ne le regardez pas, ne lui parlez pas, occupez-vous à autre chose. Deux : tenez bon jusqu'au bout, même s'il crie plus fort au début ; c'est lui qui va se lasser. Trois : dès qu'il s'arrête, félicitez-le : « J'aime vraiment quand tu es tranquille. Je suis fier de toi, mon enfant. »"
+ },
+ {
+  "id": "m08-r04-regles",
+  "titre": "Module 8 — Les règles à la maison",
+  "langues": [
+   "fr",
+   "ybb"
+  ],
+  "texte": "Pour les règles à la maison, trois conseils. Un : asseyez-vous en famille, fixez des limites claires, et expliquez ce qui se passe si on ne les respecte pas. Deux : si votre enfant fait une bêtise, restez calme et dites-lui clairement d'arrêter et quoi faire à la place, par exemple : « Arrête de casser les choses, va puiser de l'eau. » Félicitez-le s'il arrête. Trois : ayez des attentes réalistes : enfants comme adultes, on fait tous des erreurs."
+ },
+ {
+  "id": "m08-r05-conseil-semaine",
+  "titre": "Module 8 — Le conseil de la semaine",
+  "langues": [
+   "fr",
+   "ybb"
+  ],
+  "texte": "Le conseil de la semaine : félicitez vos enfants pour leurs bons comportements. Ne les tapez pas : nous l'avons vu, c'est inutile pour arrêter les mauvais comportements. Ignorez les caprices. Et mettez en place des règles à la maison."
+ }
+]

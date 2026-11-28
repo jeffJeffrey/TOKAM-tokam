@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Studio TOKAM</title>
+<style>
+  :root { --fond:#14110f; --carte:#1f1a17; --texte:#f6efe7; --doux:#b9ab9c; --accent:#e8813a; --ok:#4fb477; --rouge:#e0533d; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:system-ui, sans-serif; background:var(--fond); color:var(--texte); }
+  .page { display:grid; grid-template-columns: 300px 1fr; min-height:100vh; }
+  aside { background:var(--carte); padding:16px; overflow:auto; max-height:100vh; }
+  aside h2 { font-size:15px; color:var(--doux); text-transform:uppercase; letter-spacing:.08em; }
+  .onglets { display:flex; gap:8px; margin-bottom:12px; }
+  .onglets button { flex:1; padding:10px; border-radius:10px; border:1px solid #3a302a; background:transparent; color:var(--texte); font-size:16px; cursor:pointer; }
+  .onglets button.actif { background:var(--accent); border-color:var(--accent); color:#1b120b; font-weight:700; }
+  .item { display:flex; gap:8px; align-items:center; padding:8px 10px; border-radius:8px; cursor:pointer; font-size:14px; }
+  .item:hover { background:#2a231f; } .item.actif { background:#3a2a1f; }
+  .pastille { width:12px; height:12px; border-radius:50%; background:#4a3f38; flex:none; } .pastille.ok { background:var(--ok); }
+  main { padding:32px 48px; display:flex; flex-direction:column; gap:20px; }
+  .progression { color:var(--doux); font-size:16px; }
+  .langue { display:inline-block; padding:4px 12px; border-radius:999px; background:#3a2a1f; color:var(--accent); font-weight:700; }
+  h1 { margin:0; font-size:26px; }
+  .texte { font-size:30px; line-height:1.45; background:var(--carte); padding:28px; border-radius:16px; max-width:1100px; }
+  .consigne { color:var(--doux); font-size:17px; }
+  .vumetre { height:22px; background:#2a231f; border-radius:11px; overflow:hidden; max-width:1100px; position:relative; }
+  .vumetre div { height:100%; width:0; background:linear-gradient(90deg,var(--ok),#e2c044 70%,var(--rouge)); transition:width 60ms; }
+  .vumetre span { position:absolute; right:10px; top:1px; font-size:14px; color:var(--doux); }
+  .actions { display:flex; gap:14px; flex-wrap:wrap; }
+  .actions button { font-size:20px; padding:16px 26px; border-radius:14px; border:none; cursor:pointer; font-weight:700; min-height:64px; }
+  #rec { background:var(--rouge); color:white; } #rec.encours { animation:pulse 1s infinite; }
+  #ecouter { background:#3a302a; color:var(--texte); } #garder { background:var(--ok); color:#0d1f14; } #suivant { background:#3a302a; color:var(--texte); }
+  button:disabled { opacity:.35; cursor:not-allowed; }
+  @keyframes pulse { 50% { box-shadow:0 0 0 10px rgba(224,83,61,.25); } }
+  .statut { font-size:18px; min-height:26px; } .statut.alerte { color:#e2c044; }
+  textarea { width:100%; max-width:1100px; min-height:70px; background:var(--carte); color:var(--texte); border:1px solid #3a302a; border-radius:12px; padding:12px; font-size:17px; }
+  .raccourcis { color:var(--doux); font-size:14px; }
+</style>
+</head>
+<body>
+<div class="page">
+  <aside>
+    <div class="onglets"><button data-l="fr" class="actif">Français</button><button data-l="ybb">Yemba</button></div>
+    <h2>Prises</h2>
+    <div id="liste"></div>
+  </aside>
+  <main>
+    <div class="progression" id="progression"></div>
+    <div><span class="langue" id="langue"></span></div>
+    <h1 id="titre"></h1>
+    <div class="consigne" id="consigne"></div>
+    <div class="texte" id="texte"></div>
+    <div class="vumetre"><div id="niveau"></div><span id="db">micro</span></div>
+    <div class="actions">
+      <button id="rec">● Enregistrer</button>
+      <button id="ecouter" disabled>▶ Réécouter</button>
+      <button id="garder" disabled>✓ Garder et suivant</button>
+      <button id="suivant">Passer →</button>
+    </div>
+    <div class="statut" id="statut"></div>
+    <div id="zoneTranscription" hidden>
+      <div class="consigne">Transcription approximative de ce que tu as dit en yemba (facultatif, sert à la recherche) :</div>
+      <textarea id="transcription" placeholder="Écris ici, même approximativement…"></textarea>
+    </div>
+    <div class="raccourcis">Raccourcis : <b>Espace</b> = enregistrer / arrêter · <b>Entrée</b> = garder et suivant · <b>R</b> = réécouter</div>
+  </main>
+</div>
+<script>
+const NOMS_LANGUES = { fr: "Français", ybb: "Yemba" };
+let clips = [], etat = {}, transcriptions = {}, langue = "fr", index = 0;
+const lecteur = new Audio();
+function jouer(url) { if (!url) return; lecteur.pause(); lecteur.src = url; lecteur.currentTime = 0; lecteur.play(); }
+let flux, contexte, analyseur, enregistreur, morceaux = [], prise = null, urlPrise = null, debut = 0;
+
+const $ = (id) => document.getElementById(id);
+const liste = () => clips.filter((c) => c.langues.includes(langue));
+const nomCourant = () => `${liste()[index].id}-${langue}`;
+
+async function charger() {
+  const r = await (await fetch("/clips")).json();
+  clips = r.clips; etat = r.etat; transcriptions = r.transcriptions;
+  afficher();
+}
+
+function afficher() {
+  const l = liste(), c = l[index], fait = l.filter((x) => etat[`${x.id}-${langue}`]).length;
+  $("progression").textContent = `Prise ${index + 1} / ${l.length} · ${fait} enregistrée(s) en ${NOMS_LANGUES[langue]}`;
+  $("langue").textContent = NOMS_LANGUES[langue];
+  $("titre").textContent = c.titre;
+  $("texte").textContent = c.texte;
+  $("consigne").textContent = langue === "ybb"
+    ? "Dis ce message EN YEMBA, avec tes propres mots, comme à une maman de Dschang. Ne traduis pas mot à mot."
+    : "Lis naturellement, avec chaleur, sans te presser. Laisse une seconde de silence avant et après.";
+  $("zoneTranscription").hidden = langue !== "ybb";
+  $("transcription").value = transcriptions[nomCourant()] || "";
+  $("liste").innerHTML = "";
+  l.forEach((x, i) => {
+    const d = document.createElement("div");
+    d.className = "item" + (i === index ? " actif" : "");
+    d.innerHTML = `<span class="pastille ${etat[`${x.id}-${langue}`] ? "ok" : ""}"></span>${x.titre}`;
+    d.onclick = () => { index = i; reinitialiserPrise(); afficher(); };
+    $("liste").appendChild(d);
+  });
+  if (etat[nomCourant()] && !prise) { urlPrise = `/audio/${nomCourant()}?t=${Date.now()}`; $("ecouter").disabled = false; $("statut").textContent = "Déjà enregistrée. Tu peux réécouter ou refaire."; $("statut").className = "statut"; }
+}
+
+function reinitialiserPrise() { prise = null; urlPrise = null; $("ecouter").disabled = true; $("garder").disabled = true; $("statut").textContent = ""; }
+
+async function micro() {
+  if (flux) return;
+  flux = await navigator.mediaDevices.getUserMedia({ audio: { channelCount: 1, echoCancellation: false, autoGainControl: false, noiseSuppression: false } });
+  contexte = new AudioContext();
+  analyseur = contexte.createAnalyser(); analyseur.fftSize = 2048;
+  contexte.createMediaStreamSource(flux).connect(analyseur);
+  const buf = new Float32Array(analyseur.fftSize);
+  (function boucle() {
+    analyseur.getFloatTimeDomainData(buf);
+    let s = 0; for (const v of buf) s += v * v;
+    const db = 20 * Math.log10(Math.sqrt(s / buf.length) + 1e-9);
+    $("niveau").style.width = Math.max(0, Math.min(100, (db + 60) * 1.8)) + "%";
+    $("db").textContent = db > -3 ? "TROP FORT — éloigne-toi" : db < -50 ? "silence" : `${db.toFixed(0)} dB`;
+    requestAnimationFrame(boucle);
+  })();
+}
+
+async function basculerEnregistrement() {
+  await micro();
+  if (enregistreur && enregistreur.state === "recording") { enregistreur.stop(); return; }
+  lecteur.pause(); reinitialiserPrise(); morceaux = [];
+  enregistreur = new MediaRecorder(flux, { mimeType: "audio/webm;codecs=opus", audioBitsPerSecond: 128000 });
+  enregistreur.ondataavailable = (e) => morceaux.push(e.data);
+  enregistreur.onstop = () => {
+    prise = new Blob(morceaux, { type: "audio/webm" });
+    urlPrise = URL.createObjectURL(prise);
+    const duree = (Date.now() - debut) / 1000;
+    $("rec").classList.remove("encours"); $("rec").textContent = "● Refaire";
+    $("ecouter").disabled = false; $("garder").disabled = false;
+    $("statut").className = "statut" + (duree < 2 ? " alerte" : "");
+    $("statut").textContent = duree < 2 ? "Prise très courte — vérifie." : `Prise de ${duree.toFixed(1)} s. Réécoute, puis garde ou refais.`;
+    jouer(urlPrise);
+  };
+  enregistreur.start(); debut = Date.now();
+  $("rec").classList.add("encours"); $("rec").textContent = "■ Arrêter";
+  $("statut").className = "statut"; $("statut").textContent = "Enregistrement en cours…";
+}
+
+async function garder() {
+  if (!prise) return;
+  const nom = nomCourant();
+  const r = await fetch(`/enregistrer/${nom}`, { method: "POST", body: prise });
+  if (!r.ok) { $("statut").textContent = "Échec de l'enregistrement : " + (await r.text()); return; }
+  if (langue === "ybb" && $("transcription").value.trim()) {
+    await fetch(`/transcription/${nom}`, { method: "POST", body: $("transcription").value.trim() });
+    transcriptions[nom] = $("transcription").value.trim();
+  }
+  etat[nom] = true; suivant();
+}
+
+function suivant() { reinitialiserPrise(); $("rec").textContent = "● Enregistrer"; if (index < liste().length - 1) index++; afficher(); }
+
+$("rec").onclick = basculerEnregistrement;
+$("ecouter").onclick = () => jouer(urlPrise);
+$("garder").onclick = garder;
+$("suivant").onclick = suivant;
+document.querySelectorAll(".onglets button").forEach((b) => b.onclick = () => {
+  document.querySelectorAll(".onglets button").forEach((x) => x.classList.remove("actif"));
+  b.classList.add("actif"); langue = b.dataset.l; index = 0; reinitialiserPrise(); afficher();
+});
+document.addEventListener("keydown", (e) => {
+  if (e.target.tagName === "TEXTAREA") return;
+  if (e.code === "Space") { e.preventDefault(); basculerEnregistrement(); }
+  if (e.code === "Enter") { e.preventDefault(); garder(); }
+  if (e.key === "r" || e.key === "R") { jouer(urlPrise); }
+});
+charger();
+</script>
+</body>
+</html>

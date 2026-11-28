@@ -78,6 +78,48 @@ export const SequenceSchema = z
   .strict();
 export type Sequence = z.infer<typeof SequenceSchema>;
 
+/**
+ * End-of-session evaluation question as printed in the guide. `reponsesAttendues`
+ * is filled only when the guide itself gives the expected answers — never inferred.
+ */
+export const QuestionEvaluationSchema = z
+  .object({
+    question: TexteOfficielSchema,
+    reponsesAttendues: z.array(TexteOfficielSchema).optional(),
+  })
+  .strict();
+export type QuestionEvaluation = z.infer<typeof QuestionEvaluationSchema>;
+
+/**
+ * A question a parent asks, and the answer as close as possible to the guide's
+ * own wording. These are the scripts native speakers record for the voice line:
+ * the answer is retrieved and played back, never generated.
+ * Identifier: `m08-r01-frapper` (module 4 part 2 uses `m04b-`).
+ */
+export const FicheParentSchema = z
+  .object({
+    id: z.string().regex(/^m\d{2}b?-r\d{2}-[a-z0-9-]+$/, {
+      message: 'Format attendu : m08-r01-nom-court',
+    }),
+    question: TexteOfficielSchema,
+    reponse: TexteOfficielSchema,
+    /** Guide pages (PDF numbering) the answer is drawn from. */
+    sourcePages: z.array(z.number().int().positive()).min(1),
+    /** Sequence of the module the answer comes from. */
+    sequenceOrdre: z.number().int().positive(),
+  })
+  .strict();
+export type FicheParent = z.infer<typeof FicheParentSchema>;
+
+/** Page range of the module in the guide PDF (PDF page numbering). */
+export const PagesGuideSchema = z
+  .object({
+    debut: z.number().int().positive(),
+    fin: z.number().int().positive(),
+  })
+  .strict();
+export type PagesGuide = z.infer<typeof PagesGuideSchema>;
+
 export const ModuleSchema = z
   .object({
     /** Module number in the national curriculum. Module 4b is carried as 4.5. */
@@ -100,6 +142,19 @@ export const ModuleSchema = z
     devoirMaison: TexteOfficielSchema,
     messagesCles: z.array(TexteOfficielSchema).default([]),
     sequences: z.array(SequenceSchema).min(1),
+    /** Where the module sits in the guide PDF. */
+    pages: PagesGuideSchema.optional(),
+    /** Materials listed by the guide for the session. */
+    materiel: z.array(TexteOfficielSchema).optional(),
+    /** End-of-session evaluation questions printed in the guide. */
+    questionsEvaluation: z.array(QuestionEvaluationSchema).optional(),
+    /** Parent questions answered in the guide's words, for the voice line. */
+    fichesParent: z.array(FicheParentSchema).optional(),
+    /**
+     * Extraction notes: gaps and inconsistencies of the guide for this module,
+     * to be settled by the MINPROFF. Never shown to a parent.
+     */
+    notes: z.string().optional(),
   })
   .strict()
   .superRefine((module, ctx) => {
@@ -113,8 +168,43 @@ export const ModuleSchema = z
         message: `Les ordres de sequence doivent etre contigus a partir de 1 (recu : ${ordres.join(', ')}).`,
       });
     }
+    const prefixe = prefixeModule(module.numero);
+    const fiches = module.fichesParent ?? [];
+    fiches.forEach((fiche, index) => {
+      if (!fiche.id.startsWith(`${prefixe}-r`)) {
+        ctx.addIssue({
+          code: z.ZodIssueCode.custom,
+          path: ['fichesParent', index, 'id'],
+          message: `L'identifiant ${fiche.id} doit commencer par ${prefixe}-r.`,
+        });
+      }
+      if (!ordres.includes(fiche.sequenceOrdre)) {
+        ctx.addIssue({
+          code: z.ZodIssueCode.custom,
+          path: ['fichesParent', index, 'sequenceOrdre'],
+          message: `La sequence ${fiche.sequenceOrdre} n'existe pas dans le module.`,
+        });
+      }
+    });
+    if (new Set(fiches.map((fiche) => fiche.id)).size !== fiches.length) {
+      ctx.addIssue({
+        code: z.ZodIssueCode.custom,
+        path: ['fichesParent'],
+        message: 'Identifiants de fiches parent en double.',
+      });
+    }
   });
 export type Module = z.infer<typeof ModuleSchema>;
+
+/**
+ * Identifier prefix of a module: `m08` for module 8, `m00` for the introductory
+ * session, `m04b` for the second part of module 4 (carried as 4.5).
+ */
+export function prefixeModule(numero: number): string {
+  const entier = Math.floor(numero);
+  const suffixe = numero === entier ? '' : 'b';
+  return `m${String(entier).padStart(2, '0')}${suffixe}`;
+}
 
 /** Placeholder helper used by packages/contenu when the official text is missing. */
 export function aTranscrire(consigne: string): string {

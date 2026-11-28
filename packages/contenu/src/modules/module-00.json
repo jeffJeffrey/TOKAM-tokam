@@ -1,0 +1,202 @@
+{
+  "numero": 0,
+  "titre": "Session introductive au programme de parentalité positive",
+  "objectifs": [
+    "Objectif général : prendre contact avec la communauté et présenter le programme de parentalité positive.",
+    "Amener les parents à se connaître et à connaître les facilitateurs.",
+    "Présenter le programme de parentalité positive aux parents.",
+    "Discuter des attentes du programme et amener les parents à s'inscrire aux séances de formation.",
+    "Établir avec les participants des règles à respecter pendant les séances de formation.",
+    "Faire comprendre aux participants les fondements des pratiques parentales positives."
+  ],
+  "dureeTotaleMinutes": 120,
+  "slogan": null,
+  "devoirMaison": "Rencontrez-vous avec votre groupe de soutien parental. Passez du temps avec vos enfants et appréciez le temps passé avec eux : sentez la joie et le bonheur de passer du temps avec vos enfants.",
+  "messagesCles": [],
+  "sequences": [
+    {
+      "ordre": 1,
+      "titre": "Accueil et installation des participants — mot de bienvenue et présentation de l'agenda",
+      "type": "accueil",
+      "dureeMinutes": 10,
+      "responsable": "animateur",
+      "scriptAnimation": "Souhaitez la bienvenue aux parents. Soyez souriants et positifs. Félicitez-les pour être venus. Ce n'est pas toujours facile pour eux de se libérer de leurs multiples activités.\n\nIl faut reconnaître que la parentalité n'est pas seulement un travail difficile, mais le travail le plus important de la vie. Nous pouvons apprendre ensemble de nos expériences, des traditions et de la science (neurologie, psychologie).\n\nRemarque : il est important de reconnaître que chaque participant a beaucoup de connaissances qui peuvent profiter au groupe. En tant que parents, ils connaissent leur enfant mieux que quiconque.\n\nPrésentez-vous et partagez vos expériences comme formateurs ou parents (si vous n'êtes pas parents, mettez en avant vos expériences en tant que frères/sœurs, oncles/tantes ; ne pas être parent soi-même n'est pas un handicap pour être facilitateur). Expliquez pourquoi vous aimez le sujet de la parentalité. « Les sessions qui suivront vont changer nos vies, elles vont nous aider à devenir des parents supers ! »",
+      "segmentsAudio": [
+        "m00-s01-accueil-fr",
+        "m00-s01-accueil-pcm",
+        "m00-s01-accueil-ybb"
+      ]
+    },
+    {
+      "ordre": 2,
+      "titre": "Séquence 1 : Présentation des parents et de leurs attentes",
+      "type": "brainstorming",
+      "dureeMinutes": 15,
+      "responsable": "animateur",
+      "scriptAnimation": "• Demandez aux parents de se présenter, de parler de leurs enfants et de partager avec le groupe leurs espoirs pour leurs enfants et leurs attentes pour le programme. Les facilitateurs doivent écrire les espoirs et attentes des parents ; idéalement le faire sur un tableau ou flipchart, de sorte que vous avez écrit ESPOIRS pour leurs enfants et ATTENTES sur deux flipcharts.\n\nDans tous les cas, prendre note des espoirs et attentes des parents car on y reviendra lors de la dernière session.\n\n• Informez les parents et dites-leur que vous garderez les flipcharts avec les espoirs et les attentes et que vous les ramènerez le dernier jour du programme afin qu'ils puissent revoir leurs premières idées au sujet du programme.",
+      "segmentsAudio": [
+        "m00-s02-attentes-fr",
+        "m00-s02-attentes-pcm",
+        "m00-s02-attentes-ybb"
+      ]
+    },
+    {
+      "ordre": 3,
+      "titre": "Brise-glace : animation communautaire (danse, chant et encouragement)",
+      "type": "brise_glace",
+      "dureeMinutes": 5,
+      "responsable": "les_deux",
+      "scriptAnimation": "Animation communautaire : danse, chant et encouragement.",
+      "segmentsAudio": [
+        "m00-s03-brise-glace-fr",
+        "m00-s03-brise-glace-pcm",
+        "m00-s03-brise-glace-ybb"
+      ],
+      "notes": "Le guide ne détaille pas l'animation."
+    },
+    {
+      "ordre": 4,
+      "titre": "Séquence 2 : Présentation du programme de parentalité positive",
+      "type": "expose",
+      "dureeMinutes": 15,
+      "responsable": "animateur",
+      "scriptAnimation": "Maintenant que les participants vous connaissent et se connaissent mieux entre eux, nous allons présenter le programme et ses objectifs ainsi que la méthodologie qui sera utilisée.\n\nCE QUE NOUS ALLONS FAIRE ?\n\nExpliquez l'objectif des sessions de formation et parcourez les sessions du programme avec les parents.\n\nDites par exemple :\n\n• Nous sommes ici pour apprendre les uns des autres. Nous allons partager combien il est difficile d'élever des enfants, mais aussi pour nous améliorer et apprendre des techniques pour mieux communiquer avec nos enfants, afin de les rendre meilleurs, plus heureux et même plus intelligents et sociables.\n\nNous voulons des enfants qui respectent leurs parents et leurs traditions, qui sont plus forts, plus intelligents et deviennent de bons citoyens. Nous voulons que nos enfants soient heureux et en bonne santé.\n\n• Nous allons apprendre des éléments de la science sur le développement des enfants et notamment celui de leur cerveau. Certaines données nous aideront à comprendre pourquoi les enfants agissent comme ils le font (ce que nous appelons psychologie de l'enfant), ce qui nous permettra de mieux les comprendre et aussi nous comprendre nous-mêmes. Des éléments de neurologie, de psychologie, de sociologie… font partie de cette formation.\n\n• Nous allons étudier ensemble ce qui est important pour les jeunes enfants en termes de nutrition, santé, hygiène et protection. Nous allons aussi discuter ensemble sur ce qui est important pour les adolescents, comment aborder les questions sensibles comme la sexualité, le choix des amis ou les comportements à risque.\n\n• Nous allons apprendre les techniques qui nous donnent des outils et des choix dans notre vie avec nos enfants : les techniques de communication et les techniques disciplinaires positives qui aident les enfants à apprendre à bien se comporter et respecter leurs parents.\n\n• Passer du temps avec les enfants est essentiel comme agir de manière cohérente/consistante dans l'éducation des enfants. Nous allons vous demander de passer du temps avec vos enfants, leur témoigner de l'amour et de pratiquer les techniques que nous allons apprendre ici.\n\nCOMMENT ALLONS-NOUS LE FAIRE ?\n\nExposez la méthodologie qui sera utilisée pour que les parents sachent à quoi s'attendre. Expliquez le déroulement des sessions : quand les rencontres auront lieu, pendant combien de temps, etc… (normalement cela doit être discuté avec les bénéficiaires avant la première séance pour fixer un jour, une heure et un lieu de rencontre convenables pour la majorité).\n\nDites par exemple :\n\n- Il est obligatoire d'assister à toutes les sessions pour obtenir un certificat de participation. Si vous manquez une session, il faut la rattraper à travers l'appui des facilitateurs ou des membres de votre Groupe de Soutien Parental qui peuvent venir vous expliquer ce qui a été dit dans la session manquée.\n\n• Nous vous encourageons à venir avec vos partenaires (mari ou épouse).\n\nAttention ! Pour certains projets, il ne sera pas toujours possible d'inviter l'époux/se car nous devons garder la taille de groupe à 20 participants au maximum. Dans tous les cas, il faut encourager le parent participant à faire la restitution dans le foyer pour assurer une consistance et cohérence dans les pratiques parentales à la maison.\n\nEt bien insister que le module de formation sur la parentalité positive n'est pas seulement pour les mamans, mais aussi pour les papas (aujourd'hui on parle de plus en plus de masculinité positive) qui sont encouragés à venir pour représenter le foyer.\n\n• On va apprendre les uns des autres, de nos expériences et on va aussi apprendre de nouvelles techniques parentales basées sur la science.\n\n• Vous allez former des Groupes de Soutien Parental pour vous entraider.\n\n• Nous allons apprendre à travers des discussions en grands groupes, en groupes restreints ou par pairs, à travers des jeux, des jeux de rôle, etc... Nous allons pratiquer ce qui sera conseillé et nous allons beaucoup nous amuser.\n\n• Il y aura des devoirs à faire à la maison à la fin de chaque session, qui seront présentés au début de chaque nouvelle session.\n\n• Nous vous donnerons des dépliants à chaque session afin que vous vous souveniez des messages clés.\n\nCeux-ci vous aideront à restituer ces messages à la maison et à les pratiquer.\n\n• La dernière session sera une session spéciale, d'engagement vers un changement de pratique parentale et sera ouverte aux conjoints, aux enfants et à la communauté.\n\nRemarque : Chaque session est basée sur le dialogue et l'écoute, il ne faut pas hésiter à poser des questions, soulever des préoccupations, partager des expériences. Tout ce que vous dites est important, et il est nécessaire que les parents se respectent mutuellement.\n\nCONFIDENTIALITÉ ET RESPECT SONT OBLIGATOIRES.\n\nDemandez aux parents : Vous avez des questions ?\n\nPrenez le temps de répondre aux questions des parents avant de passer à la séquence suivante.",
+      "segmentsAudio": [
+        "m00-s04-programme-fr",
+        "m00-s04-programme-pcm",
+        "m00-s04-programme-ybb"
+      ]
+    },
+    {
+      "ordre": 5,
+      "titre": "Séquence 3 : Mettre en place des règles de fonctionnement du groupe",
+      "type": "travaux_groupe",
+      "dureeMinutes": 10,
+      "responsable": "les_deux",
+      "scriptAnimation": "Les règles de fonctionnement (règles minimales) : n'utilisez pas beaucoup de temps à ce sujet, mais gardez le flip chart avec ces règles pour guider tous les participants pendant tout le module. Vous pourrez définir ces règles de façon participative :\n\n• ponctualité et participation (un certificat sera remis à la fin que si vous avez assisté à toutes les séances)\n\n• nous respectons et prêtons attention à tous les membres\n\n• téléphone sous vibreur, etc...",
+      "segmentsAudio": [
+        "m00-s05-regles-groupe-fr",
+        "m00-s05-regles-groupe-pcm",
+        "m00-s05-regles-groupe-ybb"
+      ]
+    },
+    {
+      "ordre": 6,
+      "titre": "Séquence 4 : Former des groupes de soutien parental",
+      "type": "travaux_groupe",
+      "dureeMinutes": 15,
+      "responsable": "les_deux",
+      "scriptAnimation": "Nous voulons que vous formiez des Groupes de Parents (Groupes de Soutien Parental) de cinq (05) parents environ chacun, pour que dans chaque communauté vous ayez des personnes ressources, pour vous appuyer entre pairs et pour former les autres parents afin que ces sessions d'éducation parentale puissent bénéficier aux parents qui ne peuvent pas participer au groupe. Ainsi, vous pourrez :\n\n- vous aidez mutuellement au-delà des séances ;\n\n- échanger des idées et des sentiments avec d'autres parents, vos pairs ;\n\n- vous encourager les uns les autres afin de pratiquer les techniques parentales que vous avez apprises ;\n\n- sensibiliser d'autres parents, etc.\n\nDonnez aux parents quelques minutes pour se constituer en groupes selon les affinités, proximité géographique, etc…",
+      "segmentsAudio": [
+        "m00-s06-groupes-soutien-fr",
+        "m00-s06-groupes-soutien-pcm",
+        "m00-s06-groupes-soutien-ybb"
+      ]
+    },
+    {
+      "ordre": 7,
+      "titre": "Séquence 5 : Pratiques parentales positives",
+      "type": "conte",
+      "dureeMinutes": 45,
+      "responsable": "les_deux",
+      "scriptAnimation": "« Quand j'étais enfant… »\n\nCommencez par une discussion ouverte et demandez aux parents ce qu'ils considèrent comme une bonne pratique parentale. Faites valoir qu'en tant que parents (ou tuteurs) nous sommes fortement influencés par les expériences de notre propre enfance.\n\nUtilisez le flip chart et écrivez :\n\nPRATIQUES PARENTALES POSITIVES\n\nDemandez aux parents de se rappeler quand ils étaient enfants les expériences qu'ils ont vécu et qui ont été enrichissantes et positives pour eux (vous pouvez leur demander de fermer les yeux deux minutes pour y réfléchir). Demandez aux parents de parler de leurs expériences quand ils étaient petits. Quelles étaient les bonnes pratiques parentales de leurs parents dont ils se souviennent (nous allons essayer de rester positif, ce n'est que le début) ? Pour augmenter la liste les facilitateurs peuvent les aider en disant :\n\n«Je me souviens quand j'étais enfant…;\n\nUn bon souvenir que j'ai de mon enfance...\n\nLe sentiment que j'ai eu à l'époque était alors...\n\net le sentiment que le souvenir de cette belle expérience me provoque est… »\n\n« Quand j'étais enfant je me souviens que mon père me prenait dans ses bras pour me conduire au lit et me racontait une histoire pour m'endormir. Je me souviens du son de sa voix, de sa respiration et de comment il me donnait un bisou pour me dire bonne nuit. Ça me fait sourire encore et me donne beaucoup de paix et un peu de nostalgie… »\n\nQuels souvenirs je veux que mes enfants aient de moi dans l'avenir ?\n\nMaintenant, demandez aux parents de former des petits groupes (3 ou 4 personnes). Demandez-leur de répondre à une question simple : Quels souvenirs voulez-vous que vos enfants aient de vous dans l'avenir ?\n\nDonnez-leur quelques minutes pour compléter la phrase : « Un bon souvenir que je veux que mes enfants aient de moi est ... »\n\nDemandez à des volontaires de partager leurs phrases. Pour gagner du temps, ne demandez qu'à un volontaire pour chaque groupe. Ces réflexions doivent vous permettre de parler du rôle parental positif.\n\nDites par exemple:\n\nLes pratiques parentales positives sont une philosophie de vie. Elles nous apprennent comment être une bonne personne, un bon parent, un bon citoyen, un ami bien-aimé. Au contraire, la négligence, la violence et l'abus sont des obstacles à la croissance et au développement des enfants. Nous devons réfléchir et faire un effort pour devenir les meilleurs parents.\n\nPour illustrer l'idée des bonnes pratiques parentales, les facilitateurs peuvent raconter l'histoire de deux lions :\n\nUn vieil homme sage est en train d'enseigner à son petit-fils les leçons basiques de la vie et la philosophie de la vie. Le grand-père dit à son petit-fils :\n\n«Un combat se passe à l'intérieur de moi. C'est un combat terrible et il est entre deux lions. L'un des lions est le mal, la colère, la violence, la jalousie, la tristesse, le regret, l'avidité, l'arrogance, l'apitoiement sur soi, la culpabilité, la négligence, l'égoïsme, le ressentiment, l'infériorité, l'agressivité, les mensonges, la fausse fierté, la supériorité et l'ego.\n\nL'autre lion est bon - il est la joie, la paix, l'amour, l'espoir, l'attention, la sérénité, la tendresse, l'humilité, l'empathie, le respect, le pardon, la famille, le bonheur, la douceur, le respect, l'amitié, la croissance, la sécurité, la dignité, la positivité, le sourire, la bonté, la bienveillance, la compréhension et l'écoute, la générosité, la vérité, la compassion et la foi. Mais mon petit-fils, le même combat se passe à l'intérieur de ton cœur où il y a deux lions qui luttent un combat mortel».\n\nLe petit-fils réfléchit pendant une minute puis demanda à son grandpère avec beaucoup de soucis:« Quel lion va gagner dans mon cœur ?» » .\n\nLe vieux sage répondit simplement :\n\n« C'est à toi de décider. Celui que tu nourriras, il gagnera certainement, mais, moi je t'aiderai à nourrir le bon lion ».\n\nVous pouvez réfléchir sur l'histoire et causer un peu sur ces deux modèles de personnes, deux modèles de parents.",
+      "segmentsAudio": [
+        "m00-s07-pratiques-positives-fr",
+        "m00-s07-pratiques-positives-pcm",
+        "m00-s07-pratiques-positives-ybb"
+      ]
+    },
+    {
+      "ordre": 8,
+      "titre": "Évaluation de la session",
+      "type": "evaluation_session",
+      "dureeMinutes": 5,
+      "responsable": "les_deux",
+      "scriptAnimation": "L'évaluation se fait dans le cadre d'une petite discussion de fin de session avec le groupe autour de 4 questions :\n\n1. Qu'est-ce que j'ai aimé le plus durant la session ?\n\n2. Quelle question j'aurais aimé poser mais je n'ai pas eu le temps ou l'opportunité ?\n\n3. Qu'ai-je appris aujourd'hui ?\n\n4. Tout autre commentaire ou suggestion ?",
+      "segmentsAudio": [
+        "m00-s08-evaluation-fr",
+        "m00-s08-evaluation-pcm",
+        "m00-s08-evaluation-ybb"
+      ]
+    },
+    {
+      "ordre": 9,
+      "titre": "Devoirs à domicile",
+      "type": "devoir",
+      "dureeMinutes": null,
+      "responsable": "animateur",
+      "scriptAnimation": "Cette semaine vous avez deux devoirs :\n\n1. Rencontrez-vous avec votre groupe de soutien parental.\n\n2. Vous allez passer du temps avec vos enfants et vous allez apprécier le temps passé avec eux. Vous allez sentir la joie et le bonheur de passer du temps avec vos enfants.\n\nRemerciez les parents et félicitez-les d'être venus et de s'être engagés pour le programme de parentalité positive. Demandez à chaque participant de féliciter au moins une personne.\n\nConcluez la session par un chant ou une danse et donnez rendez-vous aux parents au jour et à l'heure indiqués.\n\nN'oubliez pas de faire signer la liste de présence et le contrôle de fidélité du module.",
+      "segmentsAudio": [
+        "m00-s09-devoir-fr",
+        "m00-s09-devoir-pcm",
+        "m00-s09-devoir-ybb"
+      ],
+      "notes": "Devoir présent dans le corps (p. 15) mais absent du tableau du déroulement séquentiel (p. 9) : pas de durée."
+    }
+  ],
+  "pages": {
+    "debut": 8,
+    "fin": 15
+  },
+  "materiel": [
+    "Flipchart",
+    "Markers",
+    "Affiches / cartes"
+  ],
+  "questionsEvaluation": [
+    {
+      "question": "Qu'est-ce que j'ai aimé le plus durant la session ?"
+    },
+    {
+      "question": "Quelle question j'aurais aimé poser mais je n'ai pas eu le temps ou l'opportunité ?"
+    },
+    {
+      "question": "Qu'ai-je appris aujourd'hui ?"
+    },
+    {
+      "question": "Tout autre commentaire ou suggestion ?"
+    }
+  ],
+  "fichesParent": [
+    {
+      "id": "m00-r01-programme",
+      "question": "C'est quoi le programme de parentalité positive ?",
+      "reponse": "Nous sommes ici pour apprendre les uns des autres. Nous allons apprendre ce que la science dit du développement des enfants et de leur cerveau, ce qui est important pour les jeunes enfants en nutrition, santé, hygiène et protection, et comment parler avec les adolescents. Nous allons apprendre des techniques de communication et de discipline positive, à travers des discussions, des jeux et des jeux de rôle.",
+      "sourcePages": [
+        11,
+        12
+      ],
+      "sequenceOrdre": 4
+    },
+    {
+      "id": "m00-r02-papas",
+      "question": "Est-ce que ce programme est seulement pour les mamans ?",
+      "reponse": "Non. Le programme n'est pas seulement pour les mamans, mais aussi pour les papas, qui sont encouragés à venir représenter le foyer. Venez avec votre partenaire si c'est possible. Sinon, partagez à la maison ce que vous avez appris, pour que toute la famille pratique les mêmes choses.",
+      "sourcePages": [
+        12
+      ],
+      "sequenceOrdre": 4
+    },
+    {
+      "id": "m00-r03-groupe-soutien",
+      "question": "À quoi sert le groupe de soutien parental ?",
+      "reponse": "Le groupe de soutien réunit environ cinq parents. Il permet de s'aider mutuellement au-delà des séances, d'échanger des idées et des sentiments avec d'autres parents, de s'encourager à pratiquer les techniques apprises, et de sensibiliser d'autres parents. Si vous manquez une session, les membres de votre groupe peuvent vous expliquer ce qui a été dit.",
+      "sourcePages": [
+        12,
+        13
+      ],
+      "sequenceOrdre": 6
+    },
+    {
+      "id": "m00-r04-deux-lions",
+      "question": "Qu'est-ce qu'un bon parent ?",
+      "reponse": "Un grand-père dit à son petit-fils : « Deux lions se battent en moi. L'un est la colère, la violence, la jalousie. L'autre est la joie, la paix, l'amour, le respect, la tendresse. » L'enfant demande : « Quel lion va gagner ? » Le vieux sage répond : « Celui que tu nourriras. » Les pratiques parentales positives nous apprennent à nourrir le bon lion ; la négligence et la violence sont des obstacles à la croissance des enfants.",
+      "sourcePages": [
+        14,
+        15
+      ],
+      "sequenceOrdre": 7
+    }
+  ],
+  "notes": "Session introductive (numéro 0), placée avant le module 1. 120 min au tableau (p. 9). Le devoir à domicile est dans le corps mais pas au tableau. Pas de message clé."
+}

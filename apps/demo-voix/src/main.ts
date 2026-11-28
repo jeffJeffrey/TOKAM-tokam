@@ -1,207 +1,185 @@
-import {
-  detecterAlerte,
-  repondre,
-  type EntreeIndex,
-  type Langue,
-  type Resultat,
-} from '@tokam/core';
-
 /**
- * TOKAM demo-voix — the audio retrieval engine, in one page.
+ * TOKAM Voix — entry point.
  *
- * A question comes in, the engine ranks the human recordings of the corpus and
- * returns the closest one with its module, its sequence and its score. Nothing
- * here composes an answer: there is no text generation and no speech synthesis
- * in this file, and there is no server call either — the index ships with the
- * page, so the demo works on a stand with no connection.
+ * Three ways in (phone line, open question, voice note), one engine, one rule:
+ * the system never speaks for itself. It finds a human recording, validated
+ * content from the MINPROFF guide, or hands over to a person.
  */
+import { NOMS_LANGUES, chargerIndex, etatDuCorpus } from './donnees.js';
+import { configurerEvenements, evenementsActifs } from './evenements.js';
+import { changerLangueUi, langueUi, t, traduirePage, type LangueUi } from './i18n.js';
+import { chargerModele, etatModele, surEtatModele } from './modeles/client.js';
+import { appeler, appuyer, initialiserAppel, ligneActive, raccrocher, retraduireAppel } from './ui/appel.js';
+import { rendreCapot } from './ui/capot.js';
+import { ICONES, poserIcones } from './ui/icones.js';
+import { initialiserNote, retraduireNote } from './ui/note.js';
+import { initialiserQuestion, poser, retraduireQuestion } from './ui/question.js';
 
-const LIBELLES_LANGUE: Record<Langue, string> = {
-  fr: 'Francais',
-  en: 'English',
-  pcm: 'Pidgin camerounais',
-  ybb: 'Yemba',
-};
+const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
+const SCENES = ['appel', 'question', 'note'] as const;
+type Scene = (typeof SCENES)[number];
+let scene: Scene = 'appel';
 
-/** Questions a parent actually asks, for facilitators who cannot type fast. */
-const QUESTIONS_TYPES = [
-  "Est-ce que je peux frapper mon enfant quand il desobeit ?",
-  "Mon enfant pleure tout le temps, que faire ?",
-  "Comment feliciter mon enfant ?",
-  "Quelles regles mettre en place a la maison ?",
-  "Que dit la science sur la discipline ?",
-  "Mon voisin veut vendre sa moto, quel prix ?",
-  "Mon mari me bat tous les soirs",
-];
-
-let index: EntreeIndex[] = [];
-let langueChoisie: Langue = 'fr';
-
-function $(selecteur: string): HTMLElement {
-  const element = document.querySelector<HTMLElement>(selecteur);
-  if (element === null) throw new Error(`Element introuvable : ${selecteur}`);
-  return element;
-}
-
-function champTexte(selecteur: string): HTMLInputElement {
-  const element = $(selecteur);
-  if (!(element instanceof HTMLInputElement)) {
-    throw new Error(`${selecteur} n est pas un champ texte`);
+function lireStockage(cle: string): string | null {
+  try {
+    return localStorage.getItem(cle);
+  } catch {
+    return null;
   }
-  return element;
 }
-
-function listeDeroulante(selecteur: string): HTMLSelectElement {
-  const element = $(selecteur);
-  if (!(element instanceof HTMLSelectElement)) {
-    throw new Error(`${selecteur} n est pas une liste deroulante`);
+function ecrireStockage(cle: string, valeur: string): void {
+  try {
+    localStorage.setItem(cle, valeur);
+  } catch {
+    /* per-viewer convenience only */
   }
-  return element;
 }
 
-function echapper(texte: string): string {
-  const div = document.createElement('div');
-  div.textContent = texte;
-  return div.innerHTML;
+function rendreCorpus(): void {
+  const { langues, consentement } = etatDuCorpus();
+  $('corpus').innerHTML =
+    `<span class="corpus-titre">${t('corpus.titre')}</span>` +
+    langues
+      .map(({ langue, enregistres, attendus }) =>
+        enregistres === 0
+          ? `<span class="puce-corpus bientot">${NOMS_LANGUES[langue][langueUi()]} · ${t('corpus.bientot')}</span>`
+          : `<span class="puce-corpus">${NOMS_LANGUES[langue][langueUi()]} <b>${enregistres}/${attendus}</b><span class="jauge"><i style="width:${(100 * enregistres) / attendus}%"></i></span></span>`,
+      )
+      .join('') +
+    (consentement ? `<span class="puce-corpus ok">${ICONES.valide}${t('corpus.consentement')}</span>` : '');
 }
 
-function gabaritResultat(resultat: Resultat, principal: boolean): string {
-  const { entree, score, motsRetenus } = resultat;
-  const pourcentage = Math.round(score * 100);
-  const extrait =
-    entree.texte.length > 400 ? `${entree.texte.slice(0, 400)}…` : entree.texte;
-
-  const audio =
-    entree.cheminAudio === null
-      ? `<p class="manquant">Enregistrement pas encore au corpus. Le segment est
-           identifie, la voix reste a enregistrer aupres d'un locuteur natif.</p>`
-      : `<audio controls src="${echapper(entree.cheminAudio)}"></audio>`;
-
-  return `
-    <article class="resultat ${principal ? 'principal' : 'secondaire'}">
-      <header>
-        <span class="segment">${echapper(entree.id)}</span>
-        <span class="score">${pourcentage} %</span>
-      </header>
-      <h3>${echapper(entree.sequenceTitre)}</h3>
-      <p class="origine">
-        Module ${entree.moduleNumero} — ${echapper(entree.moduleTitre)},
-        sequence ${entree.sequenceOrdre} · ${LIBELLES_LANGUE[entree.langue]}
-      </p>
-      ${principal ? audio : ''}
-      ${principal ? `<blockquote>${echapper(extrait)}</blockquote>` : ''}
-      ${
-        principal && motsRetenus.length > 0
-          ? `<p class="mots">Mots retenus : ${motsRetenus.map(echapper).join(', ')}</p>`
-          : ''
-      }
-    </article>`;
+function chargerModelesDuTexte(): void {
+  const economie = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData === true;
+  if (!economie && etatModele('embeddings').etat === 'absent') void chargerModele('embeddings').catch(() => {});
 }
 
-function afficher(question: string): void {
-  const zone = $('#reponse');
-
-  // Alert detection runs first and short-circuits retrieval: a disclosure of
-  // harm must never be met with a recording about discipline techniques.
-  const alerte = detecterAlerte(question);
-  if (alerte !== null) {
-    zone.innerHTML = `
-      <article class="resultat alerte">
-        <h3>Mise en relation avec une personne</h3>
-        <p>${echapper(alerte.message)}</p>
-        <p class="contact">Travailleur social de garde —
-           <strong>TODO_CONTACT_MINPROFF</strong> (numero a obtenir aupres de la
-           delegation regionale).</p>
-        <p class="mots">Motif : ${echapper(alerte.categorie.replace(/_/g, ' '))}
-           · termes releves : ${alerte.termesDeclencheurs.map(echapper).join(', ')}</p>
-      </article>`;
-    return;
+function montrer(nouvelle: Scene, focus = false): void {
+  scene = nouvelle;
+  for (const s of SCENES) {
+    const onglet = $(`onglet-${s}`);
+    onglet.setAttribute('aria-selected', String(s === nouvelle));
+    onglet.tabIndex = s === nouvelle ? 0 : -1;
+    $(`scene-${s}`).hidden = s !== nouvelle;
   }
-
-  const reponse = repondre(question, index, { langue: langueChoisie });
-
-  if (reponse.jeNeSaisPas) {
-    // Out of the guide's scope, the system does not guess. This is the safety
-    // property the whole design exists to guarantee.
-    zone.innerHTML = `
-      <article class="resultat inconnu">
-        <h3>Je ne sais pas repondre a cette question.</h3>
-        <p>Cette question sort du guide du programme de parentalite positive.
-           Je ne devine pas : je vous mets en relation avec un travailleur social.</p>
-        <p class="contact">Contact humain — <strong>TODO_CONTACT_MINPROFF</strong>
-           (numero du travailleur social de garde, a obtenir aupres de la
-           delegation regionale).</p>
-      </article>`;
-    return;
-  }
-
-  const meilleur = reponse.meilleur;
-  if (meilleur === null) return;
-
-  zone.innerHTML =
-    gabaritResultat(meilleur, true) +
-    (reponse.autres.length > 0
-      ? `<h4 class="titre-autres">Autres segments proches</h4>${reponse.autres
-          .map((resultat) => gabaritResultat(resultat, false))
-          .join('')}`
-      : '');
+  if (focus) $(`onglet-${nouvelle}`).focus();
+  if (nouvelle !== 'appel') chargerModelesDuTexte();
+  const url = new URL(location.href);
+  url.searchParams.set('scene', nouvelle);
+  history.replaceState(null, '', url);
 }
 
-function initialiser(): void {
-  const champ = champTexte('#question');
+function retraduire(): void {
+  traduirePage();
+  rendreCorpus();
+  retraduireAppel();
+  retraduireQuestion();
+  retraduireNote();
+  rendreCapot();
+  rendreHorsLigne();
+  $('etat-evenements').textContent = evenementsActifs() ? t('evenements.actifs') : t('evenements.inactifs');
+}
 
-  $('#formulaire').addEventListener('submit', (evenement) => {
-    evenement.preventDefault();
-    const question = champ.value.trim();
-    if (question.length > 0) afficher(question);
+async function horsLignePret(): Promise<boolean> {
+  if (!('caches' in window)) return false;
+  try {
+    const a = await caches.match('vendor/modeles/Xenova/multilingual-e5-small/onnx/model_quantized.onnx');
+    const b = await caches.match('vendor/modeles/onnx-community/whisper-tiny/onnx/decoder_model_merged_quantized.onnx');
+    return a !== undefined && b !== undefined;
+  } catch {
+    return false;
+  }
+}
+
+function rendreHorsLigne(): void {
+  const bouton = $('bouton-hl');
+  const e = etatModele('embeddings');
+  const a = etatModele('asr');
+  const span = bouton.querySelector('span');
+  if (span === null) return;
+  if (e.etat === 'chargement' || a.etat === 'chargement') {
+    const part = ((e.etat === 'chargement' ? e.part : e.etat === 'pret' ? 1 : 0) * 118 + (a.etat === 'chargement' ? a.part : a.etat === 'pret' ? 1 : 0) * 41) / 159;
+    span.textContent = `${t('hl')} · ${Math.round(part * 100)} %`;
+    bouton.dataset['etat'] = 'chargement';
+  } else if (e.etat === 'pret' && a.etat === 'pret') {
+    span.textContent = t('hl.pret');
+    bouton.dataset['etat'] = 'pret';
+  } else {
+    void horsLignePret().then((pret) => {
+      span.textContent = pret ? t('hl.pret') : t('hl.preparer');
+      bouton.dataset['etat'] = pret ? 'pret' : '';
+    });
+  }
+}
+
+function clavierPhysique(e: KeyboardEvent): void {
+  if (scene !== 'appel' || e.ctrlKey || e.metaKey || e.altKey) return;
+  const cible = e.target as HTMLElement;
+  if (cible.tagName === 'INPUT' || cible.tagName === 'TEXTAREA') return;
+  if (/^[0-9*#]$/.test(e.key)) {
+    e.preventDefault();
+    if (ligneActive()) appuyer(e.key);
+  } else if (e.key === 'Enter' && !ligneActive() && cible.tagName !== 'BUTTON') {
+    appeler();
+  } else if (e.key === 'Escape' && ligneActive()) {
+    raccrocher();
+  }
+}
+
+async function demarrer(): Promise<void> {
+  const langueSauvee = lireStockage('tokam-voix-langue-ui');
+  const parametres = new URLSearchParams(location.search);
+  const langueDemandee = (parametres.get('ui') ?? langueSauvee ?? (navigator.language.startsWith('fr') ? 'fr' : 'en')) as LangueUi;
+  changerLangueUi(langueDemandee === 'en' ? 'en' : 'fr');
+  poserIcones();
+  traduirePage();
+
+  await Promise.all([chargerIndex(), configurerEvenements()]);
+  initialiserAppel();
+  initialiserQuestion();
+  initialiserNote();
+  retraduire();
+
+  $('bouton-langue-ui').addEventListener('click', () => {
+    changerLangueUi(langueUi() === 'fr' ? 'en' : 'fr');
+    ecrireStockage('tokam-voix-langue-ui', langueUi());
+    retraduire();
   });
-
-  const listeQuestions = $('#questions-types');
-  listeQuestions.innerHTML = QUESTIONS_TYPES.map(
-    (question) => `<button type="button">${echapper(question)}</button>`,
-  ).join('');
-  listeQuestions.addEventListener('click', (evenement) => {
-    const cible = evenement.target;
-    if (!(cible instanceof HTMLButtonElement)) return;
-    champ.value = cible.textContent;
-    afficher(champ.value);
+  $('bouton-hl').addEventListener('click', () => {
+    void chargerModele('embeddings').catch(() => {});
+    void chargerModele('asr').catch(() => {});
   });
+  surEtatModele(() => rendreHorsLigne());
 
-  const selecteurLangue = listeDeroulante('#langue');
-  selecteurLangue.addEventListener('change', () => {
-    langueChoisie = selecteurLangue.value as Langue;
-    const question = champ.value.trim();
-    if (question.length > 0) afficher(question);
+  const onglets = SCENES.map((s) => $(`onglet-${s}`));
+  onglets.forEach((onglet, i) => {
+    onglet.addEventListener('click', () => montrer(SCENES[i] ?? 'appel'));
+    onglet.addEventListener('keydown', (e) => {
+      const pas = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+      if (pas !== 0) montrer(SCENES[(i + pas + SCENES.length) % SCENES.length] ?? 'appel', true);
+    });
   });
+  document.addEventListener('keydown', clavierPhysique);
 
-  // Deep link: `?q=...&langue=ybb` opens the page on an answer. Handy to hand a
-  // jury a link that lands straight on the case you want to show.
-  const parametres = new URLSearchParams(window.location.search);
-  const langueUrl = parametres.get('langue');
-  if (langueUrl !== null && langueUrl in LIBELLES_LANGUE) {
-    langueChoisie = langueUrl as Langue;
-    selecteurLangue.value = langueUrl;
+  // Deep links: ?scene=question&q=...&langue=ybb lands the jury straight on a case.
+  const sceneUrl = parametres.get('scene');
+  if (sceneUrl !== null && (SCENES as readonly string[]).includes(sceneUrl)) montrer(sceneUrl as Scene);
+  const q = parametres.get('q');
+  if (q !== null && q.trim().length > 0) {
+    montrer('question');
+    const l = parametres.get('langue');
+    if (l !== null) document.querySelector<HTMLButtonElement>(`#choix-langue [data-langue="${CSS.escape(l)}"]`)?.click();
+    $<HTMLInputElement>('champ-question').value = q;
+    await poser(q);
   }
-  const questionUrl = parametres.get('q');
-  if (questionUrl !== null && questionUrl.trim().length > 0) {
-    champ.value = questionUrl;
-    afficher(questionUrl);
-  }
-
-  const enregistres = index.filter((entree) => entree.cheminAudio !== null).length;
-  $('#etat-corpus').textContent =
-    `${index.length} segments indexes, ${enregistres} enregistres. ` +
-    (enregistres === 0
-      ? "Aucune voix n'est encore au corpus : le moteur identifie le bon segment, la seance d'enregistrement reste a tenir."
-      : '');
+  if (parametres.get('capot') === '1') $<HTMLDetailsElement>('capot').open = true;
+  document.documentElement.dataset['pret'] = '1';
 }
 
-void fetch('index-corpus.json')
-  .then((reponse) => reponse.json())
-  .then((donnees: EntreeIndex[]) => {
-    index = donnees;
-    initialiser();
-  })
-  .catch(() => {
-    $('#etat-corpus').textContent = "L'index du corpus n'a pas pu etre charge.";
-  });
+if ('serviceWorker' in navigator && location.protocol !== 'file:') {
+  window.addEventListener('load', () => void navigator.serviceWorker.register('sw.js').catch(() => {}));
+}
+
+void demarrer().catch((erreur: unknown) => {
+  $('corpus').textContent = `Erreur de chargement : ${String(erreur)}`;
+});

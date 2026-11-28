@@ -8,9 +8,18 @@ import 'theme_tokam.dart';
 /// nothing in the APK, and the two-colour separation survives the 2-colour
 /// printing the brand tokens are built around.
 class LogoTokam extends StatelessWidget {
-  const LogoTokam({this.hauteur = 64, this.monochrome, super.key});
+  const LogoTokam({
+    this.hauteur = 64,
+    this.monochrome,
+    this.surFonce = false,
+    super.key,
+  });
 
   final double hauteur;
+
+  /// On an indigo background: the parent's bubble turns paper, the child's
+  /// stays saffron, and the separating stroke takes the background colour.
+  final bool surFonce;
 
   /// When set, both bubbles are painted in this colour — for use on a dark bar.
   final Color? monochrome;
@@ -24,11 +33,12 @@ class LogoTokam extends StatelessWidget {
         width: hauteur * 128 / 104,
         child: CustomPaint(
           painter: _PeintreLogo(
-            couleurParent: monochrome ?? Tokam.indigo,
+            couleurParent:
+                monochrome ?? (surFonce ? Tokam.papier : Tokam.indigo),
             couleurEnfant: monochrome ?? Tokam.safran,
-            couleurTrait: monochrome == null
-                ? Tokam.papier
-                : Colors.transparent,
+            couleurTrait: monochrome != null
+                ? Colors.transparent
+                : (surFonce ? Tokam.indigo : Tokam.papier),
           ),
         ),
       ),

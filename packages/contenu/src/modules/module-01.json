@@ -1,0 +1,204 @@
+{
+  "numero": 1,
+  "titre": "La perception de l'enfance",
+  "objectifs": [
+    "Objectif général : amener les familles et communautés à avoir une perception plus valorisante et respectueuse des droits de l'enfant.",
+    "Identifier les différentes attitudes des participants à l'égard des enfants et de l'enfance.",
+    "Évaluer l'impact de nos valeurs et attitudes sur la sécurité et le bien-être de nos enfants.",
+    "Aider les parents et communautés à accepter le handicap de leurs enfants et leur apporter l'encadrement nécessaire.",
+    "Amener les parents à aimer tous leurs enfants sans discrimination.",
+    "Parvenir à une définition consensuelle de l'enfant en tenant compte des textes nationaux et internationaux."
+  ],
+  "dureeTotaleMinutes": 115,
+  "slogan": null,
+  "devoirMaison": "TODO_CONTENU_MINPROFF — le module 1 ne prescrit pas de devoir à la maison (le module 2 prévoit pourtant une « évaluation des devoirs du module 1 »).",
+  "messagesCles": [],
+  "sequences": [
+    {
+      "ordre": 1,
+      "titre": "Accueil et installation des participants",
+      "type": "accueil",
+      "dureeMinutes": 5,
+      "responsable": "animateur",
+      "scriptAnimation": "TODO_CONTENU_MINPROFF — le guide liste cette séquence au déroulement séquentiel du module 1 (p. 18) sans en donner le script.",
+      "segmentsAudio": [
+        "m01-s01-accueil-fr",
+        "m01-s01-accueil-pcm",
+        "m01-s01-accueil-ybb"
+      ]
+    },
+    {
+      "ordre": 2,
+      "titre": "Évaluation du devoir de la séance précédente",
+      "type": "evaluation_devoir",
+      "dureeMinutes": 5,
+      "responsable": "animateur",
+      "scriptAnimation": "TODO_CONTENU_MINPROFF — le guide liste cette séquence au déroulement séquentiel du module 1 (p. 18) sans en donner le script.",
+      "segmentsAudio": [
+        "m01-s02-evaluation-devoir-fr",
+        "m01-s02-evaluation-devoir-pcm",
+        "m01-s02-evaluation-devoir-ybb"
+      ]
+    },
+    {
+      "ordre": 3,
+      "titre": "Présentation de l'agenda et des objectifs",
+      "type": "objectifs",
+      "dureeMinutes": 5,
+      "responsable": "animateur",
+      "scriptAnimation": "TODO_CONTENU_MINPROFF — le guide liste cette séquence au déroulement séquentiel du module 1 (p. 18) sans en donner le script.",
+      "segmentsAudio": [
+        "m01-s03-agenda-fr",
+        "m01-s03-agenda-pcm",
+        "m01-s03-agenda-ybb"
+      ]
+    },
+    {
+      "ordre": 4,
+      "titre": "Séquence 1 : Regard sur ma propre enfance",
+      "type": "travaux_groupe",
+      "dureeMinutes": 25,
+      "responsable": "les_deux",
+      "scriptAnimation": "Introduisez la session avec une chanson / un poème / une histoire préférée de votre enfance. Parlez brièvement des raisons pour lesquelles vous l'avez aimé (souvenirs, sentiments mauvais ou bons, excitants ou réconfortants, etc.).\n\nDemandez maintenant aux participants de penser à une chanson, un poème ou une histoire d'enfance qu'ils préfèrent. Donnez-leur une minute ou deux pour réfléchir, si nécessaire. Demandez-leur à nouveau de ne partager que les choses avec lesquelles ils se sentent à l'aise.\n\nDivisez le groupe de participants en binômes. Demandez-leur de partager avec leur partenaire. Vous pouvez utiliser les questions suivantes pour guider la discussion :\n\n• Qu'est-ce qui vous a fait penser à ce poème / cette histoire / cette chanson ?\n\n• Pourquoi ce poème / cette histoire / cette chanson est-il (elle) important (e) pour vous ?\n\n• Quels souvenirs en avez-vous ?\n\n• L'associez-vous à une personne / une heure / un événement en particulier ?\n\n• Quelles pensées et sentiments vous rappelle-t-il /elle ?\n\n• Pourquoi est-ce important lorsque l'on pense aux enfants avec lesquels vous travaillez ou sur lesquels vous avez un impact ?\n\nAttendez 10 minutes, puis ramenez tout le monde dans le grand groupe. Invitez chaque binôme à partager avec le groupe l'objet de leur discussion.\n\nPoints clés d'apprentissage\n\nFaites comprendre aux participants que :\n\n- Quelle que soit la raison qui nous a fait choisir ce poème / cette histoire / cette chanson, c'est important, car il / elle nous a laissé un souvenir durable de l'enfance.\n\n- Nos souvenirs et nos expériences peuvent influencer la façon dont nous pouvons percevoir les enfants et l'enfance.\n\n- Nos souvenirs nous rappellent des moments heureux ou malheureux. Par exemple, les histoires peuvent porter sur le plaisir, l'excitation ainsi que sur le mal et le danger.\n\n- Comprendre les enfants et l'enfance est essentiel pour replacer la maltraitance des enfants dans son contexte.\n\n- Les traditions et les rites de nos communautés ont un impact sur la manière dont les enfants sont appréciés et pris en charge. Tous les enfants n'ont pas les mêmes expériences.\n\n- Nos propres valeurs, croyances et attitudes envers les enfants influenceront notre capacité d'agir pour protéger les enfants.\n\n- L'âge de l'enfant est le reflet du développement biologique.",
+      "segmentsAudio": [
+        "m01-s04-propre-enfance-fr",
+        "m01-s04-propre-enfance-pcm",
+        "m01-s04-propre-enfance-ybb"
+      ]
+    },
+    {
+      "ordre": 5,
+      "titre": "Séquence 2 : Perception des enfants et de l'enfance",
+      "type": "travaux_groupe",
+      "dureeMinutes": 30,
+      "responsable": "les_deux",
+      "scriptAnimation": "Dans les communautés, l'enfant a une valeur reconnue. Certains le saisissent comme un stabilisateur des couples/ mariages. D'autres comme une richesse, une preuve de la valeur d'une femme et même de toute la famille. C'est la raison pour laquelle les parents sont généralement identifiés à travers leurs enfants :\n\non dira facilement « le papa de…, la maman de... ». Ainsi toute femme ou tout homme qui échappe à ces canons est exposé à la discrimination et à la marginalisation.\n\nPréparation :\n\n• Prenez trois feuilles de papier-conférence. Écrivez l'un des entêtes suivant sur chacune des feuilles :\n\n- Les enfants de notre communauté aujourd'hui\n\n- Célébrations de l'enfance et de l'adolescence\n\n- Passer de l'enfance à l'âge adulte.\n\n• Placez les feuilles sur trois murs séparés.\n\n• Préparez le polycopié : cartes de questions pour chaque groupe, de sorte que chaque groupe ait la même série de questions.\n\n*Dans votre communauté, quels mots les adultes utilisent-ils pour désigner l'enfant? Et lorsque l'enfant souffre d'un handicap? Qu'est-ce que cela signifie ? Un enfant à besoins spécifiques (vivant avec un handicap) a-til les mêmes chances de réussite que les autres ?\n\n*Quelles étapes de l'enfance sont célébrées dans votre communauté ?\n\nComment sont-elles célébrées ?\n\n*Quand les enfants deviennent-ils adultes ? Par exemple, quand la communauté s'attend-elle à ce qu'un enfant se comporte comme un adulte ? Y a-t-il des cérémonies associées à ce changement (transition) d'enfant à adulte ? Quelles sont-elles ?\n\nProcessus : Introduisez l'exercice en disant que nous allons examiner de près le contexte culturel de la vie des enfants. Expliquez que nous venons tous de cultures différentes ; chaque culture affecte nos expériences et la façon dont nous réagissons. Cet exercice est conçu pour faire ressortir les problèmes culturels clés que nous examinerons dans les sessions ultérieures.\n\nRépartissez les participants en petits groupes de trois ou quatre personnes.\n\nDonnez à chaque groupe les cartes de questions que vous avez faites. Demandez-leur de discuter de chacune des questions et de convenir de 5 réponses à mettre sous chacun des titres du tableau de conférence.\n\nAccordez 20 minutes pour cette partie de l'exercice. Montrez aux participants le flip chart sur les murs. Demandez à chaque groupe d'ajouter ses réponses sous l'en-tête pertinent / approprié :\n\nDiscussion (5 min) :\n\nMenez une brève discussion en utilisant les questions suivantes :\n\n• Que remarquez-vous à propos des mots sous chaque titre ? Reflètent-ils des images négatives / positives ?\n\nQu'est-ce que cela pourrait suggérer au sujet des croyances de la communauté / de la culture concernant les enfants ?\n\n• Comment les mots mettent-ils l'accent sur les différentes expériences des enfants, peut-être en raison de leur sexe ? de leur état physique ou mental ?",
+      "segmentsAudio": [
+        "m01-s05-perception-fr",
+        "m01-s05-perception-pcm",
+        "m01-s05-perception-ybb"
+      ]
+    },
+    {
+      "ordre": 6,
+      "titre": "Brise-glace",
+      "type": "brise_glace",
+      "dureeMinutes": 5,
+      "responsable": "les_deux",
+      "scriptAnimation": "Dites par exemple : c'est un jeu très simple qui nous aidera à nous présenter au groupe et il se déroulera comme suit :\n\n- L'animateur a une balle dans sa main et il la lance à une autre personne du groupe.\n\n- La personne qui tient la balle se présente en indiquant son nom, l'endroit où elle travaille, dans quelle position et une chose qu'elle aimerait partager sur elle-même avec le groupe (par exemple, sa couleur préférée, sa nourriture préférée, si elle a des enfants, etc.)\n\n- Lorsque la personne a terminé, elle lance le ballon à quelqu'un d'autre et la même chose est répétée jusqu'à ce que tout le monde ait la chance de se présenter.",
+      "segmentsAudio": [
+        "m01-s06-brise-glace-fr",
+        "m01-s06-brise-glace-pcm",
+        "m01-s06-brise-glace-ybb"
+      ]
+    },
+    {
+      "ordre": 7,
+      "titre": "Séquence 3 : La définition d'un enfant selon la CDE et la CADBEE",
+      "type": "expose",
+      "dureeMinutes": 15,
+      "responsable": "les_deux",
+      "scriptAnimation": "Processus : Maintenant que nous avons découvert comment la communauté définit un enfant, nous comparerons cette définition avec la définition globale d'un enfant selon la Convention des Nations Unies relative aux Droits de l'Enfant (CDE) et la Charte Africaine des Droits et du Bien-Être de l'Enfant\n\n(CADBEE).\n\nDemandez : qui connaît la CDE ? la CADBEE ?\n\nVérifiez ce que les participants savent déjà et partagez avec eux les informations contenues dans le document.\n\nPrécisez que selon la CDE et la CADBEE, un enfant est toute personne âgée de moins de 18 ans.\n\nDiscussion en plénière : commencez la discussion avec les participants sur les raisons pour lesquelles ils pensent que la CDE avait cette définition pour l'enfant et pour voir quelle définition convient le mieux au contexte du Cameroun et pourquoi.\n\nLa CDE et la CADBEE\n\nLa Convention des Nations Unies relative aux droits de l'enfant (CDE) est un accord international juridiquement contraignant définissant les droits civils, politiques, économiques, sociaux et culturels de chaque enfant, quelle que soit sa race, sa religion ou ses capacités.\n\nLa CDE se compose de 54 articles qui définissent les droits des enfants et la manière dont les gouvernements devraient travailler ensemble pour les rendre accessibles à tous les enfants.\n\nDepuis que les Nations Unies l'ont adoptée en novembre 1989, 197 pays ont adhéré à la CDE, seul un pays dans le monde ne l'a pas ratifiée. Tous les pays qui adhèrent à la CDE sont tenus par le droit international de garantir sa mise en œuvre.\n\nLe Comité des droits de l'enfant en assure le suivi.\n\nAux termes de la Convention, les gouvernements sont tenus de répondre aux besoins fondamentaux des enfants et de les aider à atteindre leur plein potentiel.\n\nLa reconnaissance du fait que chaque enfant a des droits fondamentaux est au cœur de tout cela. Ceux-ci incluent notamment :\n\n- Vie, survie et développement ;\n\n- Protection contre la violence, les abus ou la négligence ;\n\n- Une éducation qui permet aux enfants de réaliser leur potentiel ;\n\n- Être élevé par leurs parents ou avoir une relation avec eux ;\n\n- Exprimer ses opinions et être écouté.\n\nEn 2000, deux protocoles facultatifs ont été ajoutés à la CDE. L'un d'eux demande aux gouvernements de veiller à ce que les enfants de moins de 18 ans ne soient pas enrôlés dans leurs forces armées. Le second appelle les États à interdire la prostitution des enfants, la pornographie mettant en scène des enfants et la vente d'enfants en esclavage. Ceux-ci ont maintenant été ratifiées par plus de 120 États.\n\nUn troisième protocole facultatif a été ajouté en 2011. Il permet aux enfants dont les droits ont été violés de porter plainte directement auprès du Comité des droits de l'enfant des Nations Unies.\n\nLa CDE est également le seul traité international sur les droits de l'homme à donner aux organisations non gouvernementales (ONG), un rôle direct dans la supervision de sa mise en œuvre, en vertu de l'article 45a.\n\nLa Charte Africaine des Droits et du Bien-Etre de l'Enfant, quant à elle, adoptée à Addis Abeba en juillet 1990, s'approprie les dispositions de la CDE, la Déclaration sur les Droits et le Bien-Etre de l'Enfant Africain (juillet 1979), la Déclaration Universelles des Droits de l'Homme, la Charte Africaine des Droits de l'Homme et des Peuples et de la Charte de l'OUA. Elle prend en compte les droits et les devoirs des enfants en s'appuyant sur les réalités socioculturelles africaines.",
+      "segmentsAudio": [
+        "m01-s07-definition-cde-fr",
+        "m01-s07-definition-cde-pcm",
+        "m01-s07-definition-cde-ybb"
+      ]
+    },
+    {
+      "ordre": 8,
+      "titre": "Séquence 4 : Comprendre les enfants vivant avec un handicap",
+      "type": "expose",
+      "dureeMinutes": 25,
+      "responsable": "les_deux",
+      "scriptAnimation": "Généralités sur le handicap\n\nAu Cameroun, les enfants vivant avec déficience innée ou acquise font très souvent l'objet de discrimination et de stigmatisation tant de la part de leurs parents, leurs communautés que de la société tout entière, tous dépassés et désarmés face à ce qu'ils considèrent comme de la sorcellerie ou du paranormal. Ces enfants qui ont pourtant besoin d'une plus grande attention du fait de cette double vulnérabilité (l'enfance et le handicap) souffrent au quotidien de la faible estime de soi, du sentiment d'infériorité, d'anxiété, d'indiscipline et d'opposition notamment.\n\nPlusieurs modèles peuvent nous permettre de cerner le comportement des autres vis-à-vis du handicap :\n\n• Le modèle caritatif : le handicap était une punition de Dieu qui ne pouvait être réparée que grâce à la charité. Ceci semble justifier l'aumône.\n\n• Le modèle médical : Le handicap est un état de santé qui est réparable ou sujet à correction. La rééducation et la prescription des appareillages découlent de cette approche.\n\n• Le modèle social : Le handicap est considéré comme une incapacité qui découle du regard négatif que la société porte sur la personne souffrant d'une déficience. Il vise à éliminer les barrières sociétales qui compliquent la vie des personnes « handicapées ».\n\nLa réhabilitation permet de mettre en valeur cette vision.\n\n• L'approche basée sur les droits : Elle garantit le respect des droits et le rétablissement de la dignité. Elle explique les actions de plaidoyer en faveur de l'égalisation des chances et l'équité pour une meilleure insertion / réinsertion des personnes en situation de handicap.\n\nÉléments à retenir et partager avec les parents\n\nDites par exemple : le handicap est défini comme le résultat de l'interaction de deux facteurs que sont la déficience et les différents obstacles ou les attitudes négatives qui empêchent la personne de participer à la société.\n\nPour leur épanouissement, les enfants vivant avec un handicap ont :\n\n• un besoin de reconnaissance : porter sur eux un regard valorisant, bienveillant et compréhensif ;\n\n• un besoin de prévention, de remédiation (rééducation des potentiels cognitifs pour une plus grande efficience intellectuelle par exemple) et parfois de soins ;\n\n• un besoin de motivation : trouver des réponses accessibles et adaptées à leur situation.\n\nErreurs à éviter dans l'encadrement des enfants à besoins spécifiques :\n\n• le garder enfermé à la maison ;\n\n• le surprotéger ;\n\n• le rejeter ou renverser son rang au niveau de la fratrie ;\n\n• l'éduquer dans un établissement spécialisé (sauf avis médical).\n\nCe qu'il faut faire :\n\n• le laisser sortir pour qu'il puisse s'ouvrir aux autres ;\n\n• recueillir son avis sur les questions le concernant et concernant la famille ;\n\n• opter pour une éducation inclusive (dans un même établissement que les enfants valides sauf avis contraire de spécialistes) ;\n\n• encourager son autonomie.\n\nDites par exemple : j'aimerais savoir si on s'est compris.\n\nUn enfant est né avec trois doigts sur chaque main/un enfant est muet, il utilise le langage des signes. A la rentrée, il vous demande de l'envoyer à l'école.\n\nQuelle sera votre réaction ?\n\nEt si vous décidez de l'envoyer à l'école et qu'il revienne en pleurant vous dire : « papa /maman je ne retourne pas à l'école parce qu'on se moque de moi ! »\n\ncomment réagirez-vous ?\n\nPrenez quelques minutes pour écouter les expériences des participants par rapport à la relation et la gestion des enfants vivant avec une déficience. Félicitez les parents pour leurs efforts et résumez en quelques points les éléments les plus importants de la session.\n\nQUELQUES SERVICES ET\n\nINSTITUTIONS QUI PEUVENT\n\nAIDER LES PARENTS D'ENFANTS VIVANT AVEC HANDICAP\n\nVérifiez avec les parents s'ils connaissent les organisations qui peuvent aider les parents qui ont des enfants en situation de handicap. S'ils ne les connaissent pas vous pouvez leur donner quelques exemples comme : les centres sociaux, les institutions publiques spécialisées, certaines ONG spécialisées, les Œuvres Sociales privées, etc.",
+      "segmentsAudio": [
+        "m01-s08-handicap-fr",
+        "m01-s08-handicap-pcm",
+        "m01-s08-handicap-ybb"
+      ],
+      "notes": "Le tableau du déroulement intitule la séquence « Comprendre les enfants vivant avec un handicap », le corps du module « Comprendre les enfants en situation de handicap »."
+    },
+    {
+      "ordre": 9,
+      "titre": "Évaluation de la session",
+      "type": "evaluation_session",
+      "dureeMinutes": null,
+      "responsable": "animateur",
+      "scriptAnimation": "L'animateur pourra, au terme de la session, chercher à savoir à travers un brainstorming si les participants ont compris :\n\n• le sens de la définition conventionnelle de l'enfant ;\n\n• la nécessité d'avoir une perception plus valorisante de tous les enfants.\n\nIl pourra également vérifier :\n\n• si la perception conventionnelle de l'enfant semble contraire ou complémentaire à la perception commune à celle que les parents ont ;\n\n• si les parents sont éventuellement disposés à réviser leur perception de l'enfant en général et des enfants en situation de handicap en particulier.",
+      "segmentsAudio": [
+        "m01-s09-evaluation-fr",
+        "m01-s09-evaluation-pcm",
+        "m01-s09-evaluation-ybb"
+      ],
+      "notes": "Séquence présente dans le corps du module (p. 24) mais absente du tableau du déroulement séquentiel : le guide ne lui donne pas de durée. Valeur laissée à null, à faire trancher par le MINPROFF."
+    }
+  ],
+  "pages": {
+    "debut": 16,
+    "fin": 24
+  },
+  "questionsEvaluation": [
+    {
+      "question": "Les participants ont-ils compris le sens de la définition conventionnelle de l'enfant ?"
+    },
+    {
+      "question": "Les participants ont-ils compris la nécessité d'avoir une perception plus valorisante de tous les enfants ?"
+    },
+    {
+      "question": "La perception conventionnelle de l'enfant semble-t-elle contraire ou complémentaire à la perception commune que les parents ont ?"
+    },
+    {
+      "question": "Les parents sont-ils disposés à réviser leur perception de l'enfant en général et des enfants en situation de handicap en particulier ?"
+    }
+  ],
+  "fichesParent": [
+    {
+      "id": "m01-r01-age-enfant",
+      "question": "Jusqu'à quel âge est-on un enfant ?",
+      "reponse": "Selon la Convention des Nations Unies relative aux droits de l'enfant (CDE) et la Charte africaine des droits et du bien-être de l'enfant (CADBEE), un enfant est toute personne âgée de moins de 18 ans.",
+      "sourcePages": [
+        21
+      ],
+      "sequenceOrdre": 7
+    },
+    {
+      "id": "m01-r02-droits",
+      "question": "Quels sont les droits de mon enfant ?",
+      "reponse": "Chaque enfant a des droits fondamentaux, quelle que soit sa race, sa religion ou ses capacités. Ils incluent notamment : la vie, la survie et le développement ; la protection contre la violence, les abus ou la négligence ; une éducation qui lui permet de réaliser son potentiel ; être élevé par ses parents ou avoir une relation avec eux ; exprimer ses opinions et être écouté.",
+      "sourcePages": [
+        21,
+        22
+      ],
+      "sequenceOrdre": 7
+    },
+    {
+      "id": "m01-r03-handicap-besoins",
+      "question": "Mon enfant vit avec un handicap. De quoi a-t-il besoin ?",
+      "reponse": "Pour son épanouissement, un enfant vivant avec un handicap a besoin de reconnaissance : portez sur lui un regard valorisant, bienveillant et compréhensif. Il a besoin de prévention, de rééducation et parfois de soins. Et il a besoin de motivation : trouver des réponses accessibles et adaptées à sa situation.",
+      "sourcePages": [
+        23
+      ],
+      "sequenceOrdre": 8
+    },
+    {
+      "id": "m01-r04-handicap-ecole",
+      "question": "Mon enfant handicapé veut aller à l'école. Est-ce que je dois le garder à la maison ?",
+      "reponse": "Non. Il ne faut pas le garder enfermé à la maison, ni le surprotéger, ni le rejeter. Laissez-le sortir pour qu'il s'ouvre aux autres, demandez son avis sur les questions qui le concernent, et choisissez une éducation inclusive, dans le même établissement que les autres enfants, sauf avis contraire des spécialistes. Encouragez son autonomie.",
+      "sourcePages": [
+        23
+      ],
+      "sequenceOrdre": 8
+    },
+    {
+      "id": "m01-r05-handicap-aide",
+      "question": "Où trouver de l'aide pour mon enfant qui vit avec un handicap ?",
+      "reponse": "Des organisations peuvent aider les parents qui ont des enfants en situation de handicap : les centres sociaux, les institutions publiques spécialisées, certaines ONG spécialisées et les œuvres sociales privées.",
+      "sourcePages": [
+        23
+      ],
+      "sequenceOrdre": 8
+    }
+  ],
+  "notes": "Le guide n'annonce pas de durée totale pour ce module : 115 min est la somme du tableau du déroulement séquentiel (p. 18). Le tableau n'inclut ni l'évaluation de la session (présente p. 24, sans durée) ni de devoir à la maison. Les séquences d'accueil, d'évaluation du devoir et de présentation de l'agenda figurent au tableau sans script. Aucun message clé ni slogan."
+}

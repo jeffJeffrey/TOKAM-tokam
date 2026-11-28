@@ -1,0 +1,228 @@
+{
+  "numero": 6,
+  "titre": "Prendre soin de soi pour prendre soin des autres",
+  "objectifs": [
+    "Objectif général : aider les parents à apprendre à gérer leur stress et leurs émotions afin de mieux prendre soin des autres.",
+    "Amener les parents à identifier leurs besoins psychosociaux et émotionnels.",
+    "Outiller les parents sur l'impact de leur stress sur le bien-être de leurs enfants.",
+    "Doter les parents de capacités leur permettant d'identifier les différents facteurs de stress dans leurs familles et dans leurs communautés.",
+    "Outiller les parents sur les techniques de gestion du stress (relaxation, exercice physique, etc.) et de résilience."
+  ],
+  "dureeTotaleMinutes": 120,
+  "slogan": null,
+  "devoirMaison": "Dans vos groupes de soutien, discutez des astuces que vous appliquez pour la gestion du stress. Notez vos préoccupations. Regardez une vidéo amusante. Éteignez votre écran pendant 10 minutes. Écoutez de la musique. Pratiquez du sport.",
+  "messagesCles": [
+    "Le stress des parents a une influence sur la vie des enfants."
+  ],
+  "sequences": [
+    {
+      "ordre": 1,
+      "titre": "Accueil et installation des participants",
+      "type": "accueil",
+      "dureeMinutes": 5,
+      "responsable": "animateur",
+      "scriptAnimation": "Dites : Merci d'avoir répondu à notre invitation. Je suis très heureux de vous accueillir dans cette session d'aujourd'hui où nous travaillerons sur le concept « nous aider nous-mêmes pour aider les autres ».",
+      "segmentsAudio": [
+        "m06-s01-accueil-fr",
+        "m06-s01-accueil-pcm",
+        "m06-s01-accueil-ybb"
+      ]
+    },
+    {
+      "ordre": 2,
+      "titre": "Mot de bienvenue et présentation de l'agenda",
+      "type": "accueil",
+      "dureeMinutes": 5,
+      "responsable": "animateur",
+      "scriptAnimation": "TODO_CONTENU_MINPROFF — le guide liste cette séquence au déroulement séquentiel du module 6 (p. 66) sans en donner le script.",
+      "segmentsAudio": [
+        "m06-s02-bienvenue-fr",
+        "m06-s02-bienvenue-pcm",
+        "m06-s02-bienvenue-ybb"
+      ],
+      "notes": "Doublon apparent avec la séquence 4 (« Présentation de l'agenda et des objectifs ») : à faire trancher par le MINPROFF."
+    },
+    {
+      "ordre": 3,
+      "titre": "Présentation des participants",
+      "type": "accueil",
+      "dureeMinutes": 5,
+      "responsable": "participants",
+      "scriptAnimation": "TODO_CONTENU_MINPROFF — le guide liste cette séquence au déroulement séquentiel du module 6 (p. 66) sans en donner le script.",
+      "segmentsAudio": [
+        "m06-s03-presentation-fr",
+        "m06-s03-presentation-pcm",
+        "m06-s03-presentation-ybb"
+      ]
+    },
+    {
+      "ordre": 4,
+      "titre": "Présentation de l'agenda et des objectifs",
+      "type": "objectifs",
+      "dureeMinutes": 5,
+      "responsable": "animateur",
+      "scriptAnimation": "Dites : Aujourd'hui, nous serons ensemble pendant 2 heures au cours desquelles nous explorerons ce qui suit (lisez l'ordre du jour). Cela nous permettra d'atteindre les objectifs suivants :\n\n• Identifier vos besoins psychosociaux et émotionnels ;\n\n• Acquérir les connaissances sur l'impact du stress sur le bien-être de vos enfants ;\n\n• Apprendre des techniques de gestion du stress.",
+      "segmentsAudio": [
+        "m06-s04-agenda-fr",
+        "m06-s04-agenda-pcm",
+        "m06-s04-agenda-ybb"
+      ]
+    },
+    {
+      "ordre": 5,
+      "titre": "Suivi de la mise en œuvre des points d'action de la précédente rencontre (devoirs)",
+      "type": "evaluation_devoir",
+      "dureeMinutes": 5,
+      "responsable": "animateur",
+      "scriptAnimation": "TODO_CONTENU_MINPROFF — le guide liste cette séquence au déroulement séquentiel du module 6 (p. 66) sans en donner le script.",
+      "segmentsAudio": [
+        "m06-s05-suivi-devoir-fr",
+        "m06-s05-suivi-devoir-pcm",
+        "m06-s05-suivi-devoir-ybb"
+      ]
+    },
+    {
+      "ordre": 6,
+      "titre": "Séquence 1 : Identification des besoins psychosociaux et émotionnels des parents",
+      "type": "travaux_groupe",
+      "dureeMinutes": 40,
+      "responsable": "animateur",
+      "scriptAnimation": "Expliquez aux parents que le stress est « la réponse totale d'un organisme aux demandes ou pressions environnementales ».\n\n1- C'est une condition ou un sentiment vécu lorsqu'une personne perçoit que les demandes dépassent sa capacité ou ses ressources pour les gérer.\n\n2- C'est normal ! Le corps réagit de différentes manières pour faire face au niveau élevé de stress. Il peut s'agir entre autres de :\n\n• changements de comportement (agressivité, confinement, silence) ;\n\n• déficiences hormonales (cessation des règles) ;\n\n• troubles neurologiques (faiblesse musculaire, mauvaise coordination, perte de sensation, convulsions et confusion) ;\n\n• toutes sortes de maladies (eczéma, douleur somatique, diarrhée).\n\nDemandez : Avez-vous déjà vécu une situation ou une émotion similaire ? (Laissez le participant partager son expérience s'il le souhaite, mais ne passez pas trop de temps sur des sentiments et des expériences négatifs.)\n\nContinuez la session en disant aux parents : nous allons faire à présent un exercice pour identifier les émotions ressenties lors des situations inhabituelles, nos réactions et leurs conséquences. Remplissez les deux premières colonnes du tableau (« Je ressens », « Je fais », « Conséquences ») en essayant d'être aussi honnête que possible. Laissez la troisième colonne pour le moment.\n\nNB : utilisez des visages d'émotions et des dessins animés au cas où les participants auraient des problèmes pour écrire. Le participant peut choisir de combiner le dessin, le collage et l'écriture, comme il le souhaite. Vous pouvez également faire l'exercice en plénière, en dessinant le tableau sur le flip chart.\n\n1re colonne. Réfléchissez à des exemples avec les participants et écrivez sur le flip chart. Exemples : tristesse ; maladie ; agressivité ; fatigue / épuisement ; colère / haine ; dépression ; sens du contrôle ; bonheur.\n\n2e colonne : quelles sont les choses que vous faites à la suite de ces sentiments ? Cela peut être positif ou négatif. Réfléchissez à des exemples avec les participants et écrivez sur le flip chart. Exemples :\n\n• Je ne dors pas, je ne mange pas.\n\n• Je crie dessus, je bats mes enfants.\n\n• Je mange beaucoup.\n\n• Je suis obsédé par le nettoyage.\n\n• J'ai un horaire quotidien très clair.\n\n• J'invite les voisins à prendre le thé pour parler.\n\n3e colonne : demandez aux parents de réfléchir et d'écrire les différentes conséquences de leurs actions dans la colonne 3.\n\nDonnez 10 minutes aux participants pour remplir leur tableau.\n\nFaites un débriefing en plénière. Les participants n'ont pas besoin de dire ce qu'ils ont écrit s'ils ne le souhaitent pas. Demandez à ceux qui ont bien voulu participer à l'exercice de dire comment ils se sont sentis en écrivant leurs sentiments.\n\nExemple de réponses pour guider les participants (pour l'animateur uniquement) — je ressens / je fais / conséquences pour moi :\n\n• Fatigue / épuisement — Je dors — Je ne suis plus productif/ve.\n\n• Triste — Je pleure, mes enfants sont tristes quand ils me voient pleurer — Je n'ai pas l'énergie pour faire le ménage.\n\n• Malade — Je ne mange pas beaucoup — Je perds du poids et je me sens faible. Je n'ai aucune énergie pour m'occuper de mes enfants.\n\n• En colère — Je ne dors pas bien, j'ai des cauchemars — Je suis fatigué(e) et je perds facilement mon sang-froid sur mes enfants.\n\n• Montée d'adrénaline — J'ai un regain d'énergie — Je maîtrise la situation, j'organise mon temps avec beaucoup de soin.\n\n• Joie intense — Je suis plus sociable, j'invite mes amis pour faire la fête, je sors prendre une bière — Cela m'aide à surmonter mon stress.",
+      "segmentsAudio": [
+        "m06-s06-besoins-fr",
+        "m06-s06-besoins-pcm",
+        "m06-s06-besoins-ybb"
+      ]
+    },
+    {
+      "ordre": 7,
+      "titre": "Brise-glace",
+      "type": "brise_glace",
+      "dureeMinutes": null,
+      "responsable": "animateur",
+      "scriptAnimation": "TODO_CONTENU_MINPROFF — le guide liste ce brise-glace au déroulement séquentiel (p. 66) sans durée ni contenu.",
+      "segmentsAudio": [
+        "m06-s07-brise-glace-fr",
+        "m06-s07-brise-glace-pcm",
+        "m06-s07-brise-glace-ybb"
+      ],
+      "notes": "Durée absente du tableau du déroulement séquentiel : laissée à null."
+    },
+    {
+      "ordre": 8,
+      "titre": "Séquence 2 : L'impact du stress des parents sur les enfants",
+      "type": "expose",
+      "dureeMinutes": 30,
+      "responsable": "animateur",
+      "scriptAnimation": "L'animateur expliquera que :\n\nLe stress des parents affecte les bébés et les enfants. Lorsque vous vous sentez calme, il est plus probable que votre bébé se sente calme. Lorsque vous vous sentez stressé, il est plus probable que votre bébé se sente tendu.\n\n• La recherche a montré qu'il existe un certain nombre de comportements indésirables associés au stress parental. Cela signifie que plus les parents ressentent le stress, plus les enfants se comportent mal.\n\n• Plus les enfants se comportent mal, plus les parents ressentent le stress. C'est comme un cercle vicieux, et c'est peut-être l'une des raisons les plus importantes pour les parents de faire face et de gérer leur stress.\n\n• Sans rien leur dire, ils savent au plus profond que leurs parents sont stressés. Ils écoutent également ce que disent les parents lorsqu'ils discutent entre adultes. Ne sous-estimez pas la capacité des enfants à ressentir des tensions et à comprendre le contexte actuel, même pour les bébés.\n\n• Les parents sont autorisés à se sentir tristes ou déprimés, mais ils devraient essayer de limiter l'impact sur les enfants.\n\nDemandez : Comment les enfants peuvent-ils être affectés par le stress de leurs parents ?\n\nÉcrivez les réponses des participants sur un flipchart. Les réponses peuvent inclure : agressivité, désobéissance, peur, refus de quitter le parent, pleurs incessants, etc.\n\nDonnez 10 minutes aux participants pour remplir la dernière colonne de leur tableau. De même, vous pouvez utiliser des dessins pour représenter l'impact du stress des parents sur les enfants.\n\nExemple — je ressens / je fais / conséquences sur moi / conséquences sur mes enfants :\n\n• Fatigue / épuisement — Je dors — Je ne suis plus productive — Mes enfants sont délaissés.\n\n• Triste — Je pleure, mes enfants sont tristes quand ils me voient pleurer — Je n'ai pas l'énergie pour faire le ménage — Mes enfants sont tristes.\n\n• Malade — Je ne mange pas beaucoup — Je perds du poids et je me sens faible. Je n'ai aucune énergie pour m'occuper de mes enfants — Mes enfants sont délaissés.\n\n• En colère — Je ne dors pas bien, j'ai des cauchemars — Je suis fatigué et je perds facilement mon sang-froid sur mes enfants — Mes enfants subissent ma violence.\n\n• Montée d'adrénaline — J'ai un regain d'énergie — Je maîtrise la situation, j'organise mon temps avec beaucoup de soin — Mes enfants se sentent bien entourés.\n\n• Joie intense — Je suis plus sociable, j'invite mes amis pour faire la fête, je sors prendre une bière — Cela m'aide à surmonter mon stress.\n\nRemarque en direction de l'animateur : vous pouvez utiliser la métaphore d'une éponge. « Les enfants sont comme une éponge, ils absorbent les émotions et les sentiments de leurs parents. »",
+      "segmentsAudio": [
+        "m06-s08-impact-stress-fr",
+        "m06-s08-impact-stress-pcm",
+        "m06-s08-impact-stress-ybb"
+      ]
+    },
+    {
+      "ordre": 9,
+      "titre": "Séquence 3 : Techniques de gestion du stress",
+      "type": "expose",
+      "dureeMinutes": 20,
+      "responsable": "les_deux",
+      "scriptAnimation": "L'animateur pourra expliquer que :\n\n• Le stress est nécessaire à la vie. Nous devons faire la distinction entre un stress sain qui nous aide à survivre en tant qu'être humain et un stress toxique, un stress répété ou intense qui submerge nos systèmes au point qu'il est nocif et devient un problème pour nous et ceux qui nous entourent, y compris les enfants. Nous devons en être conscients et y faire face. Le stress n'est nocif que lorsqu'il devient accablant et interrompt le bon état d'équilibre dont votre système nerveux a besoin pour rester stable.\n\n• Lorsque les facteurs de stress déséquilibrent votre système nerveux, certaines techniques peuvent le ramener dans un état équilibré en produisant une réponse de relaxation ou un état de calme profond.\n\nLa relaxation est une technique majeure de gestion de stress. Elle se définit comme un ensemble d'exercices permettant à un individu troublé d'accéder à un état mental et physique dans lequel il est capable de se sentir soulagé de l'effort ou de la tension. Atteindre un état détendu signifie contrôler nos émotions. Lorsque le stress affecte le fonctionnement normal d'une personne, la relaxation s'avère nécessaire pour réduire le niveau de stress.\n\nVoici quelques techniques faciles à utiliser (écrire sur le flip chart).\n\nPar exemple :\n\n1. Éloignez-vous de l'événement ou de la situation stressante\n\n2. Respirez profondément\n\n3. Centrez-vous\n\n4. Comptez de 20 à 0\n\n5. Relaxez vos muscles : visualisez chaque partie de votre corps en train de se détendre, le pied droit, le pied gauche, la jambe droite, la jambe gauche, etc.\n\nEn dehors des techniques de relaxation auxquelles les participants pourraient être peu habitués, voici d'autres astuces :\n\n• Bien manger, dormir et faire de l'exercice physique ;\n\n• Prenez le temps de faire au moins une activité qui vous procure du plaisir chaque jour ;\n\n• Prenez un peu de temps pour parler à un ami ou une personne à qui vous avez confiance ;\n\n• Minimiser votre usage des excitants : alcool, drogues, caféine ;\n\n• À la fin de chaque journée, essayer de faire une liste des points sur lesquels vous avez aidé quelqu'un ou des choses pour lesquelles vous êtes reconnaissants ;\n\n• Soyez réaliste au sujet des choses sur lesquelles vous avez un contrôle ;\n\n• Essayer une nouvelle activité pour vous détendre : jardinage, couture, tresses, danse.\n\nNB : le plus important c'est d'amener les participants à détecter les situations sources de stress et identifier quelques astuces qui leur permettent de gérer le stress. C'est aussi l'occasion de laisser les parents partager leurs différentes astuces et de tirer profit de ce partage d'expérience.",
+      "segmentsAudio": [
+        "m06-s09-gestion-stress-fr",
+        "m06-s09-gestion-stress-pcm",
+        "m06-s09-gestion-stress-ybb"
+      ]
+    },
+    {
+      "ordre": 10,
+      "titre": "Évaluation de la session",
+      "type": "evaluation_session",
+      "dureeMinutes": 10,
+      "responsable": "les_deux",
+      "scriptAnimation": "Ayez une brève discussion avec le groupe :\n\n• Qu'avez-vous appris aujourd'hui ?\n\n• Qu'avez-vous le plus aimé de la session d'aujourd'hui ?\n\n• Qu'avez-vous le moins aimé ?\n\n• Y a-t-il quelque chose que vous n'avez pas appris ou discuté aujourd'hui que vous auriez aimé apprendre ou discuter ?\n\nInformez les participants du sujet de discussion lors de la prochaine réunion. Rappelez-leur la date de la prochaine réunion, si vous l'avez déjà définie. Encouragez les participants à partager les connaissances acquises avec leurs partenaires et amis.\n\nMessage clé : le stress des parents a une influence sur la vie des enfants.",
+      "segmentsAudio": [
+        "m06-s10-evaluation-fr",
+        "m06-s10-evaluation-pcm",
+        "m06-s10-evaluation-ybb"
+      ]
+    },
+    {
+      "ordre": 11,
+      "titre": "Devoir à domicile",
+      "type": "devoir",
+      "dureeMinutes": null,
+      "responsable": "animateur",
+      "scriptAnimation": "• Dans vos groupes de soutien, discutez des astuces que vous appliquez pour la gestion du stress.\n\n• Notez vos préoccupations.\n\n• Regardez une vidéo amusante.\n\n• Éteignez votre écran pendant 10 minutes.\n\n• Écoutez de la musique.\n\n• Pratiquez du sport.",
+      "segmentsAudio": [
+        "m06-s11-devoir-fr",
+        "m06-s11-devoir-pcm",
+        "m06-s11-devoir-ybb"
+      ],
+      "notes": "Devoir présent dans le corps du module (p. 73) mais absent du tableau du déroulement séquentiel : pas de durée."
+    }
+  ],
+  "pages": {
+    "debut": 64,
+    "fin": 73
+  },
+  "materiel": [
+    "Matériel standard",
+    "Affiche sur la thématique",
+    "Affiche avec les différentes émotions"
+  ],
+  "questionsEvaluation": [
+    {
+      "question": "Qu'avez-vous appris aujourd'hui ?"
+    },
+    {
+      "question": "Qu'avez-vous le plus aimé de la session d'aujourd'hui ?"
+    },
+    {
+      "question": "Qu'avez-vous le moins aimé ?"
+    },
+    {
+      "question": "Y a-t-il quelque chose que vous n'avez pas appris ou discuté aujourd'hui que vous auriez aimé apprendre ou discuter ?"
+    }
+  ],
+  "fichesParent": [
+    {
+      "id": "m06-r01-stress-enfants",
+      "question": "Est-ce que mon stress fait du mal à mes enfants ?",
+      "reponse": "Le stress des parents affecte les bébés et les enfants. Lorsque vous vous sentez calme, il est plus probable que votre bébé se sente calme ; lorsque vous êtes stressé, il se sent tendu. Les enfants sont comme une éponge : ils absorbent les émotions et les sentiments de leurs parents. Vous avez le droit d'être triste, mais essayez de limiter l'impact sur vos enfants.",
+      "sourcePages": [
+        70,
+        71
+      ],
+      "sequenceOrdre": 8
+    },
+    {
+      "id": "m06-r02-cercle-vicieux",
+      "question": "Plus je suis énervé, plus mon enfant fait des bêtises. Pourquoi ?",
+      "reponse": "Plus les parents ressentent le stress, plus les enfants se comportent mal. Et plus les enfants se comportent mal, plus les parents ressentent le stress. C'est comme un cercle vicieux. C'est l'une des raisons les plus importantes pour les parents de faire face à leur stress et de le gérer.",
+      "sourcePages": [
+        70
+      ],
+      "sequenceOrdre": 8
+    },
+    {
+      "id": "m06-r03-se-calmer",
+      "question": "Comment me calmer quand je suis à bout ?",
+      "reponse": "Éloignez-vous de la situation qui vous stresse. Respirez profondément. Centrez-vous. Comptez de 20 à 0. Relâchez vos muscles : imaginez chaque partie de votre corps en train de se détendre, le pied droit, le pied gauche, la jambe droite, la jambe gauche, et ainsi de suite.",
+      "sourcePages": [
+        72
+      ],
+      "sequenceOrdre": 9
+    },
+    {
+      "id": "m06-r04-astuces-stress",
+      "question": "Que faire chaque jour pour moins stresser ?",
+      "reponse": "Mangez bien, dormez et faites de l'exercice. Faites chaque jour au moins une activité qui vous fait plaisir. Parlez à un ami ou à une personne de confiance. Limitez l'alcool, les drogues et la caféine. Le soir, pensez aux personnes que vous avez aidées et aux choses pour lesquelles vous êtes reconnaissant. Soyez réaliste sur ce que vous pouvez contrôler, et essayez une activité qui détend : jardinage, couture, tresses, danse.",
+      "sourcePages": [
+        72
+      ],
+      "sequenceOrdre": 9
+    }
+  ],
+  "notes": "Le guide annonce 2 heures (p. 67) mais le tableau du déroulement (p. 66) totalise 125 min sans compter le brise-glace, qui n'a pas de durée. Le devoir à domicile figure dans le corps mais pas au tableau. Le tableau compte deux séquences de présentation de l'agenda (n° 2 et 4). Les séquences 1 et 2 sont confiées à l'animateur seul alors qu'elles reposent sur un exercice des participants."
+}

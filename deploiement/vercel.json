@@ -1,19 +1,28 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "redirects": [
+    { "source": "/voix", "destination": "https://tokam-voix.vercel.app/", "permanent": false },
+    { "source": "/voix/:chemin*", "destination": "https://tokam-voix.vercel.app/", "permanent": false },
+    { "source": "/apk", "destination": "https://tokam-plateforme.vercel.app/apk/tokam-terrain-arm64-v8a.apk", "permanent": false },
+    { "source": "/apk/:fichier*", "destination": "https://tokam-plateforme.vercel.app/apk/:fichier*", "permanent": false },
+    { "source": "/cours", "destination": "https://tokam-plateforme.vercel.app/cours", "permanent": false },
+    { "source": "/cours/:module*", "destination": "https://tokam-plateforme.vercel.app/cours/:module*", "permanent": false },
+    { "source": "/pilotage", "destination": "https://tokam-plateforme.vercel.app/pilotage", "permanent": false },
+    { "source": "/plateforme", "destination": "https://tokam-plateforme.vercel.app/", "permanent": false }
+  ],
   "headers": [
     {
-      "source": "/apk/(.*)",
-      "headers": [
-        { "key": "Content-Type", "value": "application/vnd.android.package-archive" },
-        { "key": "Content-Disposition", "value": "attachment" },
-        { "key": "Cache-Control", "value": "public, max-age=3600" }
-      ]
+      "source": "/(img|audio|polices)/(.*)",
+      "headers": [{ "key": "Cache-Control", "value": "public, max-age=604800, stale-while-revalidate=86400" }]
     },
     {
       "source": "/(.*)",
       "headers": [
         { "key": "X-Content-Type-Options", "value": "nosniff" },
-        { "key": "Referrer-Policy", "value": "no-referrer" }
+        { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" },
+        { "key": "Permissions-Policy", "value": "camera=(), microphone=(), geolocation=()" }
       ]
     }
   ]

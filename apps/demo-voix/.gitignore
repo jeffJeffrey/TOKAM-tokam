@@ -1,0 +1,6 @@
+# Built site (pnpm --filter @tokam/demo-voix build)
+dist/
+# On-device models and runtime (~190 MB): fetched by outils/telecharger-modeles.sh, never committed
+vendor/
+.env*
+tokam-voix-autonome.html

@@ -1,0 +1,187 @@
+{
+  "numero": 5,
+  "titre": "Planification des ressources et priorisation des besoins de l'enfant",
+  "objectifs": [
+    "Objectif général : amener les parents à mieux gérer leurs ressources en prenant en compte les besoins spécifiques de l'enfant.",
+    "Fournir aux parents les connaissances de base en matière d'économie sociale/familiale.",
+    "Aider les parents à élaborer le budget familial et à le respecter.",
+    "Aider les parents à identifier et prioriser les besoins de l'enfant dans l'établissement du budget familial."
+  ],
+  "dureeTotaleMinutes": 120,
+  "slogan": null,
+  "devoirMaison": "1. Chaque participant est encouragé à prendre du temps pour discuter avec son partenaire et ses enfants en vue de préparer le budget familial. 2. Dans votre groupe de soutien, discutez autour des étapes pour établir un budget familial et soutenez-vous mutuellement pour aider chaque membre du groupe à établir son budget.",
+  "messagesCles": [
+    "Le bien-être et l'épanouissement de la famille et des enfants passent par une bonne organisation de la gestion des revenus.",
+    "L'identification et la priorisation des besoins de l'enfant contribuent au bon développement physique, psychique et émotionnel de l'enfant."
+  ],
+  "sequences": [
+    {
+      "ordre": 1,
+      "titre": "Accueil et installation des participants — mot de bienvenue et présentation de l'agenda",
+      "type": "accueil",
+      "dureeMinutes": 5,
+      "responsable": "animateur",
+      "scriptAnimation": "TODO_CONTENU_MINPROFF — le guide liste cette séquence au déroulement séquentiel du module 5 (p. 59) sans en donner le script. La préparation (p. 58) demande d'inviter les conjoints et de faire un bref rappel du module précédent.",
+      "segmentsAudio": [
+        "m05-s01-accueil-fr",
+        "m05-s01-accueil-pcm",
+        "m05-s01-accueil-ybb"
+      ]
+    },
+    {
+      "ordre": 2,
+      "titre": "Séquence 1 : Brainstorming sur les concepts clés",
+      "type": "brainstorming",
+      "dureeMinutes": 10,
+      "responsable": "animateur",
+      "scriptAnimation": "Echangez brièvement avec les participants en leur demandant ce qu'ils savent des concepts suivants : la famille, le budget familial, la gestion de l'argent, les sources de revenus, les dépenses majeures, les charges fixes et les charges variables.\n\nFamille : ménage comprenant au moins deux personnes et constituée soit d'un couple vivant au sein du ménage, avec le cas échéant son ou ses enfant(s) appartenant au même ménage ; soit d'un adulte avec son ou ses enfant(s) appartenant au même ménage (famille monoparentale) ; ensemble de personnes unies par un lien de parenté ou d'alliance.\n\nBudget familial : ensemble des ressources et dépenses de la famille. Généralement, le budget familial est calculé mensuellement.\n\nGestion de l'argent : processus de planification de l'utilisation de son argent.\n\nSources de revenus pour les familles : salaires, aide sociale, intérêts sur l'épargne ou les investissements, cadeaux et héritages, produits issus de l'agriculture, de la pêche, de l'élevage et de l'artisanat.\n\nDépenses majeures de la famille : logement, ameublement, entretien et réparations, nourriture, vêtements, transport, éducation, soins personnels et soins de santé, impôts, sécurité, cadeaux, crédit de communication, eau et électricité, loisirs…\n\nCharges fixes : dépenses déterminées à l'avance et effectuées sur une base régulière.\n\nCharges variables : dépenses non fixées à l'avance pouvant être rajustées ou éliminées lors d'un changement de budget.\n\nPuisque la taille des familles, les revenus familiaux et les modes de vie diffèrent, la proportion des revenus dépensés pour différents besoins et désirs varie considérablement.",
+      "segmentsAudio": [
+        "m05-s02-concepts-fr",
+        "m05-s02-concepts-pcm",
+        "m05-s02-concepts-ybb"
+      ]
+    },
+    {
+      "ordre": 3,
+      "titre": "Brise-glace : animation communautaire (danse, chant et encouragement)",
+      "type": "brise_glace",
+      "dureeMinutes": 5,
+      "responsable": "les_deux",
+      "scriptAnimation": "Animation communautaire : danse, chant et encouragement.",
+      "segmentsAudio": [
+        "m05-s03-brise-glace-fr",
+        "m05-s03-brise-glace-pcm",
+        "m05-s03-brise-glace-ybb"
+      ],
+      "notes": "Le guide ne détaille pas l'animation."
+    },
+    {
+      "ordre": 4,
+      "titre": "Séquence 2 : Élaboration et gestion du budget familial",
+      "type": "travaux_groupe",
+      "dureeMinutes": 35,
+      "responsable": "animateur",
+      "scriptAnimation": "Les parents vont apprendre à faire un budget sur la base de leurs revenus et de leurs dépenses.\n\nComment élaborer un budget familial ?\n\nDans l'élaboration du budget familial, les dépenses doivent correspondre aux revenus. Il devrait satisfaire vos besoins et tenir compte de vos objectifs.\n\nLes étapes de préparation et de mise en application d'un budget sont les suivantes :\n\n- Estimez votre revenu (s'il est variable, utilisez une moyenne) ;\n\n- Dressez la liste de vos dépenses (charges fixes et charges variables) ;\n\n- Décidez d'une somme à épargner;\n\n- Respectez le budget aussi fidèlement que possible ;\n\n- Enregistrez vos dépenses et comparez-les avec les sommes que vous aviez prévues dans votre budget ;\n\n- Faites les rajustements nécessaires, soit dans le budget, soit dans vos dépenses, jusqu'à ce que vous obteniez un plan qui vous convient.\n\nEn bref, les budgets sont faits pour vous aider, et non pour vous compliquer l'existence. Pour y arriver, vous devez réviser votre budget régulièrement afin qu'il reflète les changements dans vos dépenses et les changements dans vos revenus. Si votre budget ne vous convient pas, analysez ce qui vous rend mécontent et changez-le. Souvenez-vous que les budgets sont des plans pour les dépenses futures et qu'ils servent à vous aider à atteindre vos objectifs.\n\nPratique : dessinez l'arbre des dépenses et revenus de la famille\n\n1. Divisez les participants dans des groupes de 4 ou 5 personnes. Demandez aux groupes de choisir une personne pour jouer le rôle du chef de ménage (homme ou femme), une autre personne pour jouer le rôle du mari ou de l'épouse et les autres pour jouer le rôle des enfants.\n\n2. Donnez à chaque groupe un papier flip chart.\n\n3. « L'arbre des revenus et dépenses »\n\nMéthode :\n\nDessinez l'arbre et expliquez aux participants que l'arbre tire l'eau qui lui est nécessaire du sol par ses racines, l'eau passe par le tronc jusqu'aux branches pour faire germer les feuilles et éventuellement les fleurs et fruits. Ainsi l'argent entre dans un ménage et est affecté à une variété de dépenses. Le tronc peut représenter le centre décisionnel, c'est-à-dire là où se prennent les décisions relatives aux dépenses, idéalement la famille entière.\n\nExpliquez que les racines représentent les revenus du ménage.\n\nChaque groupe doit donc représenter (écrire ou dessiner) au niveau des racines de l'arbre, les différentes sources de revenus financiers de leur ménage.\n\nIl faut inclure les revenus des adultes (c'est l'occasion de discuter de comment utiliser les revenus des enfants qui travaillent avec une précision que nous ne devons pas soutenir le travail des enfants ! La place de l'enfant est à l'école).\n\n4. Expliquez que les branches représentent les dépenses du ménage.\n\nChaque groupe doit donc représenter au niveau des branches de l'arbre les différents types de dépenses (écrire ou dessiner). Pour définir les dépenses, il faut d'abord discuter des différentes dépenses dans le ménage et mettre sur les branches d'en haut les dépenses les plus importantes et sur les branches d'en bas les dépenses les moins importantes. Tout le monde doit être d'accord avant de dessiner sur la feuille.\n\n5. Demandez à un ou deux groupes de présenter leur travail. Quand tous les groupes ont fini, discutez des questions suivantes : Qui prend les décisions sur les dépenses dans le ménage ? Qui prend les décisions sur les priorités des dépenses ? Est-ce que les enfants ont la possibilité d'exprimer leurs besoins ?",
+      "segmentsAudio": [
+        "m05-s04-budget-fr",
+        "m05-s04-budget-pcm",
+        "m05-s04-budget-ybb"
+      ],
+      "notes": "Le tableau désigne l'animateur comme responsable alors que la pratique se fait en groupes « familles » de 4 ou 5 personnes."
+    },
+    {
+      "ordre": 5,
+      "titre": "Séquence 3 : Comment identifier et prioriser les besoins de l'enfant dans le budget familial ?",
+      "type": "travaux_groupe",
+      "dureeMinutes": 35,
+      "responsable": "animateur",
+      "scriptAnimation": "Sur la base des budgets de la famille que les participants ont dessinés, examinez ensemble si les besoins des enfants ont bien été pris en compte.\n\nDiscutez avec les parents des dépenses clés pour les enfants.\n\n1. Quelles sont les grandes dépenses pour un enfant ? Quelles sont les périodes de l'année au cours desquelles il faut trouver plus d'argent pour répondre aux besoins des enfants ?\n\nComment est-ce que les participants s'organisent pour répondre aux besoins de leurs enfants ?\n\n2. Est-ce qu'on peut impliquer les enfants dans la planification budgétaire ? Est-ce qu'ils peuvent aider la famille à faire des économies ?\n\nAssurez-vous que le budget familial prend en compte les dépenses pour les enfants.\n\n1. Demandez aux participants de retourner dans leurs groupes de « familles », mais cette fois-ci quelqu'un d'autre doit être le/la chef de ménage.\n\n2. Demandez à chaque « famille » de revisiter son arbre de revenus et dépenses afin d'intégrer les dépenses pour les enfants et d'associer aux revenus et aux dépenses un montant en vue d'obtenir un budget pour une famille avec 5 enfants pour une période d'un mois ou une semaine. Expliquez aux participants qu'il faut regarder chaque dépense dans l'arbre et calculer un montant par semaine ou par mois qui est utilisé pour cette dépense.\n\n3. Demandez à un ou deux groupes de présenter leurs budgets en plénière.\n\nDemandez aux « chefs de ménage » d'expliquer comment ils ont préparé ce budget.\n\n4. Présentez les trois principes fondamentaux de l'élaboration d'un budget ci-dessous (Vous pouvez aussi les marquer sur un flip chart).\n\nPRINCIPES FONDAMENTAUX DE L'ELABORATION D'UN BUDGET\n\n1. Un budget doit être basé sur les dépenses et prix réels.\n\n2. Un budget doit inclure toutes les prévisions nécessaires (dépenses hebdomadaires et imprévus/urgences).\n\n3. Un budget doit être élaboré de façon participative et tenir compte des besoins des enfants.",
+      "segmentsAudio": [
+        "m05-s05-besoins-enfant-fr",
+        "m05-s05-besoins-enfant-pcm",
+        "m05-s05-besoins-enfant-ybb"
+      ]
+    },
+    {
+      "ordre": 6,
+      "titre": "Séquence 4 : Partage d'expérience : respecter son budget familial",
+      "type": "brainstorming",
+      "dureeMinutes": 20,
+      "responsable": "les_deux",
+      "scriptAnimation": "Il ne suffit pas d'élaborer le budget familial, mais il est important de le respecter. C'est là où se situe la difficulté pour plusieurs parents. Le budget familial peut subir le contrecoup des dépenses urgentes non prévues, des ressources perdues. Comment le parent peut-il gérer ces aléas mais surtout quelles sont les astuces ?\n\nEn petits groupes ou en plénière, encouragez les parents à partager les astuces qu'ils ont développées au fil du temps pour respecter leur budget.\n\nDressez la liste de ces astuces sur un flip chart ou au tableau pour souvenir.",
+      "segmentsAudio": [
+        "m05-s06-respecter-budget-fr",
+        "m05-s06-respecter-budget-pcm",
+        "m05-s06-respecter-budget-ybb"
+      ]
+    },
+    {
+      "ordre": 7,
+      "titre": "Évaluation de la session",
+      "type": "evaluation_session",
+      "dureeMinutes": 5,
+      "responsable": "animateur",
+      "scriptAnimation": "L'évaluation se fait dans le cadre d'une petite discussion de fin de session avec le groupe autour de 4 questions :\n\n1. Qu'est-ce que j'ai aimé le plus durant la session ?\n\n2. Quelle question j'aurais aimé poser mais je n'ai pas eu le temps ou l'opportunité ?\n\n3. Qu'ai-je appris aujourd'hui ?\n\n4. Tout autre commentaire ou suggestion ?\n\nMessages clés :\n\n1. Le bien-être et l'épanouissement de la famille et des enfants passent par une bonne organisation de la gestion des revenus.\n\n2. L'identification et la priorisation des besoins de l'enfant contribuent au bon développement physique, psychique et émotionnel de l'enfant.",
+      "segmentsAudio": [
+        "m05-s07-evaluation-fr",
+        "m05-s07-evaluation-pcm",
+        "m05-s07-evaluation-ybb"
+      ]
+    },
+    {
+      "ordre": 8,
+      "titre": "Devoir à faire à la maison",
+      "type": "devoir",
+      "dureeMinutes": 5,
+      "responsable": "animateur",
+      "scriptAnimation": "Point d'action / travail à faire à la maison :\n\n1. Chaque participant est encouragé à prendre du temps pour discuter avec son partenaire et ses enfants en vue de préparer le budget familial.\n\n2. Dans votre groupe de soutien, discutez autour des étapes pour établir un budget familial et soutenez-vous mutuellement pour aider chaque membre du groupe à établir son budget.",
+      "segmentsAudio": [
+        "m05-s08-devoir-fr",
+        "m05-s08-devoir-pcm",
+        "m05-s08-devoir-ybb"
+      ]
+    }
+  ],
+  "pages": {
+    "debut": 57,
+    "fin": 63
+  },
+  "materiel": [
+    "Flip charts et markers",
+    "Cartes conseils"
+  ],
+  "questionsEvaluation": [
+    {
+      "question": "Qu'est-ce que j'ai aimé le plus durant la session ?"
+    },
+    {
+      "question": "Quelle question j'aurais aimé poser mais je n'ai pas eu le temps ou l'opportunité ?"
+    },
+    {
+      "question": "Qu'ai-je appris aujourd'hui ?"
+    },
+    {
+      "question": "Tout autre commentaire ou suggestion ?"
+    }
+  ],
+  "fichesParent": [
+    {
+      "id": "m05-r01-faire-budget",
+      "question": "Comment faire un budget pour ma famille ?",
+      "reponse": "Estimez votre revenu ; s'il est variable, utilisez une moyenne. Dressez la liste de vos dépenses, fixes et variables. Décidez d'une somme à épargner. Respectez le budget aussi fidèlement que possible, notez vos dépenses et comparez-les avec ce que vous aviez prévu. Puis faites les rajustements nécessaires jusqu'à obtenir un plan qui vous convient.",
+      "sourcePages": [
+        61
+      ],
+      "sequenceOrdre": 4
+    },
+    {
+      "id": "m05-r02-principes-budget",
+      "question": "Qu'est-ce qu'un bon budget familial ?",
+      "reponse": "Un budget doit être basé sur les dépenses et les prix réels. Il doit inclure toutes les prévisions nécessaires, les dépenses de chaque semaine et les imprévus ou urgences. Et il doit être élaboré de façon participative, en tenant compte des besoins des enfants.",
+      "sourcePages": [
+        63
+      ],
+      "sequenceOrdre": 5
+    },
+    {
+      "id": "m05-r03-travail-enfants",
+      "question": "Mon enfant peut-il travailler pour aider la famille ?",
+      "reponse": "Le budget de la famille repose sur les revenus des adultes. Nous ne devons pas soutenir le travail des enfants : la place de l'enfant est à l'école.",
+      "sourcePages": [
+        62
+      ],
+      "sequenceOrdre": 4
+    },
+    {
+      "id": "m05-r04-impliquer-enfants",
+      "question": "Faut-il parler du budget avec mes enfants ?",
+      "reponse": "Oui. Prenez le temps de discuter avec votre partenaire et vos enfants pour préparer le budget familial. Les enfants doivent pouvoir exprimer leurs besoins, et ils peuvent aider la famille à faire des économies. Identifier et prioriser les besoins de l'enfant contribue à son bon développement physique, psychique et émotionnel.",
+      "sourcePages": [
+        62,
+        63
+      ],
+      "sequenceOrdre": 5
+    }
+  ],
+  "notes": "Le guide n'annonce pas de durée totale : 120 min est la somme du tableau (p. 59). Pas de séquence d'évaluation du devoir précédent au tableau (le « bref rappel du module précédent » figure dans la préparation). Responsable « animateur » pour des séquences pratiquées en groupes."
+}

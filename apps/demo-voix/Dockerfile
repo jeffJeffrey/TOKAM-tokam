@@ -1,26 +1,18 @@
-# Demo-voix : page statique, aucun service applicatif.
-#
-# Il n'y a ni API, ni base de donnees, ni cle d'API a fournir : l'index de
-# recuperation voyage avec la page. C'est deliberé — la demonstration doit tenir
-# devant un jury sans dependre du reseau de la salle.
+# TOKAM Voix : site statique (pnpm --filter @tokam/demo-voix build -> dist/).
+# Ni API, ni base, ni secret : l'index, les voix et les modeles voyagent avec la page.
 FROM nginx:1.27-alpine
-
-COPY index.html /usr/share/nginx/html/
-COPY demo-voix.js /usr/share/nginx/html/
-COPY index-corpus.json /usr/share/nginx/html/
-
-# Le pack audio du corpus, quand il existera. Le repertoire peut etre vide :
-# la page annonce alors « 0 enregistres » au lieu de casser.
-COPY corpus-audio/ /usr/share/nginx/html/corpus/audio/
-
-RUN printf '%s\n' \
+COPY dist/ /usr/share/nginx/html/
+RUN rm -f /usr/share/nginx/html/vercel.json /usr/share/nginx/html/.vercelignore && \
+  printf '%s\n' \
+  'types { application/wasm wasm; audio/ogg opus; }' \
   'server {' \
   '  listen 80;' \
   '  root /usr/share/nginx/html;' \
   '  add_header X-Content-Type-Options nosniff;' \
-  '  add_header X-Frame-Options DENY;' \
+  '  add_header Cross-Origin-Opener-Policy same-origin;' \
+  '  add_header Cross-Origin-Embedder-Policy credentialless;' \
   '  location / { try_files $uri $uri/ =404; }' \
-  '  location ~* \.(opus|mp3|wav)$ { add_header Cache-Control "public, max-age=604800"; }' \
+  '  location /vendor/ { add_header Cache-Control "public, max-age=31536000, immutable"; add_header Cross-Origin-Opener-Policy same-origin; add_header Cross-Origin-Embedder-Policy credentialless; }' \
+  '  location = /sw.js { add_header Cache-Control "no-cache"; }' \
   '}' > /etc/nginx/conf.d/default.conf
-
 EXPOSE 80

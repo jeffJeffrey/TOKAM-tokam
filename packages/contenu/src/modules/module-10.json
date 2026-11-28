@@ -1,0 +1,210 @@
+{
+  "numero": 10,
+  "titre": "Accompagner son enfant à affronter les défis de l'adolescence",
+  "objectifs": [
+    "Objectif général : aider les participants à développer des aptitudes, attitudes et pratiques nécessaires pour un encadrement bienveillant de leurs enfants pendant la période de l'adolescence.",
+    "Doter les parents des compétences nécessaires leur permettant d'accompagner leurs enfants à faire face aux défis de l'adolescence.",
+    "Outiller les adolescents de compétences de vie pour mieux affronter les défis de l'adolescence."
+  ],
+  "dureeTotaleMinutes": 135,
+  "slogan": null,
+  "devoirMaison": "Passez du temps avec vos adolescents et demandez-leur ce qu'ils attendent de vous en tant que parent. À votre tour, dites-leur ce qu'un parent attend de son enfant devenu adolescent. Discutez ensemble des défis auxquels l'adolescent fait face et des moyens d'y faire face. Prenez du temps pour avoir un dialogue franc avec vos enfants : cela augmentera leur confiance et leur estime de soi.",
+  "messagesCles": [
+    "Les parents ont un rôle important à jouer dans l'accompagnement de leurs enfants à mieux faire face aux défis de l'adolescence.",
+    "Une bonne connaissance par les parents des changements liés à la période d'adolescence permet de comprendre les attentes de leur enfant et de lui fournir un encadrement adéquat nécessaire à son épanouissement.",
+    "La prise en compte des attentes des parents et des adolescents renforce la confiance mutuelle, l'estime de soi et aide les adolescents à développer leurs capacités à se prendre en charge et à mieux gérer les défis qui se présentent à eux.",
+    "Tous les parents et tuteurs, indépendamment du sexe ou de la culture, ont la capacité d'établir une relation harmonieuse avec leur enfant facilitant son passage de l'enfance à l'adolescence.",
+    "Le renforcement des capacités parentales leur permettra d'améliorer la qualité de la relation avec leur enfant."
+  ],
+  "sequences": [
+    {
+      "ordre": 1,
+      "titre": "Accueil et installation des participants — mot de bienvenue et présentation de l'agenda",
+      "type": "accueil",
+      "dureeMinutes": 10,
+      "responsable": "animateur",
+      "scriptAnimation": "• Salutations.\n\n• Recueillir les avis des uns et des autres sur la session passée (revoir le travail à faire à la maison au besoin), faire un rappel de la session passée.\n\nPrésentation du sujet : Dans cette session, nous allons apprendre à accompagner nos enfants à affronter les défis de l'adolescence. L'adolescence est une période qui sépare l'enfance et l'âge adulte, marquée par la maturité sexuelle. Elle est comprise entre 10 et 19 ans (OMS). En effet, les adolescent(e)s ont des besoins spécifiques et doivent faire face à de nombreux défis : gestion de la santé sexuelle et reproductive, usage de l'alcool, des drogues et stupéfiants, pratiques culturelles néfastes (mutilations génitales féminines, mariages d'enfants…), violences et abus, y compris les violences basées sur le genre, influence des réseaux sociaux, etc. Nous allons voir comment aider nos enfants à surmonter ces défis.",
+      "segmentsAudio": [
+        "m10-s01-accueil-fr",
+        "m10-s01-accueil-pcm",
+        "m10-s01-accueil-ybb"
+      ]
+    },
+    {
+      "ordre": 2,
+      "titre": "Séquence 1 : Brainstorming sur les concepts clés",
+      "type": "brainstorming",
+      "dureeMinutes": 10,
+      "responsable": "animateur",
+      "scriptAnimation": "Demandez aux participants comment ils définissent l'adolescence, la sexualité, les Violences Basées sur le Genre (VBG), les défis, les fléaux sociaux, etc. Prenez le point de vue de quelques participants, faites un résumé et dites-leur que les séquences qui suivent vont permettre de mieux comprendre la thématique de la journée.",
+      "segmentsAudio": [
+        "m10-s02-concepts-fr",
+        "m10-s02-concepts-pcm",
+        "m10-s02-concepts-ybb"
+      ]
+    },
+    {
+      "ordre": 3,
+      "titre": "Séquence 2 : Craintes et espoirs",
+      "type": "travaux_groupe",
+      "dureeMinutes": 20,
+      "responsable": "animateur",
+      "scriptAnimation": "Demandez aux parents et aux adolescents de travailler en groupe sur les craintes et espoirs. Un groupe travaille sur les craintes et espoirs des parents et l'autre sur les craintes et espoirs des adolescents. Après dix minutes de discussion, demandez au représentant de chaque groupe de faire le compte rendu du travail du groupe.\n\nDemandez aux parents : que pensez-vous des craintes des adolescents ? Sont-elles justifiées ? Comment pensez-vous accompagner les espoirs de vos adolescents à devenir réalité ?\n\nDemandez aux adolescents : que pensez-vous des craintes des parents ? Sont-elles justifiées ? Que pensez-vous des espoirs qu'ils ont vous concernant ? Quel accompagnement attendez-vous de vos parents pour que vos espoirs deviennent réalité ?",
+      "segmentsAudio": [
+        "m10-s03-craintes-espoirs-fr",
+        "m10-s03-craintes-espoirs-pcm",
+        "m10-s03-craintes-espoirs-ybb"
+      ]
+    },
+    {
+      "ordre": 4,
+      "titre": "Brise-glace",
+      "type": "brise_glace",
+      "dureeMinutes": 5,
+      "responsable": "les_deux",
+      "scriptAnimation": "TODO_CONTENU_MINPROFF — le guide liste ce brise-glace au déroulement séquentiel (p. 102) sans en décrire le contenu.",
+      "segmentsAudio": [
+        "m10-s04-brise-glace-fr",
+        "m10-s04-brise-glace-pcm",
+        "m10-s04-brise-glace-ybb"
+      ]
+    },
+    {
+      "ordre": 5,
+      "titre": "Séquence 3 : Vie sexuelle, santé reproductive et violences basées sur le genre",
+      "type": "expose",
+      "dureeMinutes": 30,
+      "responsable": "animateur",
+      "scriptAnimation": "Le sujet de la sexualité semble être tabou dans la plupart des ménages et communautés. Cela est lié au fait que de nombreux parents pensent que parler de sexualité se résume à parler de rapports sexuels.\n\nA cet effet, dire aux participants que parler de sexualité aux enfants c'est :\n\n- Leur donner des connaissances nécessaires leur permettant de prendre soin de leur corps (exemple : comment laver les parties intimes et sous-vêtements) ;\n\n- Les informer sur les attitudes qui pourraient constituer un risque/danger pour les organes de reproduction et partant, réduire leurs chances de procréer, évoquer les avortements, les grossesses précoces et les risques auxquels ils exposent) ;\n\n- Les doter de savoir-faire nécessaire pour leur épanouissement sexuel et à leur bien-être (parler des méthodes contraceptives et de la gestion de l'hygiène menstruelle) ;\n\n- Les outiller sur les savoirs–être en lien avec la sexualité (la pudeur, le respect…).\n\nSouligner que les sujets de discussion doivent être adaptés à l'âge de l'enfant :\n\n- Pour les petits enfants (03-10 ans), leur montrer comment faire la toilette intime, comment laver les sous-vêtements et attirer leur attention sur les attitudes suspectes (attouchements) ;\n\n- Pour les adolescents (11-16 ans) : discuter des transformations liées à la puberté et de ses implications, de la gestion de l'hygiène menstruelle.\n\nComment assurer son hygiène menstruelle ?\n\n1- Utiliser les serviettes hygiéniques lavables ou non, de préférence en coton ;\n\n2- Les changer 02 à 03 fois par jour selon le flux de saignement ;\n\n3- Au coucher, s'allonger sur le côté et non sur le ventre ou le dos ;\n\n4- Laver les serviettes usées, bien les emballer et les jeter dans la poubelle.\n\nImpact des rapports sexuels précoces et des VBG sur la santé de reproduction des adolescents\n\nAu regard de la précocité des adolescents/jeunes en ce qui concerne les rapports sexuels, de la recrudescence des mariages d'enfants dans certaines communautés, il est pertinent d'interpeller les participants sur les conséquences que lesdits comportements pourraient avoir sur leur santé.\n\nPour ce faire, demandez aux participants ce qu'ils pensent des violences basées sur le genre, notamment l'excision et d'autres pratiques néfastes d'une part, et des rapports sexuels précoces d'autre part.\n\nServez-vous du tableau ci-après pour apporter des éclaircissements (pratique — conséquences — observations) :\n\n1. Rapports sexuels précoces — grossesses précoces, IST, avortement, fistules obstétricales — reporter le premier rapport sexuel le plus tard possible a pour avantage de promouvoir la santé sexuelle et reproductive (éviter les IST, etc.) d'une part et l'éducation d'autre part.\n\n2. Mariages précoces (mariages d'enfants) — faible niveau d'éducation, abandon scolaire, grossesses précoces, fistules obstétricales, augmentation de la mortalité maternelle et infantile — prévenir le mariage d'enfants, c'est favoriser la réalisation de leurs droits et garantir leur avenir.\n\n3. Mutilations génitales féminines — traumatisme physique et psychologique, IST — dire non aux MGF, c'est œuvrer pour la santé et l'épanouissement.\n\n4. Repassage des seins — malformations, cancer du sein et traumatisme — lutter contre cette pratique participe de la promotion de la santé et du bien-être de l'enfant.\n\n5. Violences sexuelles — grossesses, IST, détresse psychologique, échecs — lutter contre cette pratique participe de la promotion de la santé et du bien-être de l'enfant.\n\nQuestions :\n\n1. Que feriez-vous si votre enfant est victime de violence ?\n\n2. Comment éviter que nos enfants soient victimes de violence ?\n\nRôle des parents dans la gestion de la puberté\n\nLa puberté est une période délicate du développement de l'enfant. Au cours de cette période, l'enfant qui est en quête d'identité et de repères a besoin d'un encadrement plus accru des parents, de la famille et de la communauté éducative.\n\nDites aux parents qu'ils doivent faire preuve d'écoute, de patience et de dialogue. Ils doivent surtout s'informer sur l'environnement (fréquentations) et les centres d'intérêt de l'enfant.\n\nAvant d'achever la session, échangez avec les participants sur la question suivante : quels rôles peuvent jouer les parents pour aider les adolescents à gérer leur puberté ?\n\nInvitez les parents à se remémorer quelques minutes leur adolescence : quelles étaient leurs peurs ? Qu'est-ce qu'ils auraient aimé avoir comme information de leurs parents ? Invitez les parents à noter ces différents éléments pour en discuter en retour avec leur propre enfant.",
+      "segmentsAudio": [
+        "m10-s05-sante-sexuelle-fr",
+        "m10-s05-sante-sexuelle-pcm",
+        "m10-s05-sante-sexuelle-ybb"
+      ],
+      "notes": "Le guide pose la question « Que feriez-vous si votre enfant est victime de violence ? » sans y répondre. Dans TOKAM, tout signalement de violence relève du module d'alerte et d'un contact humain, jamais d'une réponse automatique."
+    },
+    {
+      "ordre": 6,
+      "titre": "Séquence 4 : Influence des réseaux sociaux",
+      "type": "brainstorming",
+      "dureeMinutes": 20,
+      "responsable": "les_deux",
+      "scriptAnimation": "Les réseaux sociaux sont un élément incontournable à prendre en compte dans l'accompagnement des adolescents. En effet, ils jouent un rôle de soutien social, bénéfique à la santé mentale des adolescents. Ils contribuent également positivement aux relations, avec une simplification de la communication avec la famille et les pairs.\n\nToutefois, les réseaux sociaux peuvent également impacter temporairement ou durablement les jeunes. Si le jeune n'est pas protégé, il est exposé aux mauvaises personnes et à un contenu sensible, non approprié à son âge, il y a un grand risque qu'il soit en danger.\n\nDemander aux participants :\n\n- Que savez-vous des réseaux sociaux ?\n\n- Etes-vous prêts à acheter un Smartphone à votre enfant ?\n\n- Les réseaux sociaux sont-ils importants pour votre enfant ?",
+      "segmentsAudio": [
+        "m10-s06-reseaux-sociaux-fr",
+        "m10-s06-reseaux-sociaux-pcm",
+        "m10-s06-reseaux-sociaux-ybb"
+      ]
+    },
+    {
+      "ordre": 7,
+      "titre": "Séquence 5 : Accompagner les adolescents dans leurs projets de vie",
+      "type": "travaux_groupe",
+      "dureeMinutes": 30,
+      "responsable": "les_deux",
+      "scriptAnimation": "Un projet de vie est un document qui compile ce que nous voulons être et ce que nous allons faire pour y parvenir.\n\nC'est un projet personnel définissant les objectifs à atteindre, prenant en compte les valeurs et les souhaits profonds de la personne.\n\nDemandez aux participants scindés en deux groupes (parents et adolescents) :\n\nAux parents :\n\n- Pensez-vous à l'avenir de votre enfant ?\n\n- Avez-vous déjà discuté du projet de vie avec votre enfant ? si oui, comment pensez-vous l'aider à réaliser ce projet ? Si non, pourquoi ?\n\nAux adolescents :\n\n- Quels sont vos projets de vie ?\n\n- Que comptez-vous faire pour les réaliser ?\n\n- Avez-vous parlé de vos projets de vie avec vos parents ?",
+      "segmentsAudio": [
+        "m10-s07-projet-de-vie-fr",
+        "m10-s07-projet-de-vie-pcm",
+        "m10-s07-projet-de-vie-ybb"
+      ]
+    },
+    {
+      "ordre": 8,
+      "titre": "Évaluation de la session",
+      "type": "evaluation_session",
+      "dureeMinutes": 5,
+      "responsable": "animateur",
+      "scriptAnimation": "Trois (03) participants sont invités à partager devant les autres leurs expériences sur les thématiques développées. Le 1er, un parent, parle de comment il aborde l'éducation sexuelle avec ses enfants. La 2e, une fille, partage une expérience vécue de violence basée sur le genre. Le 3e, un garçon, parle de son expérience avec les réseaux sociaux.\n\nAyez une brève discussion avec le groupe sur les points suivants :\n\n• Qu'avez-vous le plus aimé de la session d'aujourd'hui ?\n\n• Qu'avez-vous le moins aimé ?\n\n• Y a-t-il quelque chose que vous n'avez pas appris ou un sujet qui n'a pas été abordé aujourd'hui et sur lequel vous souhaiteriez qu'on revienne ?\n\nMessages clés :\n\n• Les parents ont un rôle important à jouer dans l'accompagnement de leurs enfants à mieux faire face aux défis de l'adolescence.\n\n• Une bonne connaissance par les parents des changements liés à la période d'adolescence permet de comprendre les attentes de leur enfant et de lui fournir un encadrement adéquat nécessaire à son épanouissement.\n\n• La prise en compte des attentes des parents et des adolescents renforce la confiance mutuelle, l'estime de soi et aide les adolescents à développer leurs capacités à se prendre en charge et à mieux gérer les défis qui se présentent à eux.\n\n• Tous les parents et tuteurs, indépendamment du sexe ou de la culture, ont la capacité d'établir une relation harmonieuse avec leur enfant facilitant son passage de l'enfance à l'adolescence.\n\n• Le renforcement des capacités parentales leur permettra d'améliorer la qualité de la relation avec leur enfant.",
+      "segmentsAudio": [
+        "m10-s08-evaluation-fr",
+        "m10-s08-evaluation-pcm",
+        "m10-s08-evaluation-ybb"
+      ],
+      "notes": "Le témoignage public d'une adolescente sur une violence vécue expose une victime devant le groupe : point à faire valider par le MINPROFF (consentement, protection, orientation vers un travailleur social)."
+    },
+    {
+      "ordre": 9,
+      "titre": "Devoir à faire à la maison",
+      "type": "devoir",
+      "dureeMinutes": 5,
+      "responsable": "animateur",
+      "scriptAnimation": "L'animateur donne aux participants des indications sur le devoir à faire à la maison :\n\n1- Vous êtes invités à passer du temps avec vos adolescents et leur poser la question de savoir ce qu'ils attendent de vous en tant que parent. À votre tour, dites-leur ce qu'un parent attend de son enfant devenu adolescent. Discutez ensemble des défis auxquels l'adolescent fait face et explorez les moyens pour y faire face.\n\n2- Prenez du temps pour avoir un dialogue franc avec vos enfants, cela augmentera leur confiance et leur estime de soi.",
+      "segmentsAudio": [
+        "m10-s09-devoir-fr",
+        "m10-s09-devoir-pcm",
+        "m10-s09-devoir-ybb"
+      ]
+    }
+  ],
+  "pages": {
+    "debut": 100,
+    "fin": 107
+  },
+  "materiel": [
+    "Flip charts et markers",
+    "Cartes conseils",
+    "Affiches",
+    "Dépliants"
+  ],
+  "questionsEvaluation": [
+    {
+      "question": "Qu'avez-vous le plus aimé de la session d'aujourd'hui ?"
+    },
+    {
+      "question": "Qu'avez-vous le moins aimé ?"
+    },
+    {
+      "question": "Y a-t-il quelque chose que vous n'avez pas appris ou un sujet qui n'a pas été abordé aujourd'hui et sur lequel vous souhaiteriez qu'on revienne ?"
+    }
+  ],
+  "fichesParent": [
+    {
+      "id": "m10-r01-parler-sexualite",
+      "question": "Comment parler de sexualité à mon enfant ?",
+      "reponse": "Parler de sexualité aux enfants, ce n'est pas seulement parler de rapports sexuels. C'est leur apprendre à prendre soin de leur corps, les informer des risques, et leur apprendre la pudeur et le respect. Adaptez-vous à l'âge : de 3 à 10 ans, montrez la toilette intime et le lavage des sous-vêtements, et mettez-les en garde contre les attouchements. De 11 à 16 ans, parlez de la puberté et de l'hygiène menstruelle.",
+      "sourcePages": [
+        104
+      ],
+      "sequenceOrdre": 5
+    },
+    {
+      "id": "m10-r02-hygiene-menstruelle",
+      "question": "Comment ma fille doit-elle gérer ses règles ?",
+      "reponse": "Utiliser des serviettes hygiéniques, lavables ou non, de préférence en coton. Les changer 2 à 3 fois par jour selon le flux. Au coucher, s'allonger sur le côté et non sur le ventre ou le dos. Laver les serviettes usées, bien les emballer et les jeter dans la poubelle.",
+      "sourcePages": [
+        104,
+        105
+      ],
+      "sequenceOrdre": 5
+    },
+    {
+      "id": "m10-r03-puberte",
+      "question": "Mon enfant entre dans la puberté. Comment l'aider ?",
+      "reponse": "La puberté est une période délicate : l'enfant cherche son identité et ses repères, et il a besoin d'un encadrement plus proche des parents, de la famille et de l'école. Faites preuve d'écoute, de patience et de dialogue. Intéressez-vous à ses fréquentations et à ce qui l'intéresse. Souvenez-vous de vos propres peurs d'adolescent, et parlez-en avec lui.",
+      "sourcePages": [
+        106
+      ],
+      "sequenceOrdre": 5
+    },
+    {
+      "id": "m10-r04-reseaux-sociaux",
+      "question": "Les réseaux sociaux sont-ils dangereux pour mon adolescent ?",
+      "reponse": "Les réseaux sociaux peuvent aider : ils apportent un soutien social et facilitent la communication avec la famille et les amis. Mais si le jeune n'est pas protégé, il est exposé à de mauvaises personnes et à des contenus qui ne sont pas de son âge : il peut être en danger. Discutez avec lui de son usage des réseaux sociaux.",
+      "sourcePages": [
+        106
+      ],
+      "sequenceOrdre": 6
+    },
+    {
+      "id": "m10-r05-projet-de-vie",
+      "question": "Comment aider mon adolescent à préparer son avenir ?",
+      "reponse": "Aidez-le à construire son projet de vie : ce qu'il veut être et ce qu'il va faire pour y parvenir, selon ses valeurs et ses souhaits profonds. Demandez-lui quels sont ses projets et ce qu'il compte faire pour les réaliser, et réfléchissez ensemble à la façon dont vous pouvez l'aider.",
+      "sourcePages": [
+        106
+      ],
+      "sequenceOrdre": 7
+    }
+  ],
+  "notes": "Session ouverte aux adolescents. Le guide n'annonce pas de durée totale : 135 min est la somme du tableau (p. 102), soit plus que les 2 heures des autres sessions. L'adolescence est définie ici comme 10-19 ans (OMS) mais le module 3 donne 12-17 ans et la séquence 3 parle d'adolescents de 11-16 ans. Brise-glace sans contenu. Questions sur la violence sans réponse dans le guide. Témoignage d'une adolescente victime de VBG à faire valider."
+}

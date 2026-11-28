@@ -1,0 +1,30 @@
+{
+  "name": "@tokam/plateforme",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Plateforme TOKAM : espace cours aligne sur le guide MINPROFF, tableau de bord de pilotage, reception de la synchronisation terrain.",
+  "scripts": {
+    "preparer": "tsc -b ../../packages/contenu && node scripts/preparer.mjs",
+    "dev": "pnpm preparer && next dev",
+    "build": "pnpm preparer && next build",
+    "start": "next start",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@tokam/contenu": "workspace:*",
+    "@tokam/core": "workspace:*",
+    "next": "16.4.6",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "zod": "3.25.76"
+  },
+  "devDependencies": {
+    "@types/node": "26.2.0",
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
+    "typescript": "5.9.3",
+    "vitest": "3.2.7"
+  }
+}

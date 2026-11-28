@@ -1,6 +1,8 @@
 import 'package:drift/drift.dart';
 
+import '../domain/indicateurs.dart';
 import '../domain/moteur_session.dart';
+import '../domain/paquet_sync.dart';
 import 'base_locale.dart';
 
 /// Everything a facilitator writes during and after a session.
@@ -13,11 +15,52 @@ class DepotSession {
 
   final BaseLocale _base;
 
+  BaseLocale get base => _base;
+
+  // ---------------------------------------------------------------- groupes
+
+  Future<void> creerGroupe({
+    required String id,
+    required String nom,
+    required String langue,
+    required String commune,
+    DateTime? creeLe,
+    bool demonstration = false,
+  }) {
+    return _base
+        .into(_base.groupes)
+        .insertOnConflictUpdate(
+          GroupesCompanion.insert(
+            id: id,
+            nom: nom,
+            langue: langue,
+            commune: commune,
+            creeLe: (creeLe ?? DateTime.now()).toUtc().toIso8601String(),
+            demonstration: Value(demonstration),
+          ),
+        );
+  }
+
+  Future<List<GroupeLigne>> listerGroupes() => (_base.select(
+    _base.groupes,
+  )..orderBy([(g) => OrderingTerm.asc(g.creeLe)])).get();
+
+  Future<GroupeLigne?> groupe(String id) => (_base.select(
+    _base.groupes,
+  )..where((g) => g.id.equals(id))).getSingleOrNull();
+
+  // ----------------------------------------------------------- participants
+
   Future<void> enregistrerParticipant({
     required String telephoneHache,
     required String commune,
     required String trancheAgeEnfant,
     required String langue,
+    String? groupeId,
+    String? sexe,
+    String role = 'autre',
+    bool? handicapDeclare,
+    DateTime? inscritLe,
   }) {
     return _base
         .into(_base.participants)
@@ -27,35 +70,124 @@ class DepotSession {
             commune: commune,
             trancheAgeEnfant: trancheAgeEnfant,
             langue: langue,
+            groupeId: Value(groupeId),
+            sexe: Value(sexe),
+            role: Value(role),
+            handicapDeclare: Value(handicapDeclare),
+            inscritLe: Value(
+              (inscritLe ?? DateTime.now()).toUtc().toIso8601String(),
+            ),
           ),
         );
   }
 
-  /// Parents registered on this device, in registration order.
-  Future<List<ParticipantLigne>> listerParticipants() =>
-      _base.select(_base.participants).get();
+  /// Parents registered on this device, in registration order. With
+  /// [groupeId], only that group's parents.
+  Future<List<ParticipantLigne>> listerParticipants({String? groupeId}) {
+    final requete = _base.select(_base.participants)
+      ..orderBy([(p) => OrderingTerm.asc(p.inscritLe)]);
+    if (groupeId != null) {
+      requete.where((p) => p.groupeId.equals(groupeId));
+    }
+    return requete.get();
+  }
 
   /// Maximum parents per facilitator per cycle, per the guide. Enforced by the
   /// registration screen, and stated here so the rule sits next to the data.
   static const int tailleMaxGroupe = 20;
 
+  /// Opens a session, or reopens it when it already exists: reopening keeps
+  /// what was already recorded instead of wiping a session in progress.
   Future<void> ouvrirSession({
     required String id,
     required double moduleNumero,
     required String facilitateurRef,
     required DateTime date,
-  }) {
-    return _base
+    String? groupeId,
+  }) async {
+    final existante = await session(id);
+    if (existante != null) return;
+    await _base
         .into(_base.sessions)
-        .insertOnConflictUpdate(
+        .insert(
           SessionsCompanion.insert(
             id: id,
             moduleNumero: moduleNumero,
             facilitateurRef: facilitateurRef,
             date: _jour(date),
             horodatageLocal: date.toUtc().toIso8601String(),
+            groupeId: Value(groupeId),
+            debut: Value(date.toUtc().toIso8601String()),
           ),
         );
+  }
+
+  /// Stamps a session as acknowledged by the platform.
+  Future<void> marquerEnvoyee(String sessionId, DateTime le) =>
+      (_base.update(
+        _base.sessions,
+      )..where((s) => s.id.equals(sessionId))).write(
+        SessionsCompanion(envoyeeLe: Value(le.toUtc().toIso8601String())),
+      );
+
+  Future<SessionLigne?> session(String id) => (_base.select(
+    _base.sessions,
+  )..where((s) => s.id.equals(id))).getSingleOrNull();
+
+  /// Open session of this module for this group, if one was started and not
+  /// closed — the relay continues it rather than starting a second one.
+  Future<SessionLigne?> sessionOuverte(String groupeId, num module) async {
+    final ouvertes =
+        await (_base.select(_base.sessions)..where(
+              (s) =>
+                  s.groupeId.equals(groupeId) &
+                  s.moduleNumero.equals(module.toDouble()) &
+                  s.cloturee.equals(false),
+            ))
+            .get();
+    return ouvertes.isEmpty ? null : ouvertes.last;
+  }
+
+  Future<List<SessionLigne>> listerSessions({String? groupeId}) {
+    final requete = _base.select(_base.sessions)
+      ..orderBy([(s) => OrderingTerm.asc(s.horodatageLocal)]);
+    if (groupeId != null) requete.where((s) => s.groupeId.equals(groupeId));
+    return requete.get();
+  }
+
+  /// Records what happened, as measured by the session engine, and closes the
+  /// session: from now on it waits in the outgoing sync queue.
+  Future<void> cloturerSession({
+    required String sessionId,
+    required DateTime fin,
+    required int sequencesPrevues,
+    required int sequencesRealisees,
+    required double fidelite,
+    required bool devoirRevu,
+    int? evaluationQuestions,
+    double? evaluationMoyenne,
+    List<String> audioJoue = const [],
+  }) async {
+    final existante = await session(sessionId);
+    final debut = DateTime.tryParse(existante?.debut ?? '') ?? fin;
+    final duree = fin.difference(debut).inMinutes;
+    await (_base.update(
+      _base.sessions,
+    )..where((s) => s.id.equals(sessionId))).write(
+      SessionsCompanion(
+        fin: Value(fin.toUtc().toIso8601String()),
+        dureeMinutes: Value(duree < 0 ? 0 : duree),
+        sequencesPrevues: Value(sequencesPrevues),
+        sequencesRealisees: Value(sequencesRealisees),
+        fidelite: Value(fidelite),
+        devoirRevu: Value(devoirRevu),
+        evaluationQuestions: Value(evaluationQuestions),
+        evaluationMoyenne: Value(evaluationMoyenne),
+        audioJoue: Value(audioJoue.join(',')),
+        cloturee: const Value(true),
+        envoyeeLe: const Value(null),
+      ),
+    );
   }
 
   /// Marks attendance. Re-marking overwrites: on a shared device the last word
@@ -80,6 +212,12 @@ class DepotSession {
           ),
         );
   }
+
+  Future<List<PresenceLigne>> toutesLesPresences() =>
+      _base.select(_base.presences).get();
+
+  Future<List<CertificatLigne>> listerCertificats() =>
+      _base.select(_base.certificats).get();
 
   Future<List<PresenceLigne>> presencesDe(String sessionId) {
     return (_base.select(
@@ -161,6 +299,103 @@ class DepotSession {
         ))
         .getSingle();
   }
+
+  // ---------------------------------------------------------------- alertes
+
+  /// Records that the relay alerted a human. The app never answers an alert by
+  /// itself: this row only feeds the follow-up indicators.
+  Future<void> leverAlerte({
+    required String id,
+    required NiveauAlerte niveau,
+    required DestinataireAlerte transmiseA,
+    required String commune,
+    String? groupeId,
+    DateTime? le,
+    StatutAlerte statut = StatutAlerte.transmise,
+    int? delaiPriseEnChargeHeures,
+    bool dejaEnvoyee = false,
+  }) {
+    final quand = (le ?? DateTime.now()).toUtc().toIso8601String();
+    return _base
+        .into(_base.alertes)
+        .insertOnConflictUpdate(
+          AlertesCompanion.insert(
+            id: id,
+            leve: quand,
+            niveau: niveau.code,
+            commune: commune,
+            transmiseA: transmiseA.code,
+            statut: statut.code,
+            groupeId: Value(groupeId),
+            delaiPriseEnChargeHeures: Value(delaiPriseEnChargeHeures),
+            envoyeeLe: Value(dejaEnvoyee ? quand : null),
+          ),
+        );
+  }
+
+  Future<List<AlerteLigne>> listerAlertes({String? groupeId}) {
+    final requete = _base.select(_base.alertes);
+    if (groupeId != null) requete.where((a) => a.groupeId.equals(groupeId));
+    return requete.get();
+  }
+
+  // ------------------------------------------------------------ indicateurs
+
+  /// Everything the relay dashboard shows for one group, computed on the
+  /// device from local records only.
+  Future<IndicateursGroupe> indicateursDuGroupe(
+    String groupeId, {
+    required List<num> cycle,
+  }) async {
+    final parents = await listerParticipants(groupeId: groupeId);
+    final sessions = await listerSessions(groupeId: groupeId);
+    final presences = await toutesLesPresences();
+    final certificats = await listerCertificats();
+    final alertes = await listerAlertes(groupeId: groupeId);
+
+    final presentsParSession = <String, Set<String>>{};
+    for (final presence in presences) {
+      if (!presence.present) continue;
+      presentsParSession
+          .putIfAbsent(presence.sessionId, () => <String>{})
+          .add(presence.telephoneHache);
+    }
+
+    return calculerIndicateurs(
+      groupeId: groupeId,
+      cycle: cycle,
+      parents: [
+        for (final p in parents)
+          ParentResume(
+            idHache: p.telephoneHache,
+            groupeId: groupeId,
+            inscritLe:
+                DateTime.tryParse(p.inscritLe)?.toLocal() ?? DateTime(2000),
+            trancheAgeEnfant: p.trancheAgeEnfant,
+            langue: p.langue,
+          ),
+      ],
+      seances: [
+        for (final s in sessions)
+          SeanceResume(
+            id: s.id,
+            groupeId: groupeId,
+            moduleNumero: _numero(s.moduleNumero),
+            date: DateTime.tryParse(s.date) ?? DateTime(2000),
+            presents: presentsParSession[s.id] ?? const {},
+            cloturee: s.cloturee,
+            fidelite: s.fidelite,
+            envoyee: s.envoyeeLe != null,
+          ),
+      ],
+      certifies: {for (final c in certificats) c.telephoneHache},
+      alertesTransmises: alertes.length,
+    );
+  }
+
+  /// `8.0` → `8`, `4.5` stays `4.5`: module numbers are stored as reals.
+  static num _numero(double valeur) =>
+      valeur == valeur.roundToDouble() ? valeur.round() : valeur;
 
   static String _jour(DateTime date) => date.toIso8601String().substring(0, 10);
 }

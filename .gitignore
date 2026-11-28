@@ -33,3 +33,13 @@ apps/demo-voix/artefact.html
 # Sortie de deploiement Vercel
 deploiement/site/
 deploiement/.vercel/
+
+# Builds Next.js / Vercel
+.next/
+.vercel/
+*.webm
+# Preparation privee du pitch (notes internes du jury, analyse concurrentielle) : jamais publique
+livrables/concurrents/
+livrables/dossier-pitch/
+corpus/audio-brut/
+livrables/video/out/

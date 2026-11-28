@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:terrain/app/localisation.dart';
 import 'package:terrain/domain/langue.dart';
 import 'package:terrain/data/lecteur_audio.dart';
 import 'package:terrain/domain/module.dart';
@@ -7,6 +8,7 @@ import 'package:terrain/ui/composants.dart';
 import 'package:terrain/ui/session/ecran_sequence.dart';
 import 'package:terrain/ui/session/vue_modele_session.dart';
 import 'package:terrain/ui/theme_tokam.dart';
+import 'package:terrain/l10n/app_localizations.dart';
 
 Module _moduleAvecTexte() => Module(
   numero: 8,
@@ -54,6 +56,9 @@ Future<VueModeleSession> _poser(
   await tester.pumpWidget(
     MaterialApp(
       theme: themeTokam(),
+      locale: const Locale('fr'),
+      supportedLocales: AppLocalizations.supportedLocales,
+      localizationsDelegates: delegatesTokam,
       home: EcranSequence(vueModele: vm, langue: langue, lecteur: lecteur),
     ),
   );
@@ -67,7 +72,7 @@ void main() {
     await _poser(tester);
     expect(find.text('Souhaitez la bienvenue aux parents.'), findsOneWidget);
     expect(find.text('Accueil et installation'), findsOneWidget);
-    expect(find.text('Sequence 1 sur 2'), findsOneWidget);
+    expect(find.text('Séquence 1 sur 2'), findsOneWidget);
   });
 
   testWidgets('affiche le temps restant et le decompte', (tester) async {
@@ -98,7 +103,7 @@ void main() {
     vm.suivante();
     await tester.pump();
     expect(
-      find.text('Temps ecoule (duree a relever dans le guide)'),
+      find.text('Temps écoulé (durée à relever dans le guide)'),
       findsOneWidget,
     );
   });
@@ -107,7 +112,7 @@ void main() {
     tester,
   ) async {
     await _poser(tester, langue: Langue.ybb);
-    expect(find.text('Ecouter en Yemba'), findsOneWidget);
+    expect(find.text('Écouter en Yemba'), findsOneWidget);
   });
 
   testWidgets('n offre pas d ecoute sans segment dans la langue du groupe', (
@@ -116,32 +121,31 @@ void main() {
     final vm = await _poser(tester, langue: Langue.ybb);
     vm.suivante(); // sequence 2 : segment fr seulement
     await tester.pump();
-    expect(find.textContaining('Ecouter'), findsNothing);
+    expect(find.textContaining('Écouter'), findsNothing);
   });
 
-  testWidgets(
-    'ne laisse pas le message audio d une sequence sur la suivante',
-    (tester) async {
-      // Regression : vu sur appareil le 13 aout 2026. Le message « enregistrement
-      // pas encore disponible » restait affiche apres un changement de sequence
-      // et disait donc quelque chose de faux sur la sequence en cours.
-      final vm = await _poser(tester, lecteur: _LecteurSansCorpus());
-      await tester.tap(find.text('Ecouter en Francais'));
-      await tester.pumpAndSettle();
-      expect(find.textContaining('pas encore disponible'), findsOneWidget);
+  testWidgets('ne laisse pas le message audio d une sequence sur la suivante', (
+    tester,
+  ) async {
+    // Regression : vu sur appareil le 13 aout 2026. Le message « enregistrement
+    // pas encore disponible » restait affiche apres un changement de sequence
+    // et disait donc quelque chose de faux sur la sequence en cours.
+    final vm = await _poser(tester, lecteur: _LecteurSansCorpus());
+    await tester.tap(find.text('Écouter en Français'));
+    await tester.pumpAndSettle();
+    expect(find.textContaining('pas encore disponible'), findsOneWidget);
 
-      vm.suivante();
-      await tester.pump();
-      expect(find.textContaining('pas encore disponible'), findsNothing);
-    },
-  );
+    vm.suivante();
+    await tester.pump();
+    expect(find.textContaining('pas encore disponible'), findsNothing);
+  });
 
   testWidgets('avance a la sequence suivante', (tester) async {
     final vm = await _poser(tester);
-    await tester.tap(find.text('Sequence suivante'));
+    await tester.tap(find.text('Séquence suivante'));
     await tester.pump();
     expect(vm.ordreCourant, 2);
-    expect(find.text('Terminer la session'), findsOneWidget);
+    expect(find.text('Terminer la séance'), findsOneWidget);
   });
 
   testWidgets('desactive « Precedente » sur la premiere sequence', (
@@ -150,7 +154,7 @@ void main() {
     await _poser(tester);
     final bouton = tester.widget<OutlinedButton>(
       find.ancestor(
-        of: find.text('Precedente'),
+        of: find.text('Précédente'),
         matching: find.byType(OutlinedButton),
       ),
     );

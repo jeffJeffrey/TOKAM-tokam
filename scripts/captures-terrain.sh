@@ -1,34 +1,31 @@
 #!/usr/bin/env bash
-# Prend les captures d'ecran de TOKAM Terrain sur un appareil Android branche.
+# Captures d'ecran de TOKAM Terrain.
 #
-#   ./scripts/captures-terrain.sh [dossier-de-sortie]
+#   ./scripts/captures-terrain.sh            # rendu Flutter, sans telephone
+#   ./scripts/captures-terrain.sh --adb DIR  # capture du telephone branche
 #
-# Sert a deux choses : verifier le rendu reel sur un ecran de telephone, et
-# produire les images du dossier de candidature. Rien ici ne pilote l'application :
-# les captures suivent la navigation faite a la main, ecran par ecran.
+# Par defaut, les ecrans sont rendus par Flutter lui-meme (tests golden,
+# apps/terrain/test_captures) a la taille d'un telephone bas de gamme :
+# 360 x 800 dp, densite 3, soit 1080 x 2400 px, avec les vraies polices.
+# Aucun emulateur, aucun reseau. Sortie : livrables/captures/v2/.
 set -euo pipefail
 
-DOSSIER="${1:-livrables/captures}"
-PAQUET="cm.tokam.terrain"
+RACINE="$(cd "$(dirname "$0")/.." && pwd)"
 
+if [[ "${1:-}" == "--adb" ]]; then
+  DOSSIER="${2:-$RACINE/livrables/captures/telephone}"
+  mkdir -p "$DOSSIER"
+  adb shell monkey -p cm.tokam.terrain -c android.intent.category.LAUNCHER 1 >/dev/null 2>&1
+  sleep 3
+  adb exec-out screencap -p > "$DOSSIER/$(date +%H%M%S).png"
+  echo "Capture ecrite dans $DOSSIER"
+  exit 0
+fi
+
+DOSSIER="$RACINE/livrables/captures/v2"
+cd "$RACINE/apps/terrain"
+flutter test test_captures --update-goldens
 mkdir -p "$DOSSIER"
-
-capturer() {
-  local nom="$1"
-  adb exec-out screencap -p > "$DOSSIER/$nom.png"
-  echo "  → $DOSSIER/$nom.png"
-}
-
-echo "Appareil :"
-adb devices -l | sed -n '2p'
-
-echo "Lancement de $PAQUET…"
-adb shell monkey -p "$PAQUET" -c android.intent.category.LAUNCHER 1 >/dev/null 2>&1
-sleep 3
-
-echo "Captures :"
-capturer "01-accueil"
-
-echo
-echo "Navigue a la main sur le telephone, puis relance ce script avec un autre"
-echo "nom de dossier pour capturer les ecrans suivants."
+cp test_captures/v2/*.png "$DOSSIER/"
+echo "Captures copiees dans $DOSSIER :"
+ls "$DOSSIER"

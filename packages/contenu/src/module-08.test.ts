@@ -81,6 +81,17 @@ describe('Module 8 — Discipline positive', () => {
     expect(resultat.success).toBe(false);
   });
 
+  it('porte les cinq reponses du corpus de la ligne telephonique', () => {
+    expect(MODULE_08.fichesParent?.map((fiche) => fiche.id)).toEqual([
+      'm08-r01-frapper',
+      'm08-r02-feliciter',
+      'm08-r03-ignorer',
+      'm08-r04-regles',
+      'm08-r05-conseil-semaine',
+    ]);
+    expect(MODULE_08.questionsEvaluation).toHaveLength(2);
+  });
+
   /**
    * The module is transcribed from the official guide, so no field may still
    * carry the placeholder. This test is what stands between a marker and a

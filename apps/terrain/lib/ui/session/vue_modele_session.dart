@@ -24,6 +24,17 @@ class VueModeleSession extends ChangeNotifier {
   /// carried out only when the facilitator leaves it forward, never on entry.
   final Map<int, LigneFidelite> _fidelite = {};
 
+  /// Human recordings actually played during the session, for the sync packet.
+  final List<String> _audioJoue = [];
+  List<String> get audioJoue => List.unmodifiable(_audioJoue);
+
+  void noterAudioJoue(String segment) {
+    if (!_audioJoue.contains(segment)) _audioJoue.add(segment);
+  }
+
+  int get sequencesRealisees =>
+      _fidelite.values.where((ligne) => ligne.realisee).length;
+
   int get ordreCourant => _ordreCourant;
   Duration get ecoule => _ecoule;
   bool get enMarche => _enMarche;

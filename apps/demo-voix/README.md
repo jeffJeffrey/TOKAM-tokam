@@ -1,50 +1,67 @@
-# TOKAM demo-voix
+# TOKAM Voix
 
-Demonstration du moteur de recuperation audio. **Une page, aucun serveur applicatif,
-aucun appel reseau** : l'index voyage avec la page, elle fonctionne hors connexion.
+En ligne : **https://tokam-voix.vercel.app**
 
-## Ce qu'elle demontre
+La ligne de la parentalité positive, simulée de bout en bout. **Aucune voix de synthèse** :
+chaque réponse est un enregistrement humain (Jelf, locuteur natif yemba), retrouvé par le
+moteur — jamais généré. Un clip non enregistré s'affiche « en attente d'enregistrement ».
 
-1. Une question de parent trouve **le segment enregistre le plus proche**, avec son
-   module d'origine, sa sequence, son score et les mots qui ont fait la correspondance.
-2. Hors du guide, le systeme **refuse de deviner** et propose un contact humain.
-3. Un signalement de violence **court-circuite la recuperation** et route vers un
-   travailleur social (`docs/adr/0006`).
+| Écran | Ce qu'il montre |
+|---|---|
+| **Appeler la ligne** | Téléphone à touches. 8020 → accueil → langue (1 français, 4 yemba ; 2 et 3 « en cours d'enregistrement ») → menu (1 conseil de la semaine, 2 sujets, 9 enfant en danger, 0 relais) → sujets 1-4 → réponse. En français : « après le bip, parlez, puis # » (micro ou saisie). Clavier physique : 0-9 * #, Entrée, Échap. |
+| **Question libre** | Texte ou voix (Whisper sur l'appareil ; pas de reconnaissance en yemba). Réponse dans la langue choisie, avec le « pourquoi » : jauges sens / mots-clés / confiance, seuil, texte retenu, source (module, page). |
+| **Note vocale** | Messagerie simulée : note du parent → note vocale humaine validée en retour. Même moteur. |
+| **Sous le capot** | Schéma, coût par appel, consentement (audio), garde-fous, calibrage. |
 
-Aucune synthese vocale nulle part : le systeme retrouve une voix humaine, il n'en
-fabrique jamais.
+Liens directs : `?scene=question&q=...&langue=ybb`, `?scene=note`, `?capot=1`, `?ui=en`.
 
-## Construire
+## Le moteur (src/recuperation/)
+
+1. **Alerte d'abord** (`alerte-voix.ts`, ADR 0006) : détecteur de `@tokam/core` + motifs pidgin / anglais.
+   Un signalement court-circuite tout → `ivr-07-alerte` + travailleur social.
+2. **Fusion** (`fusion.ts`) : BM25 de `@tokam/core` (ADR 0005) + cosinus multilingual-e5-small.
+   Sans modèle chargé, la décision est *exactement* la règle de `@tokam/core`.
+3. **Seuil** 0,5 → sinon `ivr-06-je-ne-sais-pas` + relais de la commune. Une fiche parent
+   du guide sans voix enregistrée n'est jamais lue : refus + mise en relation.
+
+Calibrage (`tsx outils/calibrer.ts`) : 26 questions, aucune voix servie hors sujet, 16/17
+questions du guide retrouvées (la 17ᵉ refusée).
+
+Index (`index-voix.json`, `scripts/generer-index-voix.ts`) : fiches d'enregistrement, passages
+du module 8, fiches parent des modules (packages/contenu `fichesParent`), transcriptions yemba,
+formulations de parents (fr / en / pcm), avec leurs vecteurs précalculés dans Chrome sans tête
+(même bibliothèque que la page ; cache `outils/cache-embeddings.json`).
+
+## Intégrer de nouveaux enregistrements — une commande
 
 ```bash
-pnpm voix:index                        # index depuis packages/contenu
-pnpm --filter @tokam/demo-voix build   # bundle esbuild
+pnpm --filter @tokam/demo-voix voix:audio            # tout corpus/audio-brut/ -> corpus-audio/
+pnpm --filter @tokam/demo-voix build && pnpm --filter @tokam/demo-voix deployer
 ```
 
-## Essayer en local
+- Entrée : `corpus/audio-brut/<identifiant>-<langue>.<webm|m4a|ogg|opus|mp3|wav|aac|3gp|amr>`.
+  Les noms approximatifs sont reconnus (`R1 frapper yemba.m4a` → `m08-r01-frapper-ybb`).
+  Transcriptions : `corpus/audio-brut/transcriptions.json` ou un `.txt` du même nom.
+- **Mode « dans l'ordre de la fiche »** (fichiers non renommés) : `voix:audio --ordre fr,ybb`
+  (ajouter `--consentement` si le 1er fichier est le consentement). Les fichiers sont triés par
+  date d'enregistrement et attribués dans l'ordre de `corpus/SEANCE-PITCH-ENREGISTREMENT.md`
+  (ivr-01 … ivr-08, m08-r01 … r05 ; pas d'ivr-05 en yemba). Vérifier d'abord avec `--essai`.
+- Traitement ffmpeg : mono 48 kHz, silences de début/fin coupés, loudnorm -16 LUFS → `.opus`
+  (32 kb/s) + `.mp3` de repli. Un fichier déjà converti et plus récent que la source est gardé
+  (`--force` pour tout refaire). Le script régénère l'index et liste les clips manquants par langue.
+
+## Construire, tester, capturer
 
 ```bash
-cd apps/demo-voix && python3 -m http.server 8080
+bash outils/telecharger-modeles.sh                     # une fois : vendor/ (~190 Mo, non versionné)
+pnpm --filter @tokam/demo-voix test                    # Vitest : machine DTMF, alerte, fusion, seuil
+pnpm --filter @tokam/demo-voix voix:embeddings         # vecteurs des nouveaux textes (local)
+pnpm --filter @tokam/demo-voix build                   # -> dist/ (statique)
+pnpm --filter @tokam/demo-voix captures                # -> livrables/captures/voix-v2/
+tsx ../../scripts/generer-page-autonome.ts             # -> tokam-voix-autonome.html (7 Mo, hors-ligne, file://)
 ```
 
-Puis <http://localhost:8080>. Un lien profond ouvre la page sur une reponse :
-`?q=Est-ce%20que%20je%20peux%20frapper%20mon%20enfant%20%3F&langue=fr`
-
-## Deployer sur le VPS
-
-```bash
-# depuis la racine du depot
-pnpm voix:index && pnpm --filter @tokam/demo-voix build
-rsync -av --delete apps/demo-voix/ vps:/srv/tokam/demo-voix/
-ssh vps 'cd /srv/tokam/demo-voix && docker compose up -d --build'
-```
-
-Le conteneur ecoute sur `127.0.0.1:8081`. Le reverse proxy existant (Caddy) termine
-le TLS et publie le domaine. Il n'y a **ni variable d'environnement, ni secret, ni
-base de donnees** a provisionner.
-
-## Etat du corpus
-
-Deposer les enregistrements dans `corpus-audio/`, un fichier par identifiant de
-segment (`m08-s02-science-ybb.opus`), puis relancer `pnpm voix:index` : les entrees
-dont le fichier existe passent de « pas encore au corpus » a un lecteur audio.
+Hors-ligne : le service worker garde la page, l'index et les 52 fichiers audio dès la première
+visite ; « Préparer le hors-ligne » charge en plus les deux modèles (118 + 41 Mo), servis par le
+déploiement lui-même (`vendor/`), sans CDN. Statistiques anonymes : `POST` vers
+`https://tokam-plateforme.vercel.app/api/voix/evenements` (désactiver : `TOKAM_EVENEMENTS_URL= pnpm build`).

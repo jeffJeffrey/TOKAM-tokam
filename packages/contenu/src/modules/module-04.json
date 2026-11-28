@@ -1,0 +1,195 @@
+{
+  "numero": 4,
+  "titre": "La nécessité d'investir dans le capital humain de l'enfant dès le début de sa vie (1000 premiers jours) — partie 1",
+  "objectifs": [
+    "Objectif général : renforcer les capacités des parents/participants sur la période spécifique des 1000 premiers jours de vie de l'enfant et les aspects clés pris en compte pour une meilleure prise en charge des enfants.",
+    "Doter les participants de connaissances relatives à leur rôle dans l'apprentissage de l'enfant.",
+    "Outiller les participants sur l'importance de la vaccination et du lavage des mains pour la prévention des maladies.",
+    "Outiller les participants sur l'importance d'une alimentation saine et équilibrée pour le bon développement de l'enfant.",
+    "Développer les aptitudes des participants sur la potabilisation de l'eau et l'assainissement."
+  ],
+  "dureeTotaleMinutes": 113,
+  "slogan": null,
+  "devoirMaison": "Cette semaine, les parents ont deux devoirs : 1) Dans le groupe de soutien ou en couple, discutez de la façon avec laquelle vous souhaitez donner un bon départ à vos enfants / investir dans leur capital humain. 2) Avec votre groupe de soutien, organisez une sensibilisation dans votre entourage sur les bienfaits de l'allaitement maternel exclusif jusqu'à 06 mois et les aliments 5 étoiles.",
+  "messagesCles": [
+    "Mamans, mettez vos bébés au sein immédiatement après la naissance, avant même la sortie du placenta. Vous stimulerez ainsi la production de lait, et vous lui donnez du colostrum qui est le premier vaccin de l'enfant.",
+    "Pendant les 6 premiers mois, votre bébé a besoin SEULEMENT du lait maternel, même dans les zones chaudes, car le lait maternel est la meilleure nourriture pour le bébé. Il contient tout ce dont le bébé a besoin durant les six premiers mois.",
+    "Commencez à donner d'autres aliments en plus du lait maternel à partir du 6e mois.",
+    "L'intérêt supérieur de l'enfant, c'est la clé du développement durable."
+  ],
+  "sequences": [
+    {
+      "ordre": 1,
+      "titre": "Accueil et installation des participants — mot de bienvenue et présentation de l'agenda",
+      "type": "accueil",
+      "dureeMinutes": 5,
+      "responsable": "animateur",
+      "scriptAnimation": "TODO_CONTENU_MINPROFF — le guide liste cette séquence au déroulement séquentiel du module 4 (1) (p. 42) sans en donner le script.",
+      "segmentsAudio": [
+        "m04-s01-accueil-fr",
+        "m04-s01-accueil-pcm",
+        "m04-s01-accueil-ybb"
+      ]
+    },
+    {
+      "ordre": 2,
+      "titre": "Suivi des points d'action de la précédente session",
+      "type": "evaluation_devoir",
+      "dureeMinutes": 3,
+      "responsable": "animateur",
+      "scriptAnimation": "TODO_CONTENU_MINPROFF — le guide liste cette séquence au déroulement séquentiel du module 4 (1) (p. 42) sans en donner le script.",
+      "segmentsAudio": [
+        "m04-s02-suivi-devoir-fr",
+        "m04-s02-suivi-devoir-pcm",
+        "m04-s02-suivi-devoir-ybb"
+      ]
+    },
+    {
+      "ordre": 3,
+      "titre": "Séquence 1 : C'est quoi le capital humain ?",
+      "type": "conte",
+      "dureeMinutes": 40,
+      "responsable": "les_deux",
+      "scriptAnimation": "Le facilitateur est encouragé à lire l'encadré sur le capital humain et en faire un résumé aux participants en fonction du niveau d'alphabétisation des participants. Si l'assemblée est composée principalement des participants avec un faible niveau d'alphabétisation, le facilitateur peut se contenter de raconter l'histoire (le Fou/le Sage) et tirer les leçons avec les participants. Là où les conditions le permettent, il peut projeter la vidéo sur l'indice de capital humain : Qu'est-ce que l'indice du capital humain de la Banque mondiale ? (YouTube)\n\nLe capital humain peut être défini comme « l'ensemble des connaissances, qualifications, compétences et caractéristiques individuelles qui facilitent la création du bien-être personnel, social et économique ». « Le capital humain constitue un bien immatériel qui peut faire progresser ou soutenir la productivité, l'innovation et l'employabilité » (OCDE,1998).\n\nLe capital humain est un facteur déterminant de la croissance économique. Il se dégage aujourd'hui un consensus interdisciplinaire de plus en plus large quant au rôle critique que jouent les premières années de l'enfance dans la formation d'adultes productifs et bien adaptés.\n\nLes politiques relatives à la famille mais aussi à l'aide sociale et à la santé ont semble-t-il une influence déterminante dans l'acquisition du capital humain. L'éducation n'en reste pas moins le pivot de la formation du capital humain, ce qui la met au cœur des analyses universitaire.\n\nMais la notion de « capital humain » peut s'étendre aux apprentissages « informels » et à la formation continue.\n\nInvestir dans le capital humain pour mettre en action la vision :\n\n« Tous les enfants réalisent leur plein potentiel — grandir avec une alimentation saine et en étant prêts à apprendre, bénéficier des apprentissages dispensés en milieu scolaire et intégrer le marché du travail en étant des adultes en bonne santé, qualifiés et productifs ».\n\nHISTOIRE : le Fou/le Sage\n\nDans une communauté lointaine, vivaient paisiblement au rythme des saisons de culture des centaines d'habitants. Il y avait un homme très remarquable que les enfants appelaient « le fou » parce qu'on avait oublié son nom et on l'identifiait à son attitude très atypique. Le « fou » était très jovial, de bonne humeur et très engagé dans ses activités. En effet, il était agriculteur et plantait toutes sortes de cultures particulièrement des manguiers, pruniers et avocatiers mais jamais personne n'avait vu le fruit de son travail. Mais année après année, cet homme continuait à planter. Un jour, un jeune homme de passage fut curieux et intrigué par le nom qu'on lui donnait : « le fou » et voulut en savoir davantage et il commença à interroger quelques personnes.\n\nJeune homme : Que se passe-t-il ? pourquoi l'appelez-vous le Fou ?\n\nCommunauté : Mais il est fou.\n\nJeune homme : Pourquoi dites-vous qu'il est fou ?\n\nCommunauté : Il n'y a qu'à regarder ce qu'il fait. Imaginez-vous : un homme qui plante depuis presque 10 ans et rien ne pousse.\n\nJeune homme : Est-ce pour cela qu'il est fou ?\n\nCommunauté : Oui il l'est car il pense que l'arbre va pousser seul. Il plante les arbres n'importe comment, n'importe quand, n'importe où et il s'imagine qu'il aura un résultat. En plus, dès lors qu'il a planté, il ne se dérange même plus pour passer défricher autour ou arroser. C'est la raison pour laquelle nous l'appelons « fou ».\n\nJeune homme : OK mais avez-vous pris le temps de lui expliquer ce qu'il devrait faire pour que ça marche ?\n\nCommunauté : mais pour nous c'est évident, est-ce qu'il a besoin qu'on explique ? Tout le monde le sait.\n\nJeune homme : peut-être qu'il ne le sait pas mais nous pouvons rattraper les choses en lui montrant comment faire.\n\nPosez les questions suivantes aux participants :\n\n- Que pensez-vous de cette histoire ?\n\n- Partagez-vous l'avis de cette communauté quand ils appellent cet homme « fou » ? pourquoi ?\n\n- Quels conseils lui donnerez-vous pour qu'il devienne « sage » ?\n\nDites aux participants qu'en tant que parents, on se comporte quelquefois comme cet homme nommé le fou dans notre attitude avec nos enfants. Souvent, nous ne leur apportons pas ce dont ils ont besoin pour bien se développer, grandir et développer leurs capacités.\n\nFaites un parallèle avec la nature et les cultures pérennes comme le safoutier ou le manguier, avant que l'arbre fruitier ne commence à produire, il faut prendre le temps de le planter, l'arroser, lui donner du fumier pendant de nombreuses années. Et quand il commence à porter du fruit cela peut durer sur plusieurs dizaines d'années. Il en est de même pour nos enfants. Nous devons faire les bons choix, investir dans ce qui pourra permettre à l'enfant de développer ses compétences comme l'éducation, la nutrition, la santé ; l'accompagner et le suivre afin que l'enfant puisse développer son plein potentiel et soit à mesure d'apporter une contribution dans sa communauté et son pays. C'est de cette façon que nous renforçons le capital humain de nos enfants.\n\nPrenez un temps supplémentaire avec les participants pour discuter de comment en investissant dans l'éducation et en suivant leurs enfants scolarisés, ils sont en train de construire l'avenir de leur enfant et l'avenir du pays.\n\nVous pouvez laisser place à quelques témoignages ou partage d'expériences.",
+      "segmentsAudio": [
+        "m04-s03-capital-humain-fr",
+        "m04-s03-capital-humain-pcm",
+        "m04-s03-capital-humain-ybb"
+      ]
+    },
+    {
+      "ordre": 4,
+      "titre": "Brise-glace : animation communautaire (danse, chant et encouragement)",
+      "type": "brise_glace",
+      "dureeMinutes": 5,
+      "responsable": "les_deux",
+      "scriptAnimation": "Animation communautaire : danse, chant et encouragement.",
+      "segmentsAudio": [
+        "m04-s04-brise-glace-fr",
+        "m04-s04-brise-glace-pcm",
+        "m04-s04-brise-glace-ybb"
+      ],
+      "notes": "Le guide ne détaille pas l'animation."
+    },
+    {
+      "ordre": 5,
+      "titre": "Séquence 2 : Une nutrition de qualité comme investissement sûr pour la vie future de l'enfant",
+      "type": "travaux_groupe",
+      "dureeMinutes": 50,
+      "responsable": "les_deux",
+      "scriptAnimation": "Dites aux participants : tous les parents ont le souci de donner une bonne alimentation à leur jeune enfant mais n'ont pas toujours toutes les informations nécessaires pour pouvoir le faire. Nous allons apprendre dans cette séquence ce qui constitue une alimentation adaptée dans les 1000 premiers jours de vie de l'enfant (de la conception à 2 ans) et comment éviter les maladies liées à la mauvaise nutrition.\n\n1.1 La perception des aliments et l'impact sur la santé de la mère et du bébé/jeune enfant (15 min)\n\nExpliquez aux parents les éléments suivants :\n\nLes nourrissons et les enfants ont tous droit à une bonne nutrition conformément aux dispositions de la CDE (articles 6 et 24). La malnutrition chez les jeunes enfants a pour conséquences à court terme la morbidité et la mortalité. La malnutrition est directement ou indirectement responsable de nombreux décès d'enfants de moins de cinq ans. La malnutrition (spécifiquement la dénutrition) intervient à hauteur de 45% dans la charge de morbidité enregistrée chez les enfants de moins de 5 ans. Plus des deux tiers de ces décès sont souvent associés à des pratiques d'alimentation inappropriées et surviennent dans la première année de vie.\n\nSeulement 40% de nourrissons au Cameroun bénéficient d'un allaitement maternel exclusif pendant les six premiers mois, l'alimentation complémentaire commence fréquemment trop tôt ou trop tard et les aliments sont souvent inadéquats du point de vue nutritionnel et peu sûrs. Les enfants malnutris qui survivent sont plus souvent malades et subissent toute leur vie les conséquences d'un développement perturbé.\n\nL'état de santé et l'état nutritionnel de la mère sont intimement liés à ceux de son enfant. Pour améliorer l'alimentation du nourrisson et du jeune enfant, il faut se préoccuper d'abord de la santé et de l'état nutritionnel de la femme à tous les stades de la vie, et ensuite du rôle assumé par la femme qui s'occupe des enfants et de la famille.\n\nDiviser les parents en 4 groupes pour travailler sur les points suivants :\n\n• Que mangent les femmes enceintes dans notre communauté ?\n\nEst-ce que cela répond aux besoins nutritionnels spécifiques de la femme enceinte ? Est-ce qu'il y a des interdits alimentaires ? Est-ce que cela affecte la nutrition de la femme enceinte ?\n\n• Que mangent les femmes allaitantes dans notre communauté ?\n\nEst-ce que cette alimentation est différente de celle des autres membres du ménage ?\n\nEst-ce qu'il y a des interdits alimentaires ? Est-ce que cela affecte la nutrition de la femme allaitante ?\n\n• Que mangent les bébés de 0-6 mois dans notre communauté ?\n\nEst-ce que cela répond aux besoins nutritionnels spécifiques de ces bébés ?\n\n• Que mangent les enfants de 06 mois à 02 ans dans notre communauté ? Est-ce que cette alimentation est différente de celle des autres membres du ménage ? Est-ce qu'il y a des interdits alimentaires ? Est-ce que cela affecte la nutrition de ces enfants ?\n\n• Demandez aux différents groupes de présenter leur travail devant tout le monde. Durant la restitution, demandez aux autres participants de compléter les propositions de chaque groupe et tirer une conclusion à chaque fois.\n\n1.2 Counseling communautaire sur la nutrition (20 min)\n\nDites aux parents que la session qui suit va leur permettre d'améliorer l'alimentation des bébés, jeunes enfants, de la femme enceinte et de la femme allaitante.\n\nL'enquête démographique et de santé (2018) révèle que la pratique d'alimentation des enfants de moins de 5 ans reste inadéquate au Cameroun.\n\nLe taux d'allaitement maternel exclusif est estimé à seulement 40%.»\n\nAllaitement maternel exclusif\n\nDemandez aux parents ce qu'ils comprennent par l'expression «allaitement maternel exclusif»\n\nLaissez les en parler pendant 2 – 3 minutes et demandez leur également quels sont les avantages de l'allaitement maternel exclusif. Utilisez la même technique de brainstorming et compléter les réponses des participants au besoin.\n\nLes avantages du lait maternel pour le bébé. Le lait maternel :\n\n• sauve la vie du nourrisson : l'allaitement maternel continu permet à lui seul de réduire la mortalité infantile de plus de 12 % ;\n\n• est un aliment complet pour le nourrisson et prévient le retard de croissance ;\n\n• est toujours prêt et est à la bonne température ;\n\n• est facile à digérer et les nutriments sont bien absorbés.\n\nLes avantages de l'allaitement maternel pour la mère. L'allaitement maternel exclusif :\n\n• permet d'éviter les nouvelles grossesses au cours des 06 premiers mois après l'accouchement ;\n\n• réduit la charge de travail de la mère (elle n'a pas à faire bouillir de l'eau, ni à chercher un combustible, ni à préparer le lait) ;\n\n• favorise le lien affectif entre la mère et le bébé ;\n\n• réduit les risques de cancer du sein et de l'ovaire.\n\nLes aliments 5 étoiles. Discutez avec les parents de la composition des repas complets. Utilisez la fiche suivante :\n\n• 01 — Aliments d'origine animale : viande (poulet, poissons, foie), œufs, lait et produits laitiers. Aliments de construction : ce sont des aliments qui favorisent la croissance de l'individu.\n\n• 02 — Aliments de base : farines (maïs, blé, riz, mil et sorgho) ; racines et tubercules (manioc, pommes de terre). Aliments énergétiques : ce sont des aliments qui donnent la force (énergie).\n\n• 03 — Légumineuses : haricots, lentilles, pois, arachides et graines (sésame). Aliments de construction : ce sont des aliments qui favorisent la croissance de l'individu.\n\n• 04 — Fruits et légumes : riches en vitamine A (mangue, papaye, fruit de la passion, oranges, feuilles vert foncé, carottes, patate douce jaune et potiron) ; autres fruits et légumes (banane, ananas, pastèque, tomates, avocat, aubergine et chou). Aliments de protection : ce sont des aliments qui protègent contre les maladies et permettent de se maintenir en bonne santé.\n\n• 05 — Huiles : huile de palme, huile d'arachide. Aliments énergétiques : ce sont des aliments qui donnent la force (énergie).\n\n1.3 Détecter la malnutrition au sein de la communauté (15 min)\n\nDemandez aux participants quelles sont les personnes qui sont le plus à risque de tomber dans la malnutrition. Réponse : les femmes enceintes, les femmes allaitantes et les enfants.\n\nDemandez aux participants de lister les maladies liées à la malnutrition. Réponse : kwashiorkor, anémie, maigreur squelettique, rachitisme, cécité, etc.\n\nPrésentez les images suivantes aux participants et demandez-leur de les commenter.\n\nMessages clés (5 min)\n\na) Mamans, mettez vos bébés au sein immédiatement après la naissance, avant même la sortie du placenta. Vous stimulerez ainsi la production de lait, et vous lui donnez du colostrum qui est le premier vaccin de l'enfant.\n\nb) Pendant les 6 premiers mois, votre bébé a besoin SEULEMENT du lait maternel, même dans les zones chaudes, car le lait maternel est la meilleure nourriture pour le bébé. Il contient tout ce dont le bébé a besoin durant les six premiers mois.\n\nc) Commencez à donner d'autres aliments en plus du lait maternel à partir du 6e mois.\n\nd) L'intérêt supérieur de l'enfant, c'est la clé du développement durable.",
+      "segmentsAudio": [
+        "m04-s05-nutrition-fr",
+        "m04-s05-nutrition-pcm",
+        "m04-s05-nutrition-ybb"
+      ],
+      "notes": "ÉCART DANS LE GUIDE : les sous-parties annoncent 15 + 20 + 15 + 5 = 55 min pour une séquence de 50 min au tableau. Les « images suivantes » de la partie 1.3 (malnutrition) ne sont pas reproduites dans le PDF : à obtenir auprès du MINPROFF (boîte à images)."
+    },
+    {
+      "ordre": 6,
+      "titre": "Évaluation de la session",
+      "type": "evaluation_session",
+      "dureeMinutes": 5,
+      "responsable": "les_deux",
+      "scriptAnimation": "Utilisez le tableau suivant pour évaluer les connaissances des parents par rapport à la nutrition (réponses : oui / non / ne sait pas) :\n\n1. Un nourrisson âgé de 06 à 09 mois a besoin de manger au moins 2 fois par jour en plus de l'allaitement maternel.\n\n2. Une femme enceinte a besoin de manger 1 repas de plus que d'habitude par jour.\n\n3. À 04 mois, les nourrissons ont besoin d'eau et d'autres boissons en plus du lait maternel.\n\n4. Une femme qui est mal nourrie peut encore produire suffisamment de lait de bonne qualité pour son bébé.\n\n5. Plus un bébé tète et tire le lait du sein, plus la mère produit du lait.\n\n6. Un nouveau-né doit toujours recevoir du colostrum.",
+      "segmentsAudio": [
+        "m04-s06-evaluation-fr",
+        "m04-s06-evaluation-pcm",
+        "m04-s06-evaluation-ybb"
+      ],
+      "notes": "Le guide ne donne pas les réponses attendues du questionnaire."
+    },
+    {
+      "ordre": 7,
+      "titre": "Devoir à faire à la maison",
+      "type": "devoir",
+      "dureeMinutes": 5,
+      "responsable": "les_deux",
+      "scriptAnimation": "Cette semaine, les parents ont deux devoirs :\n\n1) Dans le groupe de soutien ou en couple, discutez de la façon avec laquelle vous souhaitez donner un bon départ à vos enfants / investir dans leur capital humain.\n\n2) Avec votre groupe de soutien, organisez une sensibilisation dans votre entourage sur les bienfaits de l'allaitement maternel exclusif jusqu'à 06 mois et les aliments 5 étoiles.",
+      "segmentsAudio": [
+        "m04-s07-devoir-fr",
+        "m04-s07-devoir-pcm",
+        "m04-s07-devoir-ybb"
+      ]
+    }
+  ],
+  "pages": {
+    "debut": 40,
+    "fin": 49
+  },
+  "materiel": [
+    "Fiche nutrition",
+    "Carnet vaccinal",
+    "Affiche / matériel du lavage des mains",
+    "Vidéoprojecteur, ordinateur, baffle",
+    "Matériel standard"
+  ],
+  "questionsEvaluation": [
+    {
+      "question": "Un nourrisson âgé de 06 à 09 mois a besoin de manger au moins 2 fois par jour en plus de l'allaitement maternel."
+    },
+    {
+      "question": "Une femme enceinte a besoin de manger 1 repas de plus que d'habitude par jour."
+    },
+    {
+      "question": "À 04 mois, les nourrissons ont besoin d'eau et d'autres boissons en plus du lait maternel."
+    },
+    {
+      "question": "Une femme qui est mal nourrie peut encore produire suffisamment de lait de bonne qualité pour son bébé."
+    },
+    {
+      "question": "Plus un bébé tète et tire le lait du sein, plus la mère produit du lait."
+    },
+    {
+      "question": "Un nouveau-né doit toujours recevoir du colostrum."
+    }
+  ],
+  "fichesParent": [
+    {
+      "id": "m04-r01-allaitement-exclusif",
+      "question": "Est-ce que je peux donner de l'eau à mon bébé avant 6 mois ?",
+      "reponse": "Pendant les 6 premiers mois, votre bébé a besoin SEULEMENT du lait maternel, même dans les zones chaudes, car le lait maternel est la meilleure nourriture pour le bébé. Il contient tout ce dont le bébé a besoin durant les six premiers mois. Commencez à donner d'autres aliments en plus du lait maternel à partir du 6e mois.",
+      "sourcePages": [
+        48
+      ],
+      "sequenceOrdre": 5
+    },
+    {
+      "id": "m04-r02-colostrum",
+      "question": "Quand dois-je mettre mon nouveau-né au sein ?",
+      "reponse": "Mamans, mettez vos bébés au sein immédiatement après la naissance, avant même la sortie du placenta. Vous stimulerez ainsi la production de lait, et vous lui donnez du colostrum, qui est le premier vaccin de l'enfant.",
+      "sourcePages": [
+        48
+      ],
+      "sequenceOrdre": 5
+    },
+    {
+      "id": "m04-r03-avantages-allaitement",
+      "question": "Pourquoi allaiter mon bébé ?",
+      "reponse": "Le lait maternel sauve la vie du nourrisson. C'est un aliment complet qui prévient le retard de croissance ; il est toujours prêt, à la bonne température, facile à digérer. Pour la mère, l'allaitement exclusif aide à éviter une nouvelle grossesse dans les 6 premiers mois, réduit sa charge de travail, renforce le lien avec le bébé et réduit les risques de cancer du sein et de l'ovaire.",
+      "sourcePages": [
+        46
+      ],
+      "sequenceOrdre": 5
+    },
+    {
+      "id": "m04-r04-aliments-5-etoiles",
+      "question": "Qu'est-ce qu'un repas complet pour mon enfant ?",
+      "reponse": "Un repas complet réunit les aliments 5 étoiles : les aliments d'origine animale (viande, poisson, foie, œufs, lait) et les légumineuses (haricots, arachides, pois) pour grandir ; les aliments de base (maïs, riz, manioc, pommes de terre) et les huiles pour la force ; les fruits et légumes (mangue, papaye, feuilles vert foncé, carottes) pour se protéger des maladies.",
+      "sourcePages": [
+        47
+      ],
+      "sequenceOrdre": 5
+    },
+    {
+      "id": "m04-r05-capital-humain",
+      "question": "Pourquoi investir dans mon enfant dès sa naissance ?",
+      "reponse": "C'est comme un manguier ou un safoutier : avant qu'il ne donne des fruits, il faut le planter, l'arroser, lui donner du fumier pendant de nombreuses années. Ensuite il peut produire pendant des dizaines d'années. Il en est de même pour nos enfants : investissez dans leur éducation, leur nutrition et leur santé, et suivez-les, pour qu'ils développent leur plein potentiel.",
+      "sourcePages": [
+        44
+      ],
+      "sequenceOrdre": 3
+    }
+  ],
+  "notes": "Le module 4 est en deux sessions dans le guide ; celle-ci est la partie 1 (numéro 4 ; la partie 2 porte le numéro 4.5). Le guide n'annonce pas de durée totale : 113 min est la somme du tableau (p. 42). Écart : les sous-parties de la séquence 2 totalisent 55 min pour 50 min au tableau. Les objectifs spécifiques citent la vaccination, le lavage des mains et la potabilisation de l'eau, traités dans la partie 2. Images de la malnutrition (p. 48) absentes du PDF. Réponses attendues du questionnaire nutrition non fournies."
+}

@@ -1,92 +1,89 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:terrain/data/base_locale.dart';
 import 'package:terrain/data/depot_session.dart';
+import 'package:terrain/data/depot_sync.dart';
 import 'package:terrain/data/jeu_de_demonstration.dart';
-import 'package:terrain/domain/hachage.dart';
+import 'package:terrain/data/reglages.dart';
+import 'package:terrain/domain/indicateurs.dart';
+import 'package:terrain/domain/programme.dart';
 
-/// The demonstration must show both halves of the certificate rule. If this
-/// test goes green-on-one-outcome, the demo silently stops proving anything.
+/// The demonstration data set must tell a true story: a cycle in progress with
+/// a visible sync queue, and a closed cycle where the certificate rule shows
+/// both of its outcomes. If one of them disappears, the demo proves nothing.
 void main() {
   late BaseLocale base;
   late DepotSession depot;
-
-  final premier = HachageParent.prototype.hacher('699001122');
-  final second = HachageParent.prototype.hacher('677889900');
+  late Reglages reglages;
 
   setUp(() async {
     base = BaseLocale.enMemoire();
     depot = DepotSession(base);
-    await JeuDeDemonstration(depot).installer();
+    reglages = Reglages(base);
+    await JeuDeDemonstration(
+      depot,
+      reglages,
+    ).installer(maintenant: DateTime(2026, 11, 28, 10));
   });
 
   tearDown(() => base.close());
 
-  Future<void> tenirLeModule8({required List<String> presents}) async {
-    await depot.ouvrirSession(
-      id: 'm8-test',
-      moduleNumero: 8,
-      facilitateurRef: 'facilitateur-demonstration',
-      date: DateTime.utc(2026, 8, 14),
+  test('deux groupes de la Menoua, etiquetes demonstration', () async {
+    final groupes = await depot.listerGroupes();
+    expect(groupes.map((g) => g.commune), ['Nkong-Ni', 'Dschang']);
+    expect(groupes.every((g) => g.demonstration), isTrue);
+    expect(await reglages.demonstrationActive(), isTrue);
+  });
+
+  test('Foto : 20 parents, modules 1 a 7 tenus, module 8 a venir', () async {
+    final ind = await depot.indicateursDuGroupe(
+      JeuDeDemonstration.groupeFoto,
+      cycle: Programme.numeros,
     );
-    for (final telephone in presents) {
-      await depot.marquerPresence(
-        sessionId: 'm8-test',
-        telephoneHache: telephone,
-        present: true,
-      );
+    expect(ind.parentsInscrits, 20);
+    expect(ind.etats[7], EtatModule.termine);
+    expect(ind.etats[8], EtatModule.nonCommence);
+    expect(ind.prochainModule, 8);
+    expect(ind.assiduiteMoyenne, inInclusiveRange(0.6, 1.0));
+    expect(ind.fideliteMoyenne, inInclusiveRange(0.7, 1.0));
+  });
+
+  test('trois seances attendent l envoi', () async {
+    final sync = DepotSync(base, reglages);
+    expect(await sync.nombreEnAttente(), 3);
+  });
+
+  test('Nkong-Ni : cycle complet et regle du certificat respectee', () async {
+    final ind = await depot.indicateursDuGroupe(
+      JeuDeDemonstration.groupeNkongNi,
+      cycle: Programme.numeros,
+    );
+    expect(ind.tauxCompletion, 1.0);
+    expect(ind.prochainModule, isNull);
+
+    final certifies = ind.parents.where((p) => p.certifie).toList();
+    final nonCertifies = ind.parents.where((p) => !p.certifie).toList();
+    // Les deux issues de la regle sont visibles.
+    expect(certifies, isNotEmpty);
+    expect(nonCertifies, isNotEmpty);
+    // Un certificat n'existe que pour un parent present a toutes les seances.
+    for (final p in certifies) {
+      expect(p.modulesSuivis, containsAll(Programme.numeros));
     }
-  }
-
-  test('inscrit deux parents', () async {
-    expect(await depot.listerParticipants(), hasLength(2));
-  });
-
-  test('le premier parent a bien suivi le module 7, pas le second', () async {
-    expect(await depot.modulesSuivisPar(premier), {7});
-    expect(await depot.modulesSuivisPar(second), isEmpty);
-  });
-
-  test('la seance de demonstration est signee', () async {
-    final session = await (base.select(
-      base.sessions,
-    )..where((s) => s.id.equals('m7-demonstration'))).getSingle();
-    expect(session.signatureFacilitateur, isNotNull);
-  });
-
-  test('produit un certificat pour le parent assidu', () async {
-    await tenirLeModule8(presents: [premier, second]);
-    final certificat = await depot.delivrerCertificat(
-      telephoneHache: premier,
-      modulesDuCycle: JeuDeDemonstration.cycle,
-      facilitateurRef: 'facilitateur-demonstration',
-    );
-    expect(certificat, isNotNull);
-    expect(certificat!.modulesSuivis, '7,8');
-  });
-
-  test('refuse le certificat au parent absent au module 7', () async {
-    await tenirLeModule8(presents: [premier, second]);
-    expect(
-      await depot.delivrerCertificat(
-        telephoneHache: second,
-        modulesDuCycle: JeuDeDemonstration.cycle,
-        facilitateurRef: 'facilitateur-demonstration',
-      ),
-      isNull,
-    );
-  });
-
-  test('la demonstration montre bien les deux issues', () async {
-    await tenirLeModule8(presents: [premier, second]);
-    final resultats = <bool>[];
-    for (final telephone in [premier, second]) {
-      final certificat = await depot.delivrerCertificat(
-        telephoneHache: telephone,
-        modulesDuCycle: JeuDeDemonstration.cycle,
-        facilitateurRef: 'facilitateur-demonstration',
-      );
-      resultats.add(certificat != null);
+    for (final p in nonCertifies) {
+      expect(p.modulesSuivis.containsAll(Programme.numeros), isFalse);
     }
-    expect(resultats, [true, false]);
+  });
+
+  test('installer deux fois ne double rien', () async {
+    await JeuDeDemonstration(depot, reglages).installer();
+    expect(await depot.listerParticipants(), hasLength(36));
+    expect(await depot.listerGroupes(), hasLength(2));
+  });
+
+  test('aucun numero de telephone en clair n est stocke', () async {
+    for (final p in await depot.listerParticipants()) {
+      expect(p.telephoneHache, hasLength(64));
+      expect(RegExp(r'^6\d{8}$').hasMatch(p.telephoneHache), isFalse);
+    }
   });
 }

@@ -1,0 +1,184 @@
+{
+  "numero": 4.5,
+  "titre": "La nécessité d'investir dans le capital humain de l'enfant dès le début de sa vie (1000 premiers jours) — partie 2",
+  "objectifs": [
+    "Ce module constitue la 2e partie du précédent : la santé de l'enfant, un des 3 piliers pour bâtir le capital humain des enfants, les deux autres étant l'éducation et la nutrition.",
+    "Outiller les participants sur l'importance de la vaccination et du lavage des mains pour la prévention des maladies.",
+    "Développer les aptitudes des participants sur la potabilisation de l'eau et l'assainissement."
+  ],
+  "dureeTotaleMinutes": 100,
+  "slogan": null,
+  "devoirMaison": "Cette semaine vous avez plusieurs devoirs : • Pratiquez le lavage des mains. Prévoyez un récipient et du savon / de la cendre pour faciliter le lavage des mains dans votre ménage et apprenez à vos enfants à laver leurs mains. • Contrôlez le carnet de vaccination de votre enfant et s'il manque des vaccins, rapprochez-vous du centre de santé le plus proche ou de l'agent de santé communautaire. • Organisez, seul ou avec votre groupe de soutien, une séance d'investissement humain autour de votre maison ou dans votre quartier.",
+  "messagesCles": [
+    "La vaccination permet de protéger les enfants et les femmes enceintes contre certaines maladies.",
+    "Le respect des mesures d'hygiène et d'assainissement contribue à la préservation de la santé.",
+    "Dormir sous une moustiquaire imprégnée à longue durée d'action (MILDA) contribue à prévenir le paludisme."
+  ],
+  "sequences": [
+    {
+      "ordre": 1,
+      "titre": "Accueil et installation des participants — mot de bienvenue et présentation de l'agenda",
+      "type": "accueil",
+      "dureeMinutes": 5,
+      "responsable": "animateur",
+      "scriptAnimation": "Ce module constitue la 2e partie du précédent.\n\nRévisez les devoirs donnés la semaine dernière et dites aux parents que vous allez parler de la santé de l'enfant comme étant un des 3 piliers pour bâtir le capital humain des enfants ; les deux autres étant l'éducation et la nutrition.",
+      "segmentsAudio": [
+        "m04b-s01-accueil-fr",
+        "m04b-s01-accueil-pcm",
+        "m04b-s01-accueil-ybb"
+      ]
+    },
+    {
+      "ordre": 2,
+      "titre": "Séquence 1 : La prévention des maladies",
+      "type": "expose",
+      "dureeMinutes": 40,
+      "responsable": "les_deux",
+      "scriptAnimation": "En plus de l'alimentation de qualité et de la consommation d'une eau potable, trois autres pratiques sont essentielles dans la prévention des maladies.\n\nIl s'agit de la vaccination, du lavage des mains et de l'assainissement.\n\nVACCINATION\n\nFaites un brainstorming autour des questions suivantes : à quoi sert la vaccination ? Quels sont les vaccins que l'enfant et la femme enceinte doivent prendre ?\n\nSur la base du tableau ci-après, faites un commentaire sur les différents vaccins, au terme du brainstorming.\n\nNB : le calendrier vaccinal change en fonction des années et des orientations du MINSANTE. Bien vouloir vous assurer de la mise à jour du calendrier que vous présentez aux participants.\n\nLAVAGE DES MAINS\n\n1. Définition\n\nLe lavage des mains à l'eau coulante et au savon est une pratique essentielle qui consiste à débarrasser les mains de toutes les saletés et les microbes pouvant entraîner une maladie et nuire à la santé d'un individu.\n\nAborder les points suivants sous forme de question : quelle est l'importance du lavage des mains ? Quand doit-on se laver les mains ? Comment doit-on se laver les mains ?\n\n2. Importance du lavage des mains\n\nLe lavage des mains permet d'éviter beaucoup de maladies chez l'enfant telles que le choléra, la diarrhée, la dysenterie, la typhoïde, la polio, le trachome (maladie des yeux). C'est également un moyen de prévention contre la COVID-19.\n\n3. Quand doit-on se laver les mains ?\n\n• Après l'utilisation des latrines ou toilettes ;\n\n• Après avoir nettoyé les enfants ;\n\n• Avant et après les repas ;\n\n• Avant de manipuler la nourriture, préparer les aliments.\n\n4. Comment laver les mains ? Exemple pratique.\n\nLe facilitateur va faire la démonstration du lavage des mains, avec une bouilloire en plastique, un seau pour recueillir de l'eau et un morceau de savon. Si vous avez de l'eau courante disponible à proximité de l'endroit où votre groupe se trouve, alors utilisez de l'eau courante. Sinon apportez un seau avec de l'eau propre. Vous aurez également besoin d'un morceau de savon. Suivez les étapes ci-dessous dans l'image (« Les étapes de lavage des mains »).\n\nASSAINISSEMENT\n\nL'objectif est d'amener les participants à comprendre l'importance des mesures d'hygiène dans la prévention des maladies et la promotion de la santé. Aussi, il sera question d'aborder de manière pratique, des thématiques telles que : l'utilisation et l'entretien des latrines (assainissement), le traitement des ordures ménagères et l'entretien des alentours du domicile (hygiène).\n\nUTILISATION ET ENTRETIEN DES\n\nLATRINES/TOILETTES\n\n1. Utilisation effective et correcte\n\nL'utilisation effective et correcte des latrines consiste à déféquer uniquement dans la latrine sans exception.\n\nLes matières fécales (caca) des bébés ne doivent pas être jetées dans la nature. Elles doivent être traitées avec la même attention que celles d'une grande personne.\n\nNB : les matières fécales humaines n'ont de place que dans la latrine.\n\n2. Entretien des latrines\n\nUne latrine doit obligatoirement avoir une fermeture (couvercle) qui ne facilite aucune sortie et entrée des mouches. Elle doit être systématiquement refermée après usage et, être balayé, lavée, désherbée régulièrement.\n\nEnfin elle doit être remplacée/vidée quand elle est pleine ou endommagée.\n\n3. Site d'implantation d'une latrine\n\nUne bonne latrine doit être située au moins à 6 mètres de la concession et assez loin de la cuisine.\n\nElle doit être également située au moins à 30 mètres d'une source d'eau (forage, puits, rivière…).\n\nElle doit avoir une profondeur de 2 à 3 mètres minimum et ne pas être en contact avec l'eau.\n\n4. Qualités d'une bonne latrine\n\nUne bonne latrine doit être assez profonde en fonction de la nature du sol, avoir une bonne dalle (terre+bois, ciment…) pour pouvoir supporter l'usager, avoir un bon abri qui permet de bien isoler l'utilisateur (porte à contournement, rideau ou porte solide) pour préserver son intimité.\n\nUne bonne latrine doit avoir un dispositif de lavage de mains (bouilloire, boîte vide ou récipient plus de l'eau et du savon ou cendre) de façon permanente. La latrine doit obligatoirement avoir une fermeture (couvercle) qui ne facilite aucune sortie et entrée des mouches. Elle doit être systématiquement refermée après usage et être balayée, lavée désherbée régulièrement.\n\nEnfin, elle doit être remplacée/vidée quand elle est pleine ou endommagée.\n\nTRAITEMENT DES ORDURES MÉNAGÈRES ET ENTRETIEN DES\n\nALENTOURS DU DOMICILE\n\nOn entend par déchets ménagers tous les détritus générés dans les ménages, tels que déchets de nourriture ou de préparation des repas, balayures, objets ménagers, journaux et papiers divers, emballages métalliques de petites dimensions, bouteilles, emballages papier ou plastique, chiffons et autres résidus textiles, etc. On y inclut également les déchets végétaux provenant de l'entretien des jardins, des cours, etc. Bien souvent, on assimile aussi aux déchets ménagers d'autres détritus dans la mesure où ils sont de nature similaire aux déchets des ménages et produits par des individus dans des proportions relativement proches. On citera par exemple les déchets de bureaux, des commerces, de l'artisanat, des administrations, des halles, des foires, des marchés, des collectivités tels que les cantines, de l'entretien des espaces verts et des voiries ainsi que tous les objets et cadavres de petits animaux abandonnés sur la voie publique.\n\nIl s'agit pour le facilitateur d'organiser un brainstorming autour de cette question pour attirer l'attention des participants sur l'importance d'une bonne gestion des ordures ménagères pour la préservation de l'environnement. Il est également important d'insister sur la propreté des alentours de l'habitation.",
+      "segmentsAudio": [
+        "m04b-s02-prevention-fr",
+        "m04b-s02-prevention-pcm",
+        "m04b-s02-prevention-ybb"
+      ],
+      "notes": "Le guide renvoie à un « tableau ci-après » du calendrier vaccinal qui n'est pas reproduit dans le PDF, et précise que ce calendrier dépend des orientations du MINSANTE : à obtenir à jour. L'image « Les étapes de lavage des mains » (p. 53) est à intégrer à la boîte à images."
+    },
+    {
+      "ordre": 3,
+      "titre": "Brise-glace : animation communautaire (danse, chant et encouragement)",
+      "type": "brise_glace",
+      "dureeMinutes": 5,
+      "responsable": "les_deux",
+      "scriptAnimation": "Animation communautaire : danse, chant et encouragement.",
+      "segmentsAudio": [
+        "m04b-s03-brise-glace-fr",
+        "m04b-s03-brise-glace-pcm",
+        "m04b-s03-brise-glace-ybb"
+      ],
+      "notes": "Le guide ne détaille pas l'animation."
+    },
+    {
+      "ordre": 4,
+      "titre": "Séquence 2 : La potabilisation de l'eau",
+      "type": "brainstorming",
+      "dureeMinutes": 30,
+      "responsable": "les_deux",
+      "scriptAnimation": "« L'eau c'est la vie », dit-on habituellement. Cette expression met en lumière la valeur de l'EAU pour tout être vivant, notamment au sein d'une communauté et d'une famille.\n\nDites aux participants qu'utiliser de l'eau c'est bien, mais consommer une eau potable c'est vital.\n\n1- Définitions : Avant d'apporter des clarifications, faites un tour de table pour recueillir les avis des uns et des autres sur la signification des mots et expressions ci-après :\n\n• Potabilisation : du latin « potabilis » qui signifie « qui peut être bu », potabilisation est un procédé qui consiste à rendre une chose/élément exempt de toute souillure ou de toute impureté ;\n\n• Eau potable : l'eau potable est une eau que l'on peut boire ou utiliser à des fins domestiques et industrielles sans risque pour la santé.\n\n2- Caractéristiques d'une eau potable\n\nFaites un tour de table pour recueillir le point de vue des participants sur les caractéristiques d'une eau potable et apporter des ajouts en cas de manquements. Réponse : incolore, inodore, sans saveur.\n\n3- Sources d'eau\n\nDemandez aux parents : quelles sont les différentes sources auxquelles vous vous approvisionnez ? Insistez sur les bonnes sources d'eau et justifiez.\n\nLes bonnes sources d'eau sont entre autres : les forages, le robinet (eau provenant des sociétés de traitement d'eau), les sources naturelles et les puits profonds. En effet, l'eau provenant de ces sources est potable du fait qu'elle a soit été traitée par des professionnels, soit qu'elle n'est pas entrée en contact avec les agents pathogènes et particules. NB : Attirez l'attention des participants sur l'état des récipients avec lesquels l'eau est recueillie dans les sources d'eau.\n\n4- Procédés de potabilisation de l'eau\n\nIl existe plusieurs méthodes de potabilisation de l'eau, à savoir : la filtration, l'ébullition, l'utilisation correcte des aquatabs. Prenez quelques minutes supplémentaires pour discuter de chaque méthode avec les participants.\n\n5- Pourquoi potabiliser de l'eau ?\n\nRéponse : pour éviter les maladies (choléra, typhoïde…)",
+      "segmentsAudio": [
+        "m04b-s04-eau-fr",
+        "m04b-s04-eau-pcm",
+        "m04b-s04-eau-ybb"
+      ]
+    },
+    {
+      "ordre": 5,
+      "titre": "Séquence 3 : La prévention du paludisme",
+      "type": "brainstorming",
+      "dureeMinutes": 10,
+      "responsable": "les_deux",
+      "scriptAnimation": "Brainstorming sur la connaissance du paludisme : Demandez aux participants ce qu'ils connaissent du paludisme : comment il se transmet, quels en sont les symptômes, quelles sont les catégories de la population les plus à risque et comment le prévenir ? Faites un résumé des différentes réponses des participants en vous appuyant sur l'encadré suivant :\n\nLe paludisme est la principale cause de morbidité et de mortalité au Cameroun, en Afrique Sub-Saharienne et dans le monde. En effet, en 2018 ; le paludisme représente dans les formations sanitaires 25,8% de consultation dont 31,5% chez les moins de 5 ans et 14,3% des décès dont 28,4% chez les moins de 5 ans.\n\nLe paludisme est une maladie parasitaire infectieuse causée par un protozoaire du genre Plasmodium. Ce protozoaire est transmis [phrase interrompue dans le guide]\n\nPrenez le temps d'échanger avec les participants sur l'utilisation des moustiquaires : quels sont les avantages à dormir sous la moustiquaire et qu'est ce qui empêche les gens de dormir sous la moustiquaire ?",
+      "segmentsAudio": [
+        "m04b-s05-paludisme-fr",
+        "m04b-s05-paludisme-pcm",
+        "m04b-s05-paludisme-ybb"
+      ],
+      "notes": "L'encadré du guide s'interrompt au milieu d'une phrase (« Ce protozoaire est transmis ») : le mode de transmission, les symptômes et la prévention ne sont pas rédigés. À compléter par le MINPROFF / MINSANTE."
+    },
+    {
+      "ordre": 6,
+      "titre": "Évaluation de la session",
+      "type": "evaluation_session",
+      "dureeMinutes": 5,
+      "responsable": "les_deux",
+      "scriptAnimation": "Ayez une brève discussion avec le groupe sur les points suivants :\n\n• Qu'avez-vous appris aujourd'hui ?\n\n• Qu'avez-vous le plus aimé de la session d'aujourd'hui ?\n\n• Qu'avez-vous le moins aimé ?\n\n• Y a-t-il quelque chose que vous n'avez pas appris ou discuté aujourd'hui que vous auriez aimé apprendre ou discuter ?",
+      "segmentsAudio": [
+        "m04b-s06-evaluation-fr",
+        "m04b-s06-evaluation-pcm",
+        "m04b-s06-evaluation-ybb"
+      ]
+    },
+    {
+      "ordre": 7,
+      "titre": "Devoir à faire à la maison",
+      "type": "devoir",
+      "dureeMinutes": 5,
+      "responsable": "les_deux",
+      "scriptAnimation": "Cette semaine vous avez plusieurs devoirs :\n\n• Pratiquez le lavage des mains. Prévoyez un récipient et du savon / de la cendre pour faciliter le lavage des mains dans votre ménage et apprenez à vos enfants à laver leurs mains.\n\n• Contrôlez le carnet de vaccination de votre enfant et s'il manque des vaccins, rapprochez-vous du centre de santé le plus proche ou de l'agent de santé communautaire.\n\n• Organisez, seul ou avec votre groupe de soutien, une séance d'investissement humain autour de votre maison ou dans votre quartier.",
+      "segmentsAudio": [
+        "m04b-s07-devoir-fr",
+        "m04b-s07-devoir-pcm",
+        "m04b-s07-devoir-ybb"
+      ]
+    }
+  ],
+  "pages": {
+    "debut": 50,
+    "fin": 56
+  },
+  "materiel": [
+    "Carnet vaccinal",
+    "Bouilloire en plastique, seau, eau propre et morceau de savon (démonstration du lavage des mains)"
+  ],
+  "questionsEvaluation": [
+    {
+      "question": "Qu'avez-vous appris aujourd'hui ?"
+    },
+    {
+      "question": "Qu'avez-vous le plus aimé de la session d'aujourd'hui ?"
+    },
+    {
+      "question": "Qu'avez-vous le moins aimé ?"
+    },
+    {
+      "question": "Y a-t-il quelque chose que vous n'avez pas appris ou discuté aujourd'hui que vous auriez aimé apprendre ou discuter ?"
+    }
+  ],
+  "fichesParent": [
+    {
+      "id": "m04b-r01-lavage-mains",
+      "question": "Quand faut-il se laver les mains ?",
+      "reponse": "Lavez-vous les mains à l'eau coulante et au savon après être allé aux latrines ou aux toilettes, après avoir nettoyé les enfants, avant et après les repas, et avant de manipuler la nourriture ou de préparer les aliments. Le lavage des mains évite beaucoup de maladies chez l'enfant : le choléra, la diarrhée, la dysenterie, la typhoïde, la polio, le trachome.",
+      "sourcePages": [
+        52
+      ],
+      "sequenceOrdre": 2
+    },
+    {
+      "id": "m04b-r02-eau-potable",
+      "question": "Comment rendre l'eau bonne à boire pour mes enfants ?",
+      "reponse": "Une eau potable est incolore, inodore et sans saveur. Les bonnes sources sont les forages, le robinet, les sources naturelles et les puits profonds ; faites attention à la propreté des récipients. Pour rendre l'eau potable, on peut la filtrer, la faire bouillir ou utiliser correctement les aquatabs. C'est pour éviter les maladies comme le choléra et la typhoïde.",
+      "sourcePages": [
+        55
+      ],
+      "sequenceOrdre": 4
+    },
+    {
+      "id": "m04b-r03-moustiquaire",
+      "question": "Comment protéger mon enfant du paludisme ?",
+      "reponse": "Dormir sous une moustiquaire imprégnée à longue durée d'action (MILDA) contribue à prévenir le paludisme. Le paludisme est la principale cause de maladie et de décès au Cameroun, surtout chez les enfants de moins de 5 ans.",
+      "sourcePages": [
+        56
+      ],
+      "sequenceOrdre": 5
+    },
+    {
+      "id": "m04b-r04-vaccination",
+      "question": "Mon enfant a raté un vaccin. Que faire ?",
+      "reponse": "La vaccination protège les enfants et les femmes enceintes contre certaines maladies. Contrôlez le carnet de vaccination de votre enfant et, s'il manque des vaccins, rapprochez-vous du centre de santé le plus proche ou de l'agent de santé communautaire.",
+      "sourcePages": [
+        51,
+        56
+      ],
+      "sequenceOrdre": 2
+    },
+    {
+      "id": "m04b-r05-latrines",
+      "question": "Où jeter le caca de mon bébé ?",
+      "reponse": "Les matières fécales des bébés ne doivent pas être jetées dans la nature. Elles doivent être traitées avec la même attention que celles d'une grande personne : les matières fécales humaines n'ont de place que dans la latrine. La latrine doit avoir un couvercle, être refermée après usage et nettoyée régulièrement.",
+      "sourcePages": [
+        53
+      ],
+      "sequenceOrdre": 2
+    }
+  ],
+  "notes": "Deuxième session du module 4 (numéro 4.5, identifiants m04b). Le guide n'annonce pas de durée totale : 100 min est la somme du tableau (p. 51). Le tableau du calendrier vaccinal annoncé n'est pas reproduit ; l'encadré sur le paludisme est tronqué. Pas de séquence d'évaluation des devoirs au tableau : le guide la place dans l'introduction (« Révisez les devoirs donnés la semaine dernière »)."
+}

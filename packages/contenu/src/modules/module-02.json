@@ -1,0 +1,231 @@
+{
+  "numero": 2,
+  "titre": "Rôle des familles et des communautés dans le bien-être et la protection de l'enfant",
+  "objectifs": [
+    "Objectif général : amener les familles et les communautés à mieux jouer leurs rôles pour le bien-être et la protection de l'enfant, y compris en situation d'urgence.",
+    "Faire acquérir aux familles et communautés les connaissances de base sur le bien-être et la protection de l'enfant.",
+    "Former les familles et sensibiliser les communautés sur leurs rôles dans la promotion de la parentalité positive.",
+    "Apprendre aux familles et aux communautés à mieux gérer les conflits liés au développement de l'enfant.",
+    "Amener les familles et les communautés à porter une attention bienveillante à l'égard de leur enfant, à prendre soin de lui, à bien le traiter et valoriser son potentiel et ses compétences.",
+    "Apprendre aux familles et aux communautés à identifier et capitaliser les besoins prioritaires de l'enfant."
+  ],
+  "dureeTotaleMinutes": 125,
+  "slogan": "« Je m'engage pour le bien-être et la protection de l'enfant » — « En tant que parent, je m'engage à respecter les droits de l'enfant »",
+  "devoirMaison": "Vous allez passer du temps avec vos enfants et leur poser la question de savoir ce qu'un enfant peut attendre de son parent. Vous leur direz aussi ce que vous attendez de votre enfant. Nous vous encourageons à passer du temps et partager de la joie et du bonheur avec vos enfants. Prenez du temps pour avoir un dialogue franc avec vos enfants.",
+  "messagesCles": [
+    "Les familles et les communautés sont les premières responsables de la protection des enfants.",
+    "La famille et la communauté jouent un rôle important dans l'identification des problématiques, ainsi que dans la conception et la mise en œuvre des activités relatives à la protection de l'enfance.",
+    "L'implication de la famille et de la communauté permettra aux interventions d'atteindre plus d'enfants, car cela favorise une utilisation plus efficace des ressources.",
+    "La participation active de la communauté en matière de protection de l'enfance aura pour effet de garantir la durabilité ainsi que la viabilité des actions entreprises.",
+    "Renforcer l'engagement des communautés dans la protection et la prise en charge de leurs enfants aura pour effet de soutenir les enfants vulnérables, y compris en situation d'urgence."
+  ],
+  "sequences": [
+    {
+      "ordre": 1,
+      "titre": "Accueil et installation des participants",
+      "type": "accueil",
+      "dureeMinutes": 5,
+      "responsable": "animateur",
+      "scriptAnimation": "TODO_CONTENU_MINPROFF — le guide liste cette séquence au déroulement séquentiel du module 2 (p. 27) sans en donner le script.",
+      "segmentsAudio": [
+        "m02-s01-accueil-fr",
+        "m02-s01-accueil-pcm",
+        "m02-s01-accueil-ybb"
+      ]
+    },
+    {
+      "ordre": 2,
+      "titre": "Évaluation des devoirs du module 1",
+      "type": "evaluation_devoir",
+      "dureeMinutes": 5,
+      "responsable": "les_deux",
+      "scriptAnimation": "TODO_CONTENU_MINPROFF — le guide liste cette séquence au déroulement séquentiel du module 2 (p. 27) sans en donner le script.",
+      "segmentsAudio": [
+        "m02-s02-evaluation-devoir-fr",
+        "m02-s02-evaluation-devoir-pcm",
+        "m02-s02-evaluation-devoir-ybb"
+      ]
+    },
+    {
+      "ordre": 3,
+      "titre": "Présentation de l'agenda et des objectifs",
+      "type": "objectifs",
+      "dureeMinutes": 5,
+      "responsable": "animateur",
+      "scriptAnimation": "TODO_CONTENU_MINPROFF — le guide liste cette séquence au déroulement séquentiel du module 2 (p. 27) sans en donner le script.",
+      "segmentsAudio": [
+        "m02-s03-agenda-fr",
+        "m02-s03-agenda-pcm",
+        "m02-s03-agenda-ybb"
+      ]
+    },
+    {
+      "ordre": 4,
+      "titre": "Séquence 1 : Brainstorming avec les participants",
+      "type": "brainstorming",
+      "dureeMinutes": 5,
+      "responsable": "animateur",
+      "scriptAnimation": "Demandez aux participants comment ils définissent l'enfant (vérifiez la compréhension de la définition donnée à la dernière session), la famille et la communauté. Prenez le point de vue de quelques participants, faites un résumé et dites aux participants que les séquences qui suivent vont permettre de mieux comprendre la thématique de la journée.",
+      "segmentsAudio": [
+        "m02-s04-brainstorming-fr",
+        "m02-s04-brainstorming-pcm",
+        "m02-s04-brainstorming-ybb"
+      ]
+    },
+    {
+      "ordre": 5,
+      "titre": "Séquence 2 : Conte. Qui est responsable ?",
+      "type": "conte",
+      "dureeMinutes": 20,
+      "responsable": "animateur",
+      "scriptAnimation": "Dans un village lointain vivaient plusieurs communautés qui pratiquaient l'agriculture et l'élevage. L'élevage se faisait dans les enclos à quelques kilomètres des domiciles et d'énormes quantités de pailles/fourrages étaient amassés chaque fin de saison pluvieuse afin de nourrir le bétail durant les longues périodes de sècheresse.\n\nDans le même temps, les agriculteurs avaient l'habitude de préparer leurs champs un peu plus loin des domiciles et allumaient des feux pour brûler les mauvaises herbes.\n\nPour protéger sa plantation des feux dévastateurs, il fallait mettre la propreté tout autour de la plantation et c'est ce qui se faisait par presque tous les habitants du village à l'approche des semis. Seulement, quelques-uns étaient paresseux et refusaient de se donner la peine de défricher les abords de leurs champs en arguant que c'était leur propriété et que personne ne devrait leur dire ce qu'ils avaient à faire.\n\nLe temps passant, de plus en plus de personnes se relâchèrent dans leurs bonnes résolutions. Et le jour fatidique arriva. C'était un matin de saison sèche et le vent sec et chaud caressait les quelques arbres qui n'avaient pas perdu complètement leurs feuilles. L'on vit au loin une fumée noire jaillir, c'était un feu de brousse. Un agriculteur lança l'alerte mais seuls quelques agriculteurs dont les champs semblaient avoir été touchés se sentirent concernés et commençaient à réfléchir à la solution à adopter.\n\nBeaucoup de bruits mais pas d'actions car ils ne s'entendaient pas sur l'approche sous le regard moqueur des quelques familles de bergers présentes.\n\nMais le feu continuait d'avancer rageusement vers le village. En quelques minutes, il embrasa la réserve de fourrage qui était conservée à l'entrée du village et continua sa progression vers les habitations. Vite il fallait intervenir, mais par où commencer ? Comment faire ? Qui devait participer ? Quelques habitants disaient que c'était à celui qui avait allumé le feu d'intervenir, d'autres pensaient que seules les personnes qui avaient un intérêt devaient intervenir, mais la voix de la sagesse se fit entendre heureusement : tout le monde devrait agir. Chacun avec ses ressources et ses moyens. Certains apportèrent de l'eau, d'autres du sable, un autre une scie pour couper des arbres, d'autres rassemblèrent les jeunes enfants pour les évacuer plus loin etc. En quelques minutes, le feu fut circonscrit et le village sauvé. Ouf, ils avaient évité le pire de justesse. Tout le monde était content mais au-delà de la joie, des interrogations importantes demeuraient : comment en était-on arrivé là ? Qu'est ce qui aurait pu être fait pour éviter cela ?\n\nComment prévenir à l'avenir ce genre d'incident ? La nuit promettait d'être longue car il fallait tout faire pour que cela ne se reproduise plus !!!!\n\n• Après avoir raconté cette histoire aux parents, recueillez leurs sentiments.\n\n• Demandez aux participants d'indiquer les principales leçons apprises.\n\n• Discutez des différentes interrogations notamment sur la responsabilité des uns et des autres dans la survenue de l'incendie. Insistez sur l'action de la collectivité dans son ensemble.\n\n• Faites un parallèle avec la protection de l'enfant. Qui est le premier responsable ? Qui d'autre a un rôle à jouer ?\n\n• Insistez sur le fait que la protection de l'enfant est la responsabilité première des parents, de la famille nucléaire, mais c'est aussi la responsabilité de la communauté.",
+      "segmentsAudio": [
+        "m02-s05-conte-fr",
+        "m02-s05-conte-pcm",
+        "m02-s05-conte-ybb"
+      ]
+    },
+    {
+      "ordre": 6,
+      "titre": "Brise-glace : jeux de rôles",
+      "type": "brise_glace",
+      "dureeMinutes": 5,
+      "responsable": "les_deux",
+      "scriptAnimation": "TODO_CONTENU_MINPROFF — le guide liste ce brise-glace au déroulement séquentiel (p. 27) sans en décrire le contenu.",
+      "segmentsAudio": [
+        "m02-s06-brise-glace-fr",
+        "m02-s06-brise-glace-pcm",
+        "m02-s06-brise-glace-ybb"
+      ]
+    },
+    {
+      "ordre": 7,
+      "titre": "Séquence 3 : Rôles et responsabilités de la famille et de la communauté dans la protection des enfants",
+      "type": "travaux_groupe",
+      "dureeMinutes": 20,
+      "responsable": "les_deux",
+      "scriptAnimation": "Divisez les participants en 4 groupes pour travailler sur le rôle des parents, le rôle de la famille, le rôle de la communauté dans la protection des enfants (un groupe va travailler sur une seule catégorie : soit les parents, soit la famille, soit la communauté). Le quatrième groupe va travailler sur la participation de l'enfant dans sa protection.\n\nLes participants devront également répondre à la question suivante : « Quelles sont les techniques importantes à utiliser par les familles et les communautés pour mieux jouer leur rôle en faveur du bien-être et de la protection de l'enfant ? »",
+      "segmentsAudio": [
+        "m02-s07-roles-fr",
+        "m02-s07-roles-pcm",
+        "m02-s07-roles-ybb"
+      ]
+    },
+    {
+      "ordre": 8,
+      "titre": "Séquence 4 : Jeux de rôles : restitution",
+      "type": "jeu_de_role",
+      "dureeMinutes": 45,
+      "responsable": "les_deux",
+      "scriptAnimation": "Organisez une restitution des travaux de la séquence précédente sous un modèle de plaidoirie. L'animateur annonce aux participants que le groupe 4 qui représente les enfants aimerait savoir quel est le rôle des parents, de la famille et de la communauté dans leur protection et leur bien-être. Le représentant de chaque groupe vient exposer son rôle, comment l'appliquer et les engagements pris.\n\nL'animateur conduit la séance en donnant la possibilité aux autres membres du groupe d'apporter éventuellement des compléments d'information, mais aussi au groupe représentant les enfants de poser des questions de clarification et de faire des propositions sur les points qui n'ont pas été pris en compte.\n\nEn dernier lieu, le facilitateur annonce au groupe représentant les enfants que les parents, la famille et la communauté souhaiteraient en retour savoir ce que les enfants pensent faire pour contribuer à leur protection. Ce groupe va à son tour faire sa présentation, proposer des engagements et répondre aux questions posées. À la fin de la séquence, les participants sont invités à relire les différents rôles (sous forme d'engagements pris pour la protection et le bien-être des enfants).\n\nDites aux parents que quelquefois les orientations de la communauté et de la famille élargie peuvent rentrer en contradiction avec les désirs et orientations des parents pour l'éducation des enfants. Dans ce cas le parent doit examiner et retenir ce qui est le mieux pour son enfant. C'est ce qu'on appelle l'intérêt supérieur de l'enfant.",
+      "segmentsAudio": [
+        "m02-s08-restitution-fr",
+        "m02-s08-restitution-pcm",
+        "m02-s08-restitution-ybb"
+      ]
+    },
+    {
+      "ordre": 9,
+      "titre": "Brise-glace : animation communautaire",
+      "type": "brise_glace",
+      "dureeMinutes": 5,
+      "responsable": "les_deux",
+      "scriptAnimation": "TODO_CONTENU_MINPROFF — le guide liste cette animation communautaire au déroulement séquentiel (p. 27) sans en décrire le contenu.",
+      "segmentsAudio": [
+        "m02-s09-animation-fr",
+        "m02-s09-animation-pcm",
+        "m02-s09-animation-ybb"
+      ]
+    },
+    {
+      "ordre": 10,
+      "titre": "Évaluation de la session",
+      "type": "evaluation_session",
+      "dureeMinutes": 5,
+      "responsable": "animateur",
+      "scriptAnimation": "Ayez une brève discussion avec le groupe sur les points suivants :\n\n• Qu'avez-vous appris aujourd'hui ?\n\n• Qu'avez-vous le plus aimé de la session d'aujourd'hui ?\n\n• Qu'avez-vous le moins aimé ?\n\n• Y a-t-il quelque chose que vous n'avez pas appris ou un sujet qui n'a pas été abordé aujourd'hui et sur lequel vous souhaiteriez qu'on revienne ?\n\nSlogans : « Je m'engage pour le bien-être et la protection de l'enfant » ; « En tant que parent, je m'engage à respecter les droits de l'enfant ».",
+      "segmentsAudio": [
+        "m02-s10-evaluation-fr",
+        "m02-s10-evaluation-pcm",
+        "m02-s10-evaluation-ybb"
+      ]
+    },
+    {
+      "ordre": 11,
+      "titre": "Devoir à faire à la maison",
+      "type": "devoir",
+      "dureeMinutes": 5,
+      "responsable": "animateur",
+      "scriptAnimation": "Point d'action / travail à faire à la maison. L'animateur donne aux participants des indications sur le devoir à faire à la maison :\n\nVous allez passer du temps avec vos enfants et leur poser la question de savoir ce qu'un enfant peut attendre de son parent. Vous leur direz aussi ce que vous attendez de votre enfant. Nous vous encourageons à passer du temps et partager de la joie et du bonheur avec vos enfants. Prenez du temps pour avoir un dialogue franc avec vos enfants.",
+      "segmentsAudio": [
+        "m02-s11-devoir-fr",
+        "m02-s11-devoir-pcm",
+        "m02-s11-devoir-ybb"
+      ]
+    }
+  ],
+  "pages": {
+    "debut": 25,
+    "fin": 30
+  },
+  "materiel": [
+    "Flip charts et markers",
+    "Cartes conseils et affiches A4",
+    "Boîtes à images"
+  ],
+  "questionsEvaluation": [
+    {
+      "question": "Qu'avez-vous appris aujourd'hui ?"
+    },
+    {
+      "question": "Qu'avez-vous le plus aimé de la session d'aujourd'hui ?"
+    },
+    {
+      "question": "Qu'avez-vous le moins aimé ?"
+    },
+    {
+      "question": "Y a-t-il quelque chose que vous n'avez pas appris ou un sujet qui n'a pas été abordé aujourd'hui et sur lequel vous souhaiteriez qu'on revienne ?"
+    }
+  ],
+  "fichesParent": [
+    {
+      "id": "m02-r01-qui-protege",
+      "question": "Qui doit protéger les enfants ?",
+      "reponse": "La protection de l'enfant est la responsabilité première des parents, de la famille nucléaire, mais c'est aussi la responsabilité de la communauté. Comme dans le conte du feu de brousse, tout le monde doit agir, chacun avec ses ressources et ses moyens.",
+      "sourcePages": [
+        28,
+        29,
+        30
+      ],
+      "sequenceOrdre": 5
+    },
+    {
+      "id": "m02-r02-famille-contredit",
+      "question": "Ma famille veut que j'éduque mon enfant autrement que moi. Que faire ?",
+      "reponse": "Quelquefois, les orientations de la communauté et de la famille élargie peuvent rentrer en contradiction avec les désirs des parents pour l'éducation des enfants. Dans ce cas, le parent doit examiner et retenir ce qui est le mieux pour son enfant. C'est ce qu'on appelle l'intérêt supérieur de l'enfant.",
+      "sourcePages": [
+        30
+      ],
+      "sequenceOrdre": 8
+    },
+    {
+      "id": "m02-r03-role-communaute",
+      "question": "Pourquoi la communauté doit-elle s'occuper des enfants des autres ?",
+      "reponse": "Les familles et les communautés sont les premières responsables de la protection des enfants. Quand la famille et la communauté s'impliquent, les actions atteignent plus d'enfants et durent plus longtemps. Renforcer l'engagement des communautés permet de soutenir les enfants vulnérables, y compris en situation d'urgence.",
+      "sourcePages": [
+        30
+      ],
+      "sequenceOrdre": 8
+    },
+    {
+      "id": "m02-r04-conseil-semaine",
+      "question": "Quel est le conseil de la semaine ?",
+      "reponse": "Passez du temps avec vos enfants et demandez-leur ce qu'un enfant peut attendre de son parent. Dites-leur aussi ce que vous attendez d'eux. Partagez de la joie et du bonheur avec vos enfants, et prenez le temps d'avoir un dialogue franc avec eux.",
+      "sourcePages": [
+        30
+      ],
+      "sequenceOrdre": 11
+    }
+  ],
+  "notes": "Le guide n'annonce pas de durée totale : 125 min est la somme du tableau du déroulement séquentiel (p. 27). Seul module avec des slogans (deux). Les deux brise-glace, l'accueil, l'évaluation des devoirs et l'agenda figurent au tableau sans contenu. Le titre de la séquence 4 du corps (« Jeux de rôles : restitution ») ne précise pas de durée pour la séquence 3, mais le tableau lui donne 20 min."
+}

@@ -1,0 +1,199 @@
+{
+  "numero": 3,
+  "titre": "Développement de l'enfant et pratiques parentales appropriées",
+  "objectifs": [
+    "Objectif général : outiller les participants sur les pratiques parentales qui favorisent le bon développement de l'enfant.",
+    "Apprendre aux participants comment le cerveau se développe chez le jeune enfant.",
+    "Amener les participants à comprendre les différentes étapes de développement de l'enfant.",
+    "Amener les participants à comprendre et à appliquer les notions clés pour le développement de leurs enfants.",
+    "Apprendre aux participants l'importance et les procédures d'obtention de l'acte de naissance."
+  ],
+  "dureeTotaleMinutes": 113,
+  "slogan": null,
+  "devoirMaison": "Cette semaine vous avez plusieurs devoirs : • Organisez des jeux adaptés à l'âge de l'enfant. • Sensibilisez vos voisins sur l'enregistrement à la naissance. • Dans votre groupe de soutien, réfléchissez à ce que vous pouvez faire pour que tous les enfants des membres du groupe qui ne possèdent pas encore un acte de naissance puissent l'avoir.",
+  "messagesCles": [
+    "Les parents font la différence : ils peuvent faire qu'un enfant atteigne le maximum de son potentiel, le plus intelligent, plus heureux, mieux à l'école, meilleur ami et membre de la famille. Les enfants ont besoin d'être aimés. Les parents doivent passer beaucoup de temps avec eux, les aimer, leur parler tout le temps, leur montrer de l'amour, de l'attention…",
+    "La nécessité des pratiques positives et adaptées : offrir un environnement protecteur pacifique à la maison/au foyer vient d'une réalité prouvée par la science. La violence, les cris, la discipline corporelle, les bagarres entre les parents ou les adultes de la maison répétées sont toxiques et empêchent le développement du cerveau.",
+    "Investir sur un enfant, c'est investir pour toute la vie."
+  ],
+  "sequences": [
+    {
+      "ordre": 1,
+      "titre": "Accueil et installation des participants — mot de bienvenue et présentation de l'agenda",
+      "type": "accueil",
+      "dureeMinutes": 5,
+      "responsable": "animateur",
+      "scriptAnimation": "Après le mot de bienvenue, le facilitateur s'appesantira sur les étapes de développement de l'enfant, notamment celui du cerveau en vue d'édifier les participants sur les impacts des pratiques parentales sur le développement harmonieux de l'enfant.",
+      "segmentsAudio": [
+        "m03-s01-accueil-fr",
+        "m03-s01-accueil-pcm",
+        "m03-s01-accueil-ybb"
+      ]
+    },
+    {
+      "ordre": 2,
+      "titre": "Suivi des points d'action de la session précédente",
+      "type": "evaluation_devoir",
+      "dureeMinutes": 5,
+      "responsable": "animateur",
+      "scriptAnimation": "TODO_CONTENU_MINPROFF — le guide liste cette séquence au déroulement séquentiel du module 3 (p. 33) sans en donner le script.",
+      "segmentsAudio": [
+        "m03-s02-suivi-devoir-fr",
+        "m03-s02-suivi-devoir-pcm",
+        "m03-s02-suivi-devoir-ybb"
+      ]
+    },
+    {
+      "ordre": 3,
+      "titre": "Séquence 1 : Discussion sur les grandes étapes de développement de l'enfant",
+      "type": "brainstorming",
+      "dureeMinutes": 25,
+      "responsable": "les_deux",
+      "scriptAnimation": "Présentez les étapes de développement des enfants afin de permettre aux parents de les observer et les accompagner pour un épanouissement meilleur.\n\nDites aux parents que le développement de l'enfant se fait sur différents plans :\n\n• un développement psychomoteur : le bébé manipule ses jouets, son biberon, ses propres doigts et orteils, le sein de sa maman, apprend à découvrir le monde. Il a besoin de téter pour se nourrir et de sucer pour son plaisir ;\n\n• un développement sensoriel : dès les premiers jours de sa vie, le nouveau-né commence à découvrir le monde qui l'entoure, grâce à ses sens (le goût, le toucher, la vue, l'ouïe et l'odorat) ;\n\n• un développement affectif et social : le bébé a besoin que l'adulte réponde rapidement et de façon adaptée à ses demandes pour se sentir en sécurité. Il a par ailleurs besoin du contact physique, des paroles aimantes, de l'affection…(si le facilitateur en a la capacité, il pourrait résumer l'étude à la base de la théorie de l'attachement de Bowlby).\n\nDemandez aux parents d'identifier les besoins des enfants selon les tranches d'âges par la méthode du brainstorming. Prenez une feuille ou sur le tableau, notez les réponses des parents tout en les organisant. Une fois que ce travail est fait, discutez de ce qui est attendu des parents à chaque étape du développement.\n\n• Le tableau suivant peut vous aider à compléter ou suggérer des réponses aux participants.\n\nTableau : les étapes du développement de l'enfant et les pratiques parentales appropriées\n\n• Grossesse à la naissance. Caractéristiques : développement intra-utérin ; fragilité extrême ; début des connexions neuronales. Besoins : alimentation spécifique ; affection-amour. Pratiques parentales appropriées : acceptation de la parentalité ; connaissance sur les besoins de l'enfant dans les premières années de la vie ; suivi médical (importance des consultations prénatales et postnatales) ; bonne alimentation de la mère ; présence du père.\n\n• Petite enfance, 0 - 5 ans (0 - 2 ans et 3 - 5 ans). Caractéristiques : développement cérébral extraordinaire ; développement psychomoteur ; acquisition du langage ; découverte du monde. Besoins : alimentation spécifique ; fort besoin de présence physique et d'attention ; besoin de sécurité ; besoin de stimulation physique et de jeux appropriés ; besoin de règles et valeurs. Pratiques parentales appropriées : créer un lien d'attachement avec l'enfant à travers les pratiques de soin : allaitement, jeu, câlins ; protéger l'enfant à travers la vaccination, l'alimentation adaptée à l'âge, l'enregistrement à la naissance.\n\n• Moyenne enfance, 6 - 11 ans. Caractéristiques : fin de la petite enfance et début de la scolarisation (qu'on pourrait également appeler moyenne enfance). Besoins : identification aux modèles (enseignants, acteurs…). Pratiques parentales appropriées : combler les besoins physiques, émotionnels, psychologiques ; apprendre à l'enfant la discipline et des valeurs ; échanger avec les enseignants de l'enfant.\n\n• Adolescence, 12 - 17 ans. Caractéristiques : puberté ; réaménagements identitaires ; relations amoureuses ; influence des réseaux sociaux et des pairs. Besoins : autonomie ; construction de l'identité ; découverte des limites ; identification aux pairs ; construction du sentiment d'appartenance ; remise en question des valeurs et normes. Pratiques parentales appropriées : affection-amour ; dialogue-écoute ; s'informer sur les réalités actuelles et échanger avec les fréquentations de son enfant.\n\nDites aux parents que chaque enfant est unique. De nos jours les enfants vivent de plus en plus une adolescence précoce. Alors, leurs pratiques parentales doivent s'adapter aux besoins et à l'étape de développement de leur enfant. Les parents ont souvent des enfants de différents âges et leurs pratiques parentales doivent prendre en compte les besoins spécifiques de chaque enfant.",
+      "segmentsAudio": [
+        "m03-s03-etapes-fr",
+        "m03-s03-etapes-pcm",
+        "m03-s03-etapes-ybb"
+      ]
+    },
+    {
+      "ordre": 4,
+      "titre": "Séquence 2 : Discussion autour des images du cerveau",
+      "type": "expose",
+      "dureeMinutes": 25,
+      "responsable": "les_deux",
+      "scriptAnimation": "Il s'agit de présenter et expliquer aux parents la nécessité d'aider les enfants à développer leur plein potentiel en insistant sur les points suivants :\n\n• A la naissance, le cerveau d'un enfant n'est pas totalement développé. L'être humain est la seule espèce à naître alors que son cerveau n'est pas entièrement développé. C'est pourquoi nous, en tant que parents devons aider l'enfant à achever le développement de son cerveau. 80% du cerveau se développe dans les trois premières années de vie. Une grande partie de la structure du cerveau est déterminée pour le reste de la vie pendant cette période, avant l'âge de 3 ans.\n\n• Le cerveau est formé par des cellules appelées neurones. Nous avons entre 80 et 100 milliards de neurones dans notre cerveau. Nous sommes une prodigieuse machine, la créature la plus intelligente dans la nature avec des possibilités étonnantes pour apprendre, créer, découvrir et aimer. Le cerveau fonctionne grâce à de minuscules connexions électriques qui mettent en contact les neurones.\n\nLes connexions électriques s'appellent synapses. Les synapses font fonctionner cette machine extraordinaire.\n\n• Nous activons et désactivons ces cellules par l'expérience. Nous construisons des connexions selon nos expériences vécues. L'ensemble des cellules, les neurones, que nous possédons à la naissance ne seront pas toutes actives dans nos vies. On peut les activer par l'expérience, plus on les utilise, mieux elles travaillent.\n\nComme un muscle se développe à travers le sport, un neurone se développe à travers l'activité du cerveau.\n\n• L'amour/affection est pour le cerveau ce que le sport est pour le corps et les muscles. L'amour aide à construire des connexions synaptiques. La création des connexions entre neurones se fait davantage dans les premières années de notre vie. Plus nous donnons l'affection et des soins appropriés à nos enfants, mieux ils se portent. L'amour est l'un des ingrédients clés de l'activité cérébrale comme un interrupteur qui allume une ampoule. Si nous ne traitons pas correctement les enfants, si nous ne savons pas les nourrir d'affection et d'attention, des zones du cerveau ne se développeront pas et certains neurones importants vont mourir. Lorsque ces neurones meurent, un enfant n'est pas capable d'apprendre et se développer aussi bien que les enfants qui ont des interactions positives avec leurs parents et leur entourage.\n\n• Le stress toxique causé par la violence et la négligence produit des substances chimiques nocives au cerveau. Elles tuent les neurones et les connections synaptiques. L'abus et la négligence inhibent le développement du cerveau avec des conséquences à vie pour les enfants. Un enfant qui bénéficie de pratiques parentales positives de la part de ses parents ou tuteurs à une meilleure santé du cerveau, des neurones plus gros, plus actifs, il sera mieux préparé à affronter les difficultés de la vie adulte.\n\nMontrez les images du cerveau : « Les cerveaux peuvent prospérer ou être sous-développés en fonction des soins des parents, l'amour et l'attention »\n\n• Montrez l'image du cerveau d'un enfant qui a été abusé et celle d'un enfant qui a grandi dans un environnement paisible, protecteur, bénéficiant de l'amour et de l'attention de ses parents. (Source : C.A. Nelson (2008) ; Marshall, Fox & BEIP (2004).)\n\nDemandez aux parents ce qu'ils voient afin que les idées viennent d'eux-mêmes.\n\nOrientez la discussion : Vous pouvez voir comment l'enfant dans un environnement protecteur a beaucoup plus d'activités électriques (zone rouge) au niveau des neurones qu'un enfant maltraité. Un cerveau avec beaucoup d'activités électriques est un cerveau sain, qui crée des connexions, qui se développe. Par conséquent, un cerveau qui a peu d'activités en raison d'abus ou de négligence est un cerveau sous-développé. Les enfants maltraités et négligés ont parfois des cerveaux plus petits et moins actifs, des problèmes de développement (cognitif / intellectuel) qui affectent leur vie à l'école, dans leur communauté (sociale / culturelle / religieuse), leur vie personnelle (émotionnelle / psychologique) et physique (santé).\n\nConclusions qu'on souhaite tirer – message clé :\n\nLes parents font la différence : ils peuvent faire qu'un enfant atteigne le maximum de son potentiel, le plus intelligent, plus heureux, mieux à l'école, meilleur ami et membre de la famille. Les enfants ont besoin d'être aimés.\n\nLes parents doivent passer beaucoup de temps avec eux, les aimer, leur parler tout le temps, leur montrer de l'amour, de l'attention…\n\nLa nécessité des pratiques positives et adaptées : offrir un environnement protecteur pacifique à la maison/au foyer vient d'une réalité prouvée par la science. La violence, les cris, la discipline corporelle, les bagarres entre les parents ou les adultes de la maison répétées sont toxiques et empêchent le développement du cerveau et des fonctions les plus complexes dans le cortex frontal du cerveau ; là où nous pensons, résolvons les problèmes, etc.",
+      "segmentsAudio": [
+        "m03-s04-cerveau-fr",
+        "m03-s04-cerveau-pcm",
+        "m03-s04-cerveau-ybb"
+      ]
+    },
+    {
+      "ordre": 5,
+      "titre": "Brise-glace : animation communautaire (danse, chant et encouragement)",
+      "type": "brise_glace",
+      "dureeMinutes": 3,
+      "responsable": "les_deux",
+      "scriptAnimation": "Animation communautaire : danse, chant et encouragement.",
+      "segmentsAudio": [
+        "m03-s05-brise-glace-fr",
+        "m03-s05-brise-glace-pcm",
+        "m03-s05-brise-glace-ybb"
+      ],
+      "notes": "Le guide ne détaille pas l'animation. Seul brise-glace du guide à 3 min (5 min ailleurs)."
+    },
+    {
+      "ordre": 6,
+      "titre": "Séquence 3 : L'enregistrement des naissances",
+      "type": "brainstorming",
+      "dureeMinutes": 40,
+      "responsable": "animateur",
+      "scriptAnimation": "Faites un brainstorming avec les participants : demandez-leur ce que c'est qu'un acte de naissance et à quoi il sert ? Quelle est la procédure pour établir un acte de naissance ? Quelles sont les avantages à avoir un acte de naissance et quelles sont les conséquences pour un enfant qui ne dispose pas d'acte de naissance ?\n\nLe facilitateur peut se servir de l'affiche sur l'enregistrement des naissances pour animer la séquence.\n\nL'enregistrement des naissances sanctionné par la délivrance d'un acte de naissance est souvent considéré comme le premier droit de l'enfant pour qu'il ait accès à une identité légale et qu'il puisse bénéficier d'autres droits tels que l'éducation, la santé, le droit de vote à sa majorité.\n\nAu Cameroun, la déclaration des naissances doit s'effectuer dans les 90 jours après la naissance mais les parents ne doivent pas attendre ce délai.\n\nIls doivent le faire directement après la naissance.\n\nPour déclarer les naissances, les parents doivent se rendre auprès de l'officier d'état civil. Dans certains villages, il y a des mécanismes communautaires d'enregistrement des naissances, dans ce cas, le parent doit se rendre auprès du chef de village ou du réseau communautaire de protection qui va enregistrer sa déclaration et l'acheminer vers l'officier d'état civil. Le parent devrait s'enquérir de la situation concernant l'acte de naissance de son enfant.\n\nUne fois qu'il est établi, le parent devrait le retirer et le conserver précieusement.\n\nDans certains centres hospitaliers, il y a désormais la possibilité qui est offerte aux parents d'accéder au service d'état civil sur place. Il s'agit des postes avancés d'état civil dans les formations sanitaires. Les parents doivent donc se renseigner si le service est disponible dans l'hôpital dans lequel la maman suit ses visites prénatales ou prévoit de donner naissance à son bébé.\n\nAprès le délai de 90 jours à 6 mois, une autre procédure qu'on appelle la procédure de réquisition au procureur s'applique. Il s'agit de faire une requête au Procureur de la République avec en pièce jointe un dossier composé des pièces suivantes : requête du parent ou tuteur, déclaration de naissance, certificat d'âge apparent, photocopies des CNI des témoins/parents, photocopie de l'acte de mariage, si les parents sont mariés. Il est également important de lui donner les raisons pour lesquelles l'acte de naissance de l'enfant n'a pas été dressé. Le procureur prend donc un acte qui autorise le secrétaire et l'officier à établir un acte de naissance.\n\nLa procédure de jugement supplétif intervient après 6 mois. Il faut faire une demande composée d'un dossier : non existence de souche d'acte de naissance, certificat d'âge apparent délivré par un médecin, photocopies de carte nationale d'identité des témoins. Cette procédure est longue et coûteuse.\n\nLe facilitateur peut également ouvrir le débat sur les solutions communautaires et individuelles pour permettre à chaque enfant d'avoir un acte de naissance.",
+      "segmentsAudio": [
+        "m03-s06-naissances-fr",
+        "m03-s06-naissances-pcm",
+        "m03-s06-naissances-ybb"
+      ],
+      "notes": "ÉCART DANS LE GUIDE : le tableau du déroulement séquentiel indique 40 min, le titre de la séquence dans le corps du module indique 25 min. La valeur du tableau est retenue ; à faire trancher par le MINPROFF."
+    },
+    {
+      "ordre": 7,
+      "titre": "Évaluation de la session",
+      "type": "evaluation_session",
+      "dureeMinutes": 5,
+      "responsable": "animateur",
+      "scriptAnimation": "Ayez une brève discussion avec le groupe sur les points suivants :\n\n• Qu'avez-vous appris aujourd'hui ?\n\n• Qu'avez-vous le plus aimé de la session d'aujourd'hui ?\n\n• Qu'avez-vous le moins aimé ?\n\n• Y a-t-il quelque chose que vous n'avez pas appris ou discuté aujourd'hui que vous auriez aimé apprendre ou discuter ?",
+      "segmentsAudio": [
+        "m03-s07-evaluation-fr",
+        "m03-s07-evaluation-pcm",
+        "m03-s07-evaluation-ybb"
+      ]
+    },
+    {
+      "ordre": 8,
+      "titre": "Devoir à faire à la maison",
+      "type": "devoir",
+      "dureeMinutes": 5,
+      "responsable": "animateur",
+      "scriptAnimation": "Cette semaine vous avez plusieurs devoirs :\n\n• Organisez des jeux adaptés à l'âge de l'enfant.\n\n• Sensibilisez vos voisins sur l'enregistrement à la naissance.\n\n• Dans votre groupe de soutien, réfléchissez à ce que vous pouvez faire pour que tous les enfants des membres du groupe qui ne possèdent pas encore un acte de naissance puissent l'avoir.",
+      "segmentsAudio": [
+        "m03-s08-devoir-fr",
+        "m03-s08-devoir-pcm",
+        "m03-s08-devoir-ybb"
+      ]
+    }
+  ],
+  "pages": {
+    "debut": 31,
+    "fin": 39
+  },
+  "materiel": [
+    "Images du cerveau en couleur",
+    "Matériel standard",
+    "Affiche sur l'enregistrement des naissances"
+  ],
+  "questionsEvaluation": [
+    {
+      "question": "Qu'avez-vous appris aujourd'hui ?"
+    },
+    {
+      "question": "Qu'avez-vous le plus aimé de la session d'aujourd'hui ?"
+    },
+    {
+      "question": "Qu'avez-vous le moins aimé ?"
+    },
+    {
+      "question": "Y a-t-il quelque chose que vous n'avez pas appris ou discuté aujourd'hui que vous auriez aimé apprendre ou discuter ?"
+    }
+  ],
+  "fichesParent": [
+    {
+      "id": "m03-r01-amour-cerveau",
+      "question": "Pourquoi l'amour est-il si important pour mon bébé ?",
+      "reponse": "À la naissance, le cerveau d'un enfant n'est pas totalement développé : 80 % du cerveau se développe dans les trois premières années de vie. L'amour est pour le cerveau ce que le sport est pour le corps et les muscles : il aide à construire les connexions entre les neurones. Plus nous donnons de l'affection et des soins appropriés à nos enfants, mieux ils se portent.",
+      "sourcePages": [
+        36
+      ],
+      "sequenceOrdre": 4
+    },
+    {
+      "id": "m03-r02-violence-cerveau",
+      "question": "Est-ce que les cris et les coups font du mal à mon enfant ?",
+      "reponse": "Oui. Le stress toxique causé par la violence et la négligence produit des substances nocives qui tuent les neurones. La violence, les cris, la discipline corporelle, les bagarres répétées entre les adultes de la maison empêchent le développement du cerveau. Un enfant qui grandit dans un foyer paisible, avec l'amour et l'attention de ses parents, est mieux préparé à affronter les difficultés de la vie.",
+      "sourcePages": [
+        36,
+        37
+      ],
+      "sequenceOrdre": 4
+    },
+    {
+      "id": "m03-r03-besoins-petite-enfance",
+      "question": "De quoi a besoin un enfant de 0 à 5 ans ?",
+      "reponse": "Le petit enfant a besoin d'une alimentation spécifique, d'une forte présence physique et d'attention, de sécurité, de stimulation physique et de jeux appropriés, et de règles et de valeurs. Créez un lien d'attachement avec lui par les soins de tous les jours : allaitement, jeu, câlins. Protégez-le par la vaccination, une alimentation adaptée à son âge et l'enregistrement à la naissance.",
+      "sourcePages": [
+        35
+      ],
+      "sequenceOrdre": 3
+    },
+    {
+      "id": "m03-r04-declarer-naissance",
+      "question": "Quand et où dois-je déclarer la naissance de mon enfant ?",
+      "reponse": "Au Cameroun, la naissance doit être déclarée dans les 90 jours, mais n'attendez pas ce délai : faites-le directement après la naissance. Allez auprès de l'officier d'état civil. Dans certains villages, le chef de village ou le réseau communautaire de protection enregistre la déclaration. Certains hôpitaux ont un poste d'état civil sur place. Une fois l'acte établi, retirez-le et conservez-le précieusement.",
+      "sourcePages": [
+        38
+      ],
+      "sequenceOrdre": 6
+    },
+    {
+      "id": "m03-r05-acte-en-retard",
+      "question": "Mon enfant n'a pas d'acte de naissance. Que faire ?",
+      "reponse": "L'acte de naissance est le premier droit de l'enfant : il lui donne une identité légale et l'accès à l'éducation, à la santé et au vote à sa majorité. Entre 90 jours et 6 mois après la naissance, il faut faire une requête au procureur de la République. Après 6 mois, c'est la procédure de jugement supplétif, qui est longue et coûteuse. N'attendez pas.",
+      "sourcePages": [
+        38
+      ],
+      "sequenceOrdre": 6
+    }
+  ],
+  "notes": "Le guide n'annonce pas de durée totale : 113 min est la somme du tableau du déroulement séquentiel (p. 33). Écart : séquence 3 à 40 min au tableau, 25 min dans le corps. Le suivi des points d'action de la session précédente figure au tableau sans script."
+}

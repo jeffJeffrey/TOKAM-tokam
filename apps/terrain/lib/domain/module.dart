@@ -117,6 +117,56 @@ class Sequence {
   );
 }
 
+/// End-of-session evaluation question as printed in the guide.
+class QuestionEvaluation {
+  const QuestionEvaluation({
+    required this.question,
+    this.reponsesAttendues = const [],
+  });
+
+  final String question;
+
+  /// Filled only when the guide itself gives the expected answers.
+  final List<String> reponsesAttendues;
+
+  factory QuestionEvaluation.depuisJson(Object? brut) {
+    if (brut is String) return QuestionEvaluation(question: brut);
+    final json = brut as Map<String, dynamic>;
+    return QuestionEvaluation(
+      question: json['question'] as String,
+      reponsesAttendues:
+          ((json['reponsesAttendues'] as List<dynamic>?) ?? const [])
+              .cast<String>(),
+    );
+  }
+}
+
+/// A parent question answered in the guide's own words (voice line scripts).
+class FicheParent {
+  const FicheParent({
+    required this.id,
+    required this.question,
+    required this.reponse,
+    required this.sequenceOrdre,
+    this.sourcePages = const [],
+  });
+
+  final String id;
+  final String question;
+  final String reponse;
+  final int sequenceOrdre;
+  final List<int> sourcePages;
+
+  factory FicheParent.depuisJson(Map<String, dynamic> json) => FicheParent(
+    id: json['id'] as String,
+    question: json['question'] as String,
+    reponse: json['reponse'] as String,
+    sequenceOrdre: json['sequenceOrdre'] as int,
+    sourcePages: ((json['sourcePages'] as List<dynamic>?) ?? const [])
+        .cast<int>(),
+  );
+}
+
 class Module {
   const Module({
     required this.numero,
@@ -127,6 +177,11 @@ class Module {
     required this.devoirMaison,
     required this.messagesCles,
     required this.sequences,
+    this.materiel = const [],
+    this.questionsEvaluation = const [],
+    this.fichesParent = const [],
+    this.pageDebut,
+    this.pageFin,
   });
 
   final num numero;
@@ -139,6 +194,32 @@ class Module {
   final String devoirMaison;
   final List<String> messagesCles;
   final List<Sequence> sequences;
+
+  /// Materials and visual tools listed by the guide for the session.
+  final List<String> materiel;
+  final List<QuestionEvaluation> questionsEvaluation;
+  final List<FicheParent> fichesParent;
+
+  /// Where the module sits in the guide PDF, when transcribed.
+  final int? pageDebut;
+  final int? pageFin;
+
+  /// Short label of the module number: `8`, `4b` for part 2 of module 4,
+  /// `Fin` for the closing module.
+  String get code => codeModule(numero);
+
+  /// Images of the picture box used by the sequences, in session order.
+  List<SupportImage> get outilsVisuels => [
+    for (final sequence in sequences)
+      if (sequence.image != null) sequence.image!,
+  ];
+
+  /// Languages with at least one recorded segment declared for this module.
+  Set<Langue> get languesAudio => {
+    for (final sequence in sequences)
+      for (final langue in Langue.values)
+        if (sequence.segmentPourLangue(langue) != null) langue,
+  };
 
   factory Module.depuisJson(Map<String, dynamic> json) {
     final sequences =
@@ -156,6 +237,8 @@ class Module {
       }
     }
 
+    final pages = json['pages'] as Map<String, dynamic>?;
+
     return Module(
       numero: json['numero'] as num,
       titre: json['titre'] as String,
@@ -166,6 +249,27 @@ class Module {
       messagesCles: ((json['messagesCles'] as List<dynamic>?) ?? const [])
           .cast<String>(),
       sequences: sequences,
+      materiel: ((json['materiel'] as List<dynamic>?) ?? const [])
+          .cast<String>(),
+      questionsEvaluation:
+          ((json['questionsEvaluation'] as List<dynamic>?) ?? const [])
+              .map(QuestionEvaluation.depuisJson)
+              .toList(),
+      fichesParent: ((json['fichesParent'] as List<dynamic>?) ?? const [])
+          .map((brut) => FicheParent.depuisJson(brut as Map<String, dynamic>))
+          .toList(),
+      pageDebut: pages?['debut'] as int?,
+      pageFin: pages?['fin'] as int?,
     );
   }
+}
+
+/// Number of the closing module in the sync contract (`moduleNumero` 11).
+const int numeroModuleDeFin = 11;
+
+/// `8` → `8`, `4.5` → `4b`, `11` → `Fin`.
+String codeModule(num numero) {
+  if (numero == numeroModuleDeFin) return 'Fin';
+  final entier = numero.floor();
+  return numero == entier ? '$entier' : '${entier}b';
 }
