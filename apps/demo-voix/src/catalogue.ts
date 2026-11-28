@@ -45,7 +45,7 @@ export interface Clip {
   titre: { fr: string; en: string };
   /** Reference wording in French, as given to the speaker. */
   reference: string;
-  /** Exact wording per language when the sheet fixes it (ivr-02 only). */
+  /** Wording per language when the sheet fixes it (ivr-02 only); for Yemba, its French meaning. */
   texteParLangue?: Partial<Record<Langue, string>>;
   source?: SourceGuide;
   /** DTMF key in the themes menu (ivr-04), for answers. */
@@ -89,7 +89,7 @@ export const CLIPS: readonly Clip[] = [
       fr: 'Pour le français, tapez 1.',
       en: 'For English, press 2.',
       pcm: 'For pidgin, press 3.',
-      ybb: 'Pour le yemba, tapez 4. (dit en yemba)',
+      ybb: 'Pour le yemba, tapez 4.',
     },
   },
   {

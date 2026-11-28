@@ -69,7 +69,7 @@ function jauge(libelle: string, valeur: number | null, classe = '', seuil?: numb
 function pourquoi(score: ScoreDocument, mode: 'hybride' | 'lexical', dureeMs: number): string {
   const d = score.document;
   const source = d.source;
-  return `<div class="pourquoi"><h4>${t('res.pourquoi')}</h4>
+  return `<details class="pourquoi"><summary>${t('res.pourquoi')}</summary>
     <div class="jauges">
       ${jauge(t('res.sens'), score.confianceSemantique)}
       ${jauge(t('res.mots'), score.confianceLexicale)}
@@ -78,7 +78,7 @@ function pourquoi(score: ScoreDocument, mode: 'hybride' | 'lexical', dureeMs: nu
     <blockquote class="extrait"><small>${t(`res.type.${d.type}` as Cle)}${source !== null ? ` · module ${source.module}${source.pages !== null ? `, p. ${source.pages}` : ''}` : ''}${score.cosinus !== null ? ` · cos ${score.cosinus.toFixed(3)}` : ''}</small>${echapper(d.texte.length > 320 ? `${d.texte.slice(0, 320)}…` : d.texte)}</blockquote>
     ${score.lexical !== null && score.lexical.motsRetenus.length > 0 ? `<div class="mots-retenus">${score.lexical.motsRetenus.map((m) => `<span>${echapper(m)}</span>`).join('')}</div>` : ''}
     <p class="autres">${t(mode === 'hybride' ? 'moteur.hybride' : 'moteur.lexical')} · ${Math.max(1, Math.round(dureeMs))} ms · ${t('res.seuil')} ${Math.round(PARAMETRES_FUSION.seuil * 100)}%</p>
-  </div>`;
+  </details>`;
 }
 
 function autres(liste: ScoreDocument[]): string {
@@ -97,7 +97,7 @@ export function rendreDecision(decision: Decision & { dureeMs: number }, langue:
       <h3>${t('res.alerte')}</h3><p>${t('res.alerteDetail')}</p>
       ${lecteurHtml(clip, langueServie(clip, langue))}
       <p class="contact" style="color:var(--brique)">${ICONES.personne}<span>${t('transfert.travailleur_social')}</span></p>
-      <p class="autres">${echapper(decision.alerte.categorie.replace(/_/g, ' '))} · ${decision.alerte.termesDeclencheurs.map(echapper).join(', ')}</p>
+      <p class="aide-urgence">${ICONES.bouclier}<span>${t('alerte.web')}</span></p>
     </article>`;
   }
 

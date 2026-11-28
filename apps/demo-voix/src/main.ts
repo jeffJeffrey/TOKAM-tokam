@@ -1,16 +1,17 @@
 /**
  * TOKAM Voix — entry point.
  *
- * Three ways in (phone line, open question, voice note), one engine, one rule:
+ * Three ways in (the line from the browser, open question, voice note), one engine, one rule:
  * the system never speaks for itself. It finds a human recording, validated
  * content from the MINPROFF guide, or hands over to a person.
  */
 import { NOMS_LANGUES, chargerIndex, etatDuCorpus } from './donnees.js';
+import { liens } from './liens.js';
 import { configurerEvenements, evenementsActifs } from './evenements.js';
 import { changerLangueUi, langueUi, t, traduirePage, type LangueUi } from './i18n.js';
 import { chargerModele, etatModele, surEtatModele } from './modeles/client.js';
 import { appeler, appuyer, initialiserAppel, ligneActive, raccrocher, retraduireAppel } from './ui/appel.js';
-import { rendreCapot } from './ui/capot.js';
+import { rendreComment, rendreConfidentialite } from './ui/pages.js';
 import { ICONES, poserIcones } from './ui/icones.js';
 import { initialiserNote, retraduireNote } from './ui/note.js';
 import { initialiserQuestion, poser, retraduireQuestion } from './ui/question.js';
@@ -35,18 +36,50 @@ function ecrireStockage(cle: string, valeur: string): void {
   }
 }
 
-function rendreCorpus(): void {
-  const { langues, consentement } = etatDuCorpus();
-  $('corpus').innerHTML =
-    `<span class="corpus-titre">${t('corpus.titre')}</span>` +
+function rendreLangues(): void {
+  const { langues } = etatDuCorpus();
+  $('langues').innerHTML =
+    `<span class="langues-titre">${t('langues.titre')}</span>` +
     langues
-      .map(({ langue, enregistres, attendus }) =>
+      .map(({ langue, enregistres }) =>
         enregistres === 0
-          ? `<span class="puce-corpus bientot">${NOMS_LANGUES[langue][langueUi()]} · ${t('corpus.bientot')}</span>`
-          : `<span class="puce-corpus">${NOMS_LANGUES[langue][langueUi()]} <b>${enregistres}/${attendus}</b><span class="jauge"><i style="width:${(100 * enregistres) / attendus}%"></i></span></span>`,
+          ? `<span class="puce-langue bientot">${NOMS_LANGUES[langue][langueUi()]} <small>${t('langues.bientot')}</small></span>`
+          : `<span class="puce-langue">${ICONES.valide}${NOMS_LANGUES[langue][langueUi()]}</span>`,
       )
-      .join('') +
-    (consentement ? `<span class="puce-corpus ok">${ICONES.valide}${t('corpus.consentement')}</span>` : '');
+      .join('');
+}
+
+/** Views: the service itself, "how it works", privacy & legal notice. Hash-routed (works from file:// too). */
+const VUES = { '': 'service', '#comment-ca-marche': 'comment', '#confidentialite': 'confidentialite' } as const;
+type Vue = (typeof VUES)[keyof typeof VUES];
+let vue: Vue = 'service';
+
+function vueDuHash(): Vue {
+  return (VUES as Record<string, Vue>)[location.hash] ?? 'service';
+}
+
+function afficherVue(nouvelle: Vue, defiler = true): void {
+  const changement = nouvelle !== vue;
+  vue = nouvelle;
+  for (const v of ['service', 'comment', 'confidentialite'] as const) $(`vue-${v}`).hidden = v !== nouvelle;
+  document.querySelectorAll<HTMLAnchorElement>('[data-vue-lien]').forEach((a) => {
+    if (a.dataset['vueLien'] === nouvelle) a.setAttribute('aria-current', 'page');
+    else a.removeAttribute('aria-current');
+  });
+  if (nouvelle !== 'service' && ligneActive()) raccrocher();
+  const titres: Record<Vue, string> = { service: '', comment: t('nav.comment'), confidentialite: t('nav.confidentialite') };
+  document.title = titres[nouvelle] === '' ? `${t('titre')} — ${t('hero.surtitre').toLowerCase()}` : `${titres[nouvelle]} · ${t('titre')}`;
+  if (changement && defiler) window.scrollTo({ top: 0 });
+  if (changement) $(`vue-${nouvelle}`).classList.add('entree');
+}
+
+function brancherLiens(): void {
+  const l = liens();
+  document.querySelectorAll<HTMLAnchorElement>('[data-lien]').forEach((a) => {
+    const url = l[a.dataset['lien'] as keyof typeof l] ?? '';
+    a.closest('li')?.toggleAttribute('hidden', url === '');
+    if (url !== '') a.href = url;
+  });
 }
 
 function chargerModelesDuTexte(): void {
@@ -64,6 +97,9 @@ function montrer(nouvelle: Scene, focus = false): void {
   }
   if (focus) $(`onglet-${nouvelle}`).focus();
   if (nouvelle !== 'appel') chargerModelesDuTexte();
+  $(`scene-${nouvelle}`).classList.remove('entree');
+  void $(`scene-${nouvelle}`).offsetWidth;
+  $(`scene-${nouvelle}`).classList.add('entree');
   const url = new URL(location.href);
   url.searchParams.set('scene', nouvelle);
   history.replaceState(null, '', url);
@@ -71,11 +107,13 @@ function montrer(nouvelle: Scene, focus = false): void {
 
 function retraduire(): void {
   traduirePage();
-  rendreCorpus();
+  rendreLangues();
   retraduireAppel();
   retraduireQuestion();
   retraduireNote();
-  rendreCapot();
+  rendreComment();
+  rendreConfidentialite();
+  afficherVue(vue, false);
   rendreHorsLigne();
   $('etat-evenements').textContent = evenementsActifs() ? t('evenements.actifs') : t('evenements.inactifs');
 }
@@ -161,7 +199,18 @@ async function demarrer(): Promise<void> {
   });
   document.addEventListener('keydown', clavierPhysique);
 
-  // Deep links: ?scene=question&q=...&langue=ybb lands the jury straight on a case.
+  $('bouton-essayer').addEventListener('click', () => {
+    montrer('appel');
+    $('service').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    if (!ligneActive()) appeler();
+  });
+  brancherLiens();
+  // Legacy link to the former "under the hood" panel.
+  if (parametres.get('capot') === '1' && location.hash === '') history.replaceState(null, '', '#comment-ca-marche');
+  afficherVue(vueDuHash(), false);
+  window.addEventListener('hashchange', () => afficherVue(vueDuHash()));
+
+  // Deep links: ?scene=question&q=...&langue=ybb opens the service on a given case.
   const sceneUrl = parametres.get('scene');
   if (sceneUrl !== null && (SCENES as readonly string[]).includes(sceneUrl)) montrer(sceneUrl as Scene);
   const q = parametres.get('q');
@@ -172,7 +221,6 @@ async function demarrer(): Promise<void> {
     $<HTMLInputElement>('champ-question').value = q;
     await poser(q);
   }
-  if (parametres.get('capot') === '1') $<HTMLDetailsElement>('capot').open = true;
   document.documentElement.dataset['pret'] = '1';
 }
 
@@ -181,5 +229,7 @@ if ('serviceWorker' in navigator && location.protocol !== 'file:') {
 }
 
 void demarrer().catch((erreur: unknown) => {
-  $('corpus').textContent = `Erreur de chargement : ${String(erreur)}`;
+  console.error(erreur);
+  const zone = document.getElementById('langues');
+  if (zone !== null) zone.innerHTML = `<p class="erreur-chargement">${t('erreur.chargement')}</p>`;
 });

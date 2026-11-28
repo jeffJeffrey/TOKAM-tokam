@@ -55,18 +55,24 @@ function rendreLangues(): void {
     .map((l) => {
       const voix = estEnregistre('m08-r01-frapper', l);
       return `<button type="button" role="radio" aria-checked="${l === langue}" data-langue="${l}" class="${voix ? '' : 'bientot'}">
-        ${NOMS_LANGUES[l][langueUi()]}${voix ? '' : ` <small>· ${t('corpus.bientot')}</small>`}</button>`;
+        ${NOMS_LANGUES[l][langueUi()]}${voix ? '' : ` <small>· ${t('langues.bientot')}</small>`}</button>`;
     })
     .join('');
   const micro = $<HTMLButtonElement>('btn-micro');
   micro.disabled = langueMicro() === null;
   micro.title = langueMicro() === null ? t('question.ybb') : '';
   if (langueMicro() === null) $('etat-micro').textContent = t('question.ybb');
+  else if ($('etat-micro').textContent === t('question.ybb')) $('etat-micro').textContent = '';
 }
+
+let derniereDemande = 0;
 
 export async function poser(question: string): Promise<void> {
   const zone = $('resultat-question');
+  // Only the latest question is shown, whatever order the searches finish in.
+  const demande = ++derniereDemande;
   const decision = await chercher(question);
+  if (demande !== derniereDemande) return;
   zone.innerHTML = rendreDecision(decision, langue);
   brancherLecteurs(zone, true);
   journaliser({

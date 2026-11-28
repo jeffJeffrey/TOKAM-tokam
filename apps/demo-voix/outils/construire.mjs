@@ -4,8 +4,13 @@
  *   pnpm --filter @tokam/demo-voix build
  *
  * Static only: page, bundles, index, human recordings, on-device models.
- * No server, no secret. `config.json` carries the optional URL of the
- * monitoring platform (env TOKAM_EVENEMENTS_URL), null by default.
+ * No server, no secret. Public URLs come from the environment, never hard-coded
+ * in the sources (defaults: the current *.vercel.app deployments):
+ *   TOKAM_VOIX_URL        this site (canonical, OpenGraph)   e.g. https://voix.tokam.app
+ *   TOKAM_PLATEFORME_URL  relay platform                     e.g. https://plateforme.tokam.app
+ *   TOKAM_VITRINE_URL     project site (link hidden if empty) e.g. https://tokam.app
+ *   TOKAM_SOURCE_URL      source code (link hidden if empty)
+ *   TOKAM_EVENEMENTS_URL  anonymous events endpoint (default: platform /api/voix/evenements; empty = off)
  */
 import { spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
@@ -33,8 +38,25 @@ for (const nom of readdirSync(dist)) {
 }
 
 // 3. Static files.
-const STATIQUES = ['index.html', 'styles.css', 'telephone.css', 'scenes.css', 'index-voix.json', 'manifest.webmanifest', 'icone.svg'];
+const env = (nom, defaut) => (process.env[nom] ?? defaut).trim().replace(/\/$/, '');
+const URLS = {
+  voix: env('TOKAM_VOIX_URL', 'https://tokam-voix.vercel.app'),
+  plateforme: env('TOKAM_PLATEFORME_URL', 'https://tokam-plateforme.vercel.app'),
+  vitrine: env('TOKAM_VITRINE_URL', ''),
+  source: env('TOKAM_SOURCE_URL', 'https://github.com/jeffJeffrey/TOKAM-tokam'),
+};
+const STATIQUES = ['index.html', '404.html', 'styles.css', 'telephone.css', 'scenes.css', 'index-voix.json', 'manifest.webmanifest', 'icone.svg', 'icone-180.png', 'icone-192.png', 'icone-512.png', 'og.png'];
 for (const f of STATIQUES) cpSync(join(ici, f), join(dist, f));
+cpSync(join(ici, 'polices'), join(dist, 'polices'), { recursive: true });
+const POLICES = readdirSync(join(ici, 'polices')).map((n) => `polices/${n}`);
+writeFileSync(
+  join(dist, 'index.html'),
+  readFileSync(join(ici, 'index.html'), 'utf8')
+    .replaceAll('%URL_VOIX%', URLS.voix)
+    .replaceAll('%URL_PLATEFORME%', URLS.plateforme)
+    .replaceAll('%URL_VITRINE%', URLS.vitrine)
+    .replaceAll('%URL_SOURCE%', URLS.source),
+);
 mkdirSync(join(dist, 'corpus-audio'), { recursive: true });
 const audios = readdirSync(join(ici, 'corpus-audio')).filter((n) => /\.(opus|mp3)$/.test(n));
 for (const a of audios) cpSync(join(ici, 'corpus-audio', a), join(dist, 'corpus-audio', a));
@@ -59,7 +81,7 @@ if (existsSync(join(ici, 'vendor'))) {
 }
 
 // Published by the monitoring platform (scratchpad URLS.md). Set TOKAM_EVENEMENTS_URL= (empty) to disable.
-const url = (process.env.TOKAM_EVENEMENTS_URL ?? 'https://tokam-plateforme.vercel.app/api/voix/evenements') || null;
+const url = (process.env.TOKAM_EVENEMENTS_URL ?? (URLS.plateforme === '' ? '' : `${URLS.plateforme}/api/voix/evenements`)) || null;
 writeFileSync(join(dist, 'config.json'), `${JSON.stringify({ evenementsUrl: url }, null, 2)}\n`);
 
 // 4. Bundles. @tokam/core is bundled from source (no prior build needed).
@@ -76,7 +98,7 @@ await esbuild.build({ ...commun, entryPoints: [join(ici, 'src/main.ts')], outfil
 await esbuild.build({ ...commun, entryPoints: [join(ici, 'src/modeles/travailleur.ts')], outfile: join(dist, 'modeles.js') });
 
 // 5. Service worker with its precache list and a content version.
-const precache = ['./', 'index.html', 'styles.css', 'telephone.css', 'scenes.css', 'demo-voix.js', 'modeles.js', 'index-voix.json', 'manifest.webmanifest', 'icone.svg', ...audios.map((a) => `corpus-audio/${a}`)];
+const precache = ['./', 'index.html', 'styles.css', 'telephone.css', 'scenes.css', 'demo-voix.js', 'modeles.js', 'index-voix.json', 'manifest.webmanifest', 'icone.svg', 'icone-192.png', ...POLICES, ...audios.map((a) => `corpus-audio/${a}`)];
 const empreinte = createHash('sha256');
 for (const f of precache.slice(1)) empreinte.update(readFileSync(join(dist, f)));
 const version = empreinte.digest('hex').slice(0, 12);
@@ -106,6 +128,7 @@ writeFileSync(
           { key: 'Permissions-Policy', value: 'microphone=(self), camera=(), geolocation=()' },
         ] },
         { source: '/sw.js', headers: [{ key: 'Cache-Control', value: 'no-cache' }] },
+        { source: '/polices/(.*)', headers: [{ key: 'Cache-Control', value: 'public, max-age=31536000, immutable' }] },
         { source: '/vendor/(.*)', headers: [{ key: 'Cache-Control', value: 'public, max-age=31536000, immutable' }] },
         { source: '/corpus-audio/(.*)', headers: [{ key: 'Cache-Control', value: 'public, max-age=86400' }] },
         { source: '/(.*)\\.opus', headers: [{ key: 'Content-Type', value: 'audio/ogg; codecs=opus' }] },
@@ -117,4 +140,5 @@ writeFileSync(
 );
 
 const taille = (d) => readdirSync(d).reduce((s, n) => s + (statSync(join(d, n)).isDirectory() ? taille(join(d, n)) : statSync(join(d, n)).size), 0);
+console.log(`URL publiques : ${JSON.stringify(URLS)}`);
 console.log(`Site construit : ${relative(racine, dist)} (${Math.round(taille(dist) / 1e6)} Mo, ${audios.length} fichiers audio, version ${version})`);

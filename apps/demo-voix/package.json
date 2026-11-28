@@ -3,7 +3,7 @@
   "version": "0.2.0",
   "private": true,
   "type": "module",
-  "description": "TOKAM Voix — simulateur de la ligne telephonique, question libre et note vocale. Retrouve des voix humaines enregistrees, n'en synthetise jamais.",
+  "description": "TOKAM Voix — la ligne de la parentalite positive (telephone et web), question libre et note vocale. Retrouve des voix humaines enregistrees, n'en synthetise jamais.",
   "scripts": {
     "build": "node outils/construire.mjs",
     "test": "vitest run",

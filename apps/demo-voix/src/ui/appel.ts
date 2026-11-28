@@ -1,4 +1,4 @@
-/** The phone-line simulator: keypad, handset screen, voice card, call path. */
+/** The line in the browser: keypad, handset screen, voice card, call path. */
 import { LANGUES, type Langue } from '../catalogue.js';
 import { estEnregistre, fichierAudio, languesDisponibles, NOMS_LANGUES, texteDuClip } from '../donnees.js';
 import { journaliser } from '../evenements.js';
@@ -96,10 +96,11 @@ function chrono(): void {
 function jouer(clip: string, langue: Langue): void {
   const monJeton = ++jeton;
   const enregistre = estEnregistre(clip, langue);
-  const { texte } = texteDuClip(clip, langue);
+  const { texte, nature } = texteDuClip(clip, langue);
   const lecture = lecteur.jouer(fichierAudio(clip, langue), texte);
   const elements = carteClip($('carte-voix'), clip, langue, enregistre);
-  rendreEcran(texte);
+  // The handset shows the words, or their French meaning for another language.
+  rendreEcran(nature === 'sens' ? `(FR) ${texte}` : texte);
   arreterOnde();
   if (elements.canvas !== null) {
     arreterOnde = animerOnde(elements.canvas, enregistre ? () => lecteur.niveau() : () => 0.04, enregistre ? '#2e7d5b' : '#f2a516');

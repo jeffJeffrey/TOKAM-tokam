@@ -3,13 +3,14 @@
  *
  * The index carries texts to *match against* and pointers to human recordings.
  * Matching texts are: the reference wording of each answer clip, the guide
- * passage it is faithful to, the parent sheets of the guide (when present), the
- * native-speaker transcriptions, and a few parent phrasings. The answer served
+ * passage it is faithful to, the parent sheets of the guide (when present) and
+ * a few parent phrasings. Recordings are never transcribed: a Yemba clip is
+ * found through the French wording it carries. The answer served
  * is always a recording, never one of these texts read out by a machine.
  */
 import type { Langue } from './catalogue.js';
 
-export type TypeDocument = 'clip' | 'transcription' | 'guide' | 'fiche' | 'formulation';
+export type TypeDocument = 'clip' | 'guide' | 'fiche' | 'formulation';
 
 export interface SourceDocument {
   module: number;
@@ -45,8 +46,6 @@ export interface IndexVoix {
   documents: DocumentVoix[];
   /** Recorded clips, keyed `m08-r01-frapper-ybb`. Absent key = not recorded yet. */
   audio: Record<string, FichierAudio>;
-  /** Native-speaker transcriptions, same keys as `audio`. */
-  transcriptions: Record<string, string>;
   /**
    * Parent sheets of the other modules (packages/contenu `fichesParent`), keyed
    * by their future recording id. Shown as "the guide answers this, the voice is

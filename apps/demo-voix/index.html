@@ -3,126 +3,186 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <title>TOKAM Voix</title>
-    <meta name="description" content="TOKAM Voix : la ligne téléphonique de la parentalité positive. Des voix humaines enregistrées en français et en yemba, retrouvées — jamais synthétisées." />
+    <title>TOKAM Voix — la ligne de la parentalité positive</title>
+    <meta name="description" content="TOKAM Voix répond aux questions des parents avec de vraies voix enregistrées en français et en yemba, fidèles au guide du programme national de parentalité positive. Aucune voix de synthèse." />
     <meta name="theme-color" content="#1f3a5f" />
+    <meta name="tokam:voix" content="%URL_VOIX%" />
+    <meta name="tokam:plateforme" content="%URL_PLATEFORME%" />
+    <meta name="tokam:vitrine" content="%URL_VITRINE%" />
+    <meta name="tokam:source" content="%URL_SOURCE%" />
+    <link rel="canonical" href="%URL_VOIX%/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="TOKAM" />
+    <meta property="og:locale" content="fr_FR" />
+    <meta property="og:locale:alternate" content="en_GB" />
+    <meta property="og:url" content="%URL_VOIX%/" />
+    <meta property="og:title" content="TOKAM Voix — la ligne de la parentalité positive" />
+    <meta property="og:description" content="De vrais conseils pour les parents, dits par une vraie voix de chez nous. Sur n’importe quel téléphone, en français et en yemba." />
+    <meta property="og:image" content="%URL_VOIX%/og.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="TOKAM Voix : des voix humaines enregistrées, jamais synthétisées." />
+    <meta name="twitter:card" content="summary_large_image" />
     <link rel="manifest" href="manifest.webmanifest" />
     <link rel="icon" href="icone.svg" type="image/svg+xml" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@800&family=Noto+Sans:ital,wght@0,400;0,700;1,400&family=Noto+Sans+Mono:wght@500;700&display=swap" />
+    <link rel="apple-touch-icon" href="icone-180.png" />
+    <link rel="preload" href="polices/Archivo-800.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="polices/NotoSans-400.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="styles.css" />
     <link rel="stylesheet" href="telephone.css" />
     <link rel="stylesheet" href="scenes.css" />
   </head>
   <body>
-    <a class="evitement" href="#contenu" data-i18n="onglet.appel">Aller au contenu</a>
+    <a class="evitement" href="#service" data-i18n="evitement">Aller au contenu</a>
 
-    <header class="bandeau">
-      <div class="conteneur">
-        <div class="barre-haut">
-          <div class="marque"><span data-logo></span><h1>TOKAM <span>Voix</span></h1></div>
-          <div class="actions-haut">
-            <button type="button" class="bouton-clair" id="bouton-hl" data-icone="hl"><span data-i18n="hl.preparer">Préparer le hors-ligne</span></button>
-            <button type="button" class="bouton-clair" id="bouton-langue-ui" data-icone="globe"><span data-i18n="langueUi">English</span></button>
-          </div>
+    <header class="entete">
+      <div class="conteneur barre-haut">
+        <a class="marque" href="#" aria-label="TOKAM Voix"><span data-logo></span><span class="nom-marque">TOKAM <span>Voix</span></span></a>
+        <nav class="nav-principale" aria-label="TOKAM Voix">
+          <a href="#" data-vue-lien="service" data-i18n="nav.service">Le service</a>
+          <a href="#comment-ca-marche" data-vue-lien="comment" data-i18n="nav.comment">Comment ça marche</a>
+        </nav>
+        <div class="actions-haut">
+          <button type="button" class="bouton-clair" id="bouton-hl" data-icone="hl"><span data-i18n="hl.preparer">Utiliser hors ligne</span></button>
+          <button type="button" class="bouton-clair" id="bouton-langue-ui" data-icone="globe" lang="en"><span data-i18n="langueUi">English</span></button>
         </div>
-        <p class="slogan" data-i18n="slogan"></p>
-        <p class="principe"><span data-icone="bouclier"></span><span data-i18n="principe"></span></p>
-        <div class="corpus" id="corpus" aria-live="polite"></div>
       </div>
     </header>
 
-    <nav class="onglets" aria-label="TOKAM Voix">
-      <div class="conteneur" role="tablist">
-        <button type="button" class="onglet" role="tab" id="onglet-appel" aria-controls="scene-appel" aria-selected="true" data-icone="telephone"><span class="long" data-i18n="onglet.appel"></span><span class="court" data-i18n="onglet.appel.court"></span></button>
-        <button type="button" class="onglet" role="tab" id="onglet-question" aria-controls="scene-question" aria-selected="false" tabindex="-1" data-icone="question"><span class="long" data-i18n="onglet.question"></span><span class="court" data-i18n="onglet.question.court"></span></button>
-        <button type="button" class="onglet" role="tab" id="onglet-note" aria-controls="scene-note" aria-selected="false" tabindex="-1" data-icone="note"><span class="long" data-i18n="onglet.note"></span><span class="court" data-i18n="onglet.note.court"></span></button>
-      </div>
-    </nav>
-
-    <main id="contenu" class="conteneur">
-      <!-- 1. The phone line (SVI / IVR) -->
-      <section class="scene" id="scene-appel" role="tabpanel" aria-labelledby="onglet-appel">
-        <div class="scene-appel">
-          <div>
-            <div class="telephone" id="telephone" data-ecran="repos">
-              <div class="marque-tel" aria-hidden="true">TOKAM</div>
-              <div class="ecran-tel" aria-live="polite">
-                <div class="barre-etat" aria-hidden="true">
-                  <svg viewBox="0 0 22 14"><rect x="0" y="10" width="3" height="4" fill="currentColor"/><rect x="5" y="7" width="3" height="7" fill="currentColor"/><rect x="10" y="4" width="3" height="10" fill="currentColor"/><rect x="15" y="1" width="3" height="13" fill="currentColor"/></svg>
-                  <span>MTN · Orange</span>
-                  <svg viewBox="0 0 22 14"><rect x="1" y="2" width="17" height="10" rx="2" stroke="currentColor" fill="none" stroke-width="1.6"/><rect x="3" y="4" width="11" height="6" fill="currentColor"/><rect x="19" y="5" width="2" height="4" fill="currentColor"/></svg>
+    <main id="contenu">
+      <div class="vue" id="vue-service">
+        <section class="hero">
+          <div class="conteneur hero-grille">
+            <div class="hero-texte">
+              <p class="surtitre" data-i18n="hero.surtitre">La ligne de la parentalité positive</p>
+              <h1 data-i18n="slogan">Des conseils pour les parents, dits par une vraie voix de chez nous.</h1>
+              <p class="hero-chapo" data-i18n="hero.texte"></p>
+              <p class="principe"><span data-icone="bouclier"></span><span data-i18n="principe"></span></p>
+            </div>
+            <div class="canaux">
+              <article class="canal canal-tel">
+                <span class="canal-icone" data-icone="telephone"></span>
+                <div>
+                  <h2 data-i18n="canal.tel.titre"></h2>
+                  <p data-i18n="canal.tel.texte"></p>
+                  <p class="numero-attente"><span class="point" aria-hidden="true"></span><span data-i18n="canal.tel.numero"></span></p>
                 </div>
-                <div class="ecran-numero" id="ecran-numero" data-i18n="tel.pret"></div>
-                <div class="ecran-etat" id="ecran-etat"></div>
-                <div class="ecran-sous-titre" id="ecran-sous-titre"></div>
-                <div class="ecran-bas"><span id="ecran-touches">&nbsp;</span><span class="ecran-chrono" id="ecran-chrono">00:00</span></div>
-              </div>
-              <div class="commandes-tel">
-                <button type="button" class="btn-appel" id="btn-appel" data-icone="telephone"><span data-i18n="tel.appeler"></span></button>
-                <button type="button" class="btn-raccrocher" id="btn-raccrocher" data-icone="raccrocher" disabled><span data-i18n="tel.raccrocher"></span></button>
-              </div>
-              <div class="clavier" id="clavier"></div>
-            </div>
-            <p class="astuce-tel" data-i18n="tel.astuce"></p>
-          </div>
-
-          <div class="panneau-voix">
-            <article class="carte carte-voix" id="carte-voix" data-etat="vide" aria-live="polite"></article>
-            <div class="carte touches-dispo"><h3 data-i18n="touches"></h3><div class="liste-touches" id="liste-touches"></div></div>
-            <div class="carte parcours"><h3 data-i18n="parcours"></h3><ol class="etapes" id="etapes"></ol></div>
-          </div>
-        </div>
-      </section>
-
-      <!-- 2. Open question -->
-      <section class="scene" id="scene-question" role="tabpanel" aria-labelledby="onglet-question" hidden>
-        <div class="intro-scene">
-          <div><h2 data-i18n="question.titre"></h2><p data-i18n="question.aide"></p></div>
-          <div class="etat-moteur" id="etat-moteur"></div>
-        </div>
-        <form class="carte formulaire-question" id="formulaire-question">
-          <div class="choix-langue" role="radiogroup" id="choix-langue" data-i18n-aria="question.langue"></div>
-          <div class="ligne-question">
-            <label class="visuellement-cache" for="champ-question" data-i18n="question.titre"></label>
-            <input type="text" id="champ-question" autocomplete="off" data-i18n-placeholder="question.placeholder" />
-            <button type="button" class="btn-micro" id="btn-micro" data-icone="micro"><span data-i18n="question.micro"></span></button>
-            <button type="submit" class="btn-chercher" data-icone="envoyer"><span data-i18n="question.chercher"></span></button>
-          </div>
-          <p class="etat-micro" id="etat-micro" aria-live="polite"></p>
-          <h3 class="titre-exemples" data-i18n="question.exemples"></h3>
-          <div class="exemples" id="exemples"></div>
-        </form>
-        <div id="resultat-question" aria-live="polite"></div>
-      </section>
-
-      <!-- 3. Voice-note channel -->
-      <section class="scene" id="scene-note" role="tabpanel" aria-labelledby="onglet-note" hidden>
-        <div class="intro-scene">
-          <div><h2 data-i18n="note.titre"></h2><p data-i18n="note.aide"></p></div>
-          <span class="etiquette-demo" data-i18n="demo"></span>
-        </div>
-        <div class="scene-note">
-          <div class="messagerie" id="messagerie">
-            <div class="entete-messagerie"><span class="avatar-msg" data-logo></span><div><b data-i18n="note.contact"></b><small data-i18n="note.enLigne"></small></div></div>
-            <div class="fil" id="fil" aria-live="polite"></div>
-            <div class="saisie-msg">
-              <button type="button" class="btn-note" id="btn-note" data-icone="micro"><span data-i18n="note.enregistrer"></span></button>
+              </article>
+              <article class="canal canal-web">
+                <span class="canal-icone" data-icone="globe"></span>
+                <div>
+                  <h2 data-i18n="canal.web.titre"></h2>
+                  <p data-i18n="canal.web.texte"></p>
+                  <button type="button" class="bouton-principal" id="bouton-essayer" data-icone="telephone"><span data-i18n="canal.web.bouton"></span></button>
+                </div>
+              </article>
             </div>
           </div>
-          <div class="carte exemples-notes"><h3 data-i18n="note.exemples"></h3><div id="exemples-notes"></div></div>
-        </div>
-      </section>
+          <div class="conteneur"><div class="langues" id="langues" aria-live="polite"></div></div>
+        </section>
 
-      <!-- Under the hood -->
-      <details class="capot carte" id="capot">
-        <summary data-icone="capot"><span data-i18n="capot.titre"></span></summary>
-        <div id="contenu-capot"></div>
-      </details>
+        <nav class="onglets" id="service" aria-label="TOKAM Voix">
+          <div class="conteneur" role="tablist">
+            <button type="button" class="onglet" role="tab" id="onglet-appel" aria-controls="scene-appel" aria-selected="true" data-icone="telephone"><span class="long" data-i18n="onglet.appel"></span><span class="court" data-i18n="onglet.appel.court"></span></button>
+            <button type="button" class="onglet" role="tab" id="onglet-question" aria-controls="scene-question" aria-selected="false" tabindex="-1" data-icone="question"><span class="long" data-i18n="onglet.question"></span><span class="court" data-i18n="onglet.question.court"></span></button>
+            <button type="button" class="onglet" role="tab" id="onglet-note" aria-controls="scene-note" aria-selected="false" tabindex="-1" data-icone="note"><span class="long" data-i18n="onglet.note"></span><span class="court" data-i18n="onglet.note.court"></span></button>
+          </div>
+        </nav>
+
+        <div class="conteneur scenes">
+          <!-- 1. The line, from the browser -->
+          <section class="scene" id="scene-appel" role="tabpanel" aria-labelledby="onglet-appel">
+            <div class="scene-appel">
+              <div>
+                <div class="telephone" id="telephone" data-ecran="repos">
+                  <div class="marque-tel" aria-hidden="true">TOKAM</div>
+                  <div class="ecran-tel" aria-live="polite">
+                    <div class="barre-etat" aria-hidden="true">
+                      <svg viewBox="0 0 22 14"><rect x="0" y="10" width="3" height="4" fill="currentColor"/><rect x="5" y="7" width="3" height="7" fill="currentColor"/><rect x="10" y="4" width="3" height="10" fill="currentColor"/><rect x="15" y="1" width="3" height="13" fill="currentColor"/></svg>
+                      <span>TOKAM</span>
+                      <svg viewBox="0 0 22 14"><rect x="1" y="2" width="17" height="10" rx="2" stroke="currentColor" fill="none" stroke-width="1.6"/><rect x="3" y="4" width="11" height="6" fill="currentColor"/><rect x="19" y="5" width="2" height="4" fill="currentColor"/></svg>
+                    </div>
+                    <div class="ecran-numero" id="ecran-numero" data-i18n="tel.pret"></div>
+                    <div class="ecran-etat" id="ecran-etat"></div>
+                    <div class="ecran-sous-titre" id="ecran-sous-titre"></div>
+                    <div class="ecran-bas"><span id="ecran-touches">&nbsp;</span><span class="ecran-chrono" id="ecran-chrono">00:00</span></div>
+                  </div>
+                  <div class="commandes-tel">
+                    <button type="button" class="btn-appel" id="btn-appel" data-icone="telephone"><span data-i18n="tel.appeler"></span></button>
+                    <button type="button" class="btn-raccrocher" id="btn-raccrocher" data-icone="raccrocher" disabled><span data-i18n="tel.raccrocher"></span></button>
+                  </div>
+                  <div class="clavier" id="clavier"></div>
+                </div>
+                <p class="astuce-tel" data-i18n="tel.astuce"></p>
+              </div>
+
+              <div class="panneau-voix">
+                <article class="carte carte-voix" id="carte-voix" data-etat="vide" aria-live="polite"></article>
+                <div class="carte touches-dispo"><h3 data-i18n="touches"></h3><div class="liste-touches" id="liste-touches"></div></div>
+                <div class="carte parcours"><h3 data-i18n="parcours"></h3><ol class="etapes" id="etapes"></ol></div>
+              </div>
+            </div>
+          </section>
+
+          <!-- 2. Open question -->
+          <section class="scene" id="scene-question" role="tabpanel" aria-labelledby="onglet-question" hidden>
+            <div class="intro-scene">
+              <div><h2 data-i18n="question.titre"></h2><p data-i18n="question.aide"></p></div>
+              <div class="etat-moteur" id="etat-moteur"></div>
+            </div>
+            <form class="carte formulaire-question" id="formulaire-question">
+              <div class="choix-langue" role="radiogroup" id="choix-langue" data-i18n-aria="question.langue"></div>
+              <div class="ligne-question">
+                <label class="visuellement-cache" for="champ-question" data-i18n="question.titre"></label>
+                <input type="text" id="champ-question" autocomplete="off" data-i18n-placeholder="question.placeholder" />
+                <button type="button" class="btn-micro" id="btn-micro" data-icone="micro"><span data-i18n="question.micro"></span></button>
+                <button type="submit" class="btn-chercher" data-icone="envoyer"><span data-i18n="question.chercher"></span></button>
+              </div>
+              <p class="etat-micro" id="etat-micro" aria-live="polite"></p>
+              <h3 class="titre-exemples" data-i18n="question.exemples"></h3>
+              <div class="exemples" id="exemples"></div>
+            </form>
+            <div id="resultat-question" aria-live="polite"></div>
+          </section>
+
+          <!-- 3. Voice note -->
+          <section class="scene" id="scene-note" role="tabpanel" aria-labelledby="onglet-note" hidden>
+            <div class="intro-scene">
+              <div><h2 data-i18n="note.titre"></h2><p data-i18n="note.aide"></p></div>
+            </div>
+            <div class="scene-note">
+              <div class="messagerie" id="messagerie">
+                <div class="entete-messagerie"><span class="avatar-msg" data-logo></span><div><b data-i18n="note.contact"></b><small data-i18n="note.enLigne"></small></div></div>
+                <div class="fil" id="fil" aria-live="polite"></div>
+                <div class="saisie-msg">
+                  <button type="button" class="btn-note" id="btn-note" data-icone="micro"><span data-i18n="note.enregistrer"></span></button>
+                </div>
+              </div>
+              <div class="carte exemples-notes"><h3 data-i18n="note.exemples"></h3><div id="exemples-notes"></div></div>
+            </div>
+          </section>
+        </div>
+      </div>
+
+      <article class="vue page" id="vue-comment" hidden><div class="conteneur" id="contenu-comment"></div></article>
+      <article class="vue page" id="vue-confidentialite" hidden><div class="conteneur" id="contenu-confidentialite"></div></article>
     </main>
 
-    <footer class="pied"><div class="conteneur"><p data-i18n="pied"></p><p id="etat-evenements"></p></div></footer>
+    <footer class="pied">
+      <div class="conteneur pied-grille">
+        <div class="pied-marque">
+          <a class="marque" href="#"><span data-logo></span><span class="nom-marque">TOKAM <span>Voix</span></span></a>
+          <p data-i18n="pied.contenu"></p>
+        </div>
+        <ul class="pied-liens">
+          <li><a href="#comment-ca-marche" data-i18n="nav.comment">Comment ça marche</a></li>
+          <li><a href="#confidentialite" data-i18n="nav.confidentialite">Confidentialité</a></li>
+          <li><a href="%URL_PLATEFORME%" data-lien="plateforme" rel="noopener" data-i18n="pied.plateforme"></a></li>
+          <li><a href="%URL_VITRINE%" data-lien="vitrine" rel="noopener" data-i18n="pied.site"></a></li>
+        </ul>
+      </div>
+      <div class="conteneur pied-bas"><p data-i18n="pied.libre"></p><p id="etat-evenements"></p></div>
+    </footer>
 
     <script type="module" src="demo-voix.js"></script>
   </body>

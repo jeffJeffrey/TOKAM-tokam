@@ -29,6 +29,7 @@ const TYPES: Record<string, string> = {
   '.mp3': 'audio/mpeg',
   '.svg': 'image/svg+xml',
   '.png': 'image/png',
+  '.woff2': 'font/woff2',
   '.txt': 'text/plain; charset=utf-8',
 };
 
@@ -43,7 +44,9 @@ export function servir(dossier: string, port = 0): Promise<{ url: string; serveu
     }
     if (existsSync(fichier) && statSync(fichier).isDirectory()) fichier = join(fichier, 'index.html');
     if (!existsSync(fichier)) {
-      reponse.writeHead(404).end('introuvable');
+      const page404 = join(dossier, '404.html');
+      if (existsSync(page404)) createReadStream(page404).pipe(reponse.writeHead(404, { 'Content-Type': TYPES['.html'] }));
+      else reponse.writeHead(404).end('introuvable');
       return;
     }
     reponse.writeHead(200, {

@@ -3,14 +3,16 @@
   "cleanUrls": true,
   "trailingSlash": false,
   "redirects": [
-    { "source": "/voix", "destination": "https://tokam-voix.vercel.app/", "permanent": false },
-    { "source": "/voix/:chemin*", "destination": "https://tokam-voix.vercel.app/", "permanent": false },
-    { "source": "/apk", "destination": "https://tokam-plateforme.vercel.app/apk/tokam-terrain-arm64-v8a.apk", "permanent": false },
-    { "source": "/apk/:fichier*", "destination": "https://tokam-plateforme.vercel.app/apk/:fichier*", "permanent": false },
-    { "source": "/cours", "destination": "https://tokam-plateforme.vercel.app/cours", "permanent": false },
-    { "source": "/cours/:module*", "destination": "https://tokam-plateforme.vercel.app/cours/:module*", "permanent": false },
-    { "source": "/pilotage", "destination": "https://tokam-plateforme.vercel.app/pilotage", "permanent": false },
-    { "source": "/plateforme", "destination": "https://tokam-plateforme.vercel.app/", "permanent": false }
+    { "source": "/voix", "destination": "{{VOIX}}/", "permanent": false },
+    { "source": "/voix/:chemin*", "destination": "{{VOIX}}/", "permanent": false },
+    { "source": "/apk", "destination": "{{APK}}", "permanent": false },
+    { "source": "/apk/:fichier*", "destination": "{{PLATEFORME}}/apk/:fichier*", "permanent": false },
+    { "source": "/cours", "destination": "{{PLATEFORME}}/cours", "permanent": false },
+    { "source": "/cours/:module*", "destination": "{{PLATEFORME}}/cours/:module*", "permanent": false },
+    { "source": "/pilotage", "destination": "{{PLATEFORME}}/pilotage", "permanent": false },
+    { "source": "/plateforme", "destination": "{{PLATEFORME}}/", "permanent": false },
+    { "source": "/connexion", "destination": "{{CONNEXION}}", "permanent": false },
+    { "source": "/code", "destination": "{{DEPOT}}", "permanent": false }
   ],
   "headers": [
     {
@@ -22,7 +24,8 @@
       "headers": [
         { "key": "X-Content-Type-Options", "value": "nosniff" },
         { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" },
-        { "key": "Permissions-Policy", "value": "camera=(), microphone=(), geolocation=()" }
+        { "key": "Permissions-Policy", "value": "camera=(), microphone=(), geolocation=()" },
+        { "key": "X-Frame-Options", "value": "SAMEORIGIN" }
       ]
     }
   ]

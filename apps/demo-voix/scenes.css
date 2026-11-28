@@ -50,7 +50,13 @@
 .lecteur-clip .meta b { font-size: 20px; }
 .lecteur-clip canvas { flex: 1 1 auto; min-width: 60px; height: 44px; }
 .pourquoi { margin-top: 18px; border-top: 1px solid var(--trame); padding-top: 16px; }
-.pourquoi h4 { margin: 0 0 12px; font: 800 18px/1.2 var(--display); text-transform: uppercase; letter-spacing: 0.06em; color: var(--gris); }
+.pourquoi > summary { list-style: none; cursor: pointer; min-height: 48px; display: flex; align-items: center; gap: 10px; font: 800 18px/1.2 var(--display); text-transform: uppercase; letter-spacing: 0.06em; color: var(--gris); }
+.pourquoi > summary::-webkit-details-marker { display: none; }
+.pourquoi > summary::after { content: '+'; font-size: 26px; transition: transform 0.2s; }
+.pourquoi[open] > summary::after { transform: rotate(45deg); }
+.pourquoi[open] > summary { margin-bottom: 10px; }
+.aide-urgence { display: flex; gap: 12px; align-items: flex-start; margin-top: 12px; padding: 14px; border-radius: 14px; background: var(--brique-clair); color: #7d2412; font-weight: 700; }
+.aide-urgence svg { width: 26px; height: 26px; flex: none; }
 .jauges { display: grid; gap: 10px; }
 .jauge-ligne { display: grid; grid-template-columns: 9ch 1fr 5ch; gap: 12px; align-items: center; }
 .jauge-ligne .barre { position: relative; height: 14px; border-radius: 7px; background: var(--trame); overflow: hidden; }
@@ -101,18 +107,11 @@
 #exemples-notes { display: grid; gap: 10px; }
 
 /* ------------------------------------------------------------ under the hood */
-.capot { margin-top: 36px; padding: 0; overflow: hidden; }
-.capot summary { min-height: var(--tap); padding: 14px 22px; display: flex; gap: 12px; align-items: center; cursor: pointer; font: 800 22px/1.2 var(--display); color: var(--indigo); list-style: none; }
-.capot summary::-webkit-details-marker { display: none; }
-.capot summary svg { width: 28px; height: 28px; }
-.capot summary::after { content: '+'; margin-left: auto; font-size: 30px; transition: transform 0.2s; }
-.capot[open] summary::after { transform: rotate(45deg); }
-#contenu-capot { padding: 0 22px 24px; }
 .schema { width: 100%; height: auto; display: block; margin: 8px 0 18px; }
-.grille-capot { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
-.bloc-capot { padding: 16px 18px; border-radius: 16px; background: var(--papier); border: 1px solid var(--trame); }
-.bloc-capot h4 { margin: 0 0 8px; font: 800 20px/1.2 var(--display); color: var(--indigo); }
-.bloc-capot p, .bloc-capot li { margin: 4px 0; }
-.bloc-capot ul { padding-left: 20px; margin: 0; }
-.chiffre { font: 800 34px/1 var(--display); color: var(--feuille); }
-.bloc-capot audio { width: 100%; margin-top: 8px; }
+
+/* Phones: the question field on its own line, then two full-width actions. */
+@media (max-width: 520px) {
+  .ligne-question input { flex-basis: 100%; }
+  .ligne-question .btn-micro, .ligne-question .btn-chercher { flex: 1 1 100%; justify-content: center; white-space: nowrap; }
+  .lecteur-clip canvas { display: none; }
+}

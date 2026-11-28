@@ -56,7 +56,7 @@ async function repondre(texte: string): Promise<void> {
   const source = sourceDuClip(clip);
   const legende =
     decision.type === 'alerte'
-      ? `<b>${t('res.alerte')}</b> — ${t('transfert.travailleur_social')}`
+      ? `<b>${t('res.alerte')}</b> — ${t('transfert.travailleur_social')}<br><b>${t('alerte.web')}</b>`
       : decision.type === 'je_ne_sais_pas'
         ? `<b>${t('res.jnsp')}</b> — ${t('transfert.rappel_relais')}`
         : `<b>${echapper(titreDuClip(clip, langueUi()))}</b>${source !== null ? ` — ${echapper(t('voix.source', { module: source.module, pages: source.pages ?? '—' }))}` : ''}`;

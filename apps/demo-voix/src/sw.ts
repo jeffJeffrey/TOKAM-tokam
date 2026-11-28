@@ -13,7 +13,6 @@ declare const __VERSION__: string;
 const sw = self as unknown as ServiceWorkerGlobalScope;
 const CACHE_APP = `tokam-voix-app-${__VERSION__}`;
 const CACHE_VENDOR = 'tokam-voix-vendor-v1';
-const CACHE_POLICES = 'tokam-voix-polices-v1';
 
 sw.addEventListener('install', (e) => {
   e.waitUntil(
@@ -28,7 +27,7 @@ sw.addEventListener('activate', (e) => {
   e.waitUntil(
     caches
       .keys()
-      .then((noms) => Promise.all(noms.filter((n) => n.startsWith('tokam-voix-app-') && n !== CACHE_APP).map((n) => caches.delete(n))))
+      .then((noms) => Promise.all(noms.filter((n) => (n.startsWith('tokam-voix-app-') && n !== CACHE_APP) || n === 'tokam-voix-polices-v1').map((n) => caches.delete(n))))
       .then(() => sw.clients.claim()),
   );
 });
@@ -79,6 +78,19 @@ async function perimeEnRevalidant(requete: Request, nomCache: string): Promise<R
   return repli ?? new Response('Hors ligne', { status: 503 });
 }
 
+/** Pages: always the latest version when online, the cached one offline. */
+async function reseauDabord(requete: Request): Promise<Response> {
+  const cache = await caches.open(CACHE_APP);
+  try {
+    const reponse = await fetch(requete);
+    if (reponse.ok && new URL(requete.url).pathname.endsWith('/')) void cache.put(new URL('./', sw.location.href).href, reponse.clone());
+    return reponse;
+  } catch {
+    const trouve = (await cache.match(requete, { ignoreSearch: true })) ?? (await cache.match(new URL('./', sw.location.href).href));
+    return trouve ?? new Response('Hors ligne', { status: 503 });
+  }
+}
+
 sw.addEventListener('fetch', (e) => {
   const requete = e.request;
   if (requete.method !== 'GET') return;
@@ -94,11 +106,7 @@ sw.addEventListener('fetch', (e) => {
       e.respondWith(cacheDabord(requete, CACHE_APP));
       return;
     }
-    e.respondWith(perimeEnRevalidant(requete, CACHE_APP));
-    return;
-  }
-  if (url.hostname === 'fonts.googleapis.com' || url.hostname === 'fonts.gstatic.com') {
-    e.respondWith(perimeEnRevalidant(requete, CACHE_POLICES));
+    e.respondWith(requete.mode === 'navigate' ? reseauDabord(requete) : perimeEnRevalidant(requete, CACHE_APP));
     return;
   }
   // Fallback CDN for the model library, if the deployment ever lacks vendor/.

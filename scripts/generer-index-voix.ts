@@ -6,7 +6,8 @@
  *   - the guide passages each answer is faithful to (packages/contenu, module 8);
  *   - the parent sheets (`fichesParent`) of every module, when the content team
  *     has extracted them — answers without a voice yet are marked as such;
- *   - the native-speaker transcriptions captured at recording time;
+ *   (no transcription of the recordings: a Yemba clip is matched through the
+ *   French reference wording it carries, never through Yemba text);
  *   - a few parent phrasings (French, English, Pidgin) as query anchors.
  *
  * Embeddings (multilingual-e5-small) are computed in headless Chrome with the
@@ -21,7 +22,7 @@ import { createHash } from 'node:crypto';
 import { existsSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { CLIPS_REPONSE, FORMULATIONS, decomposer, type Langue } from '../apps/demo-voix/src/catalogue.js';
+import { CLIPS_REPONSE, FORMULATIONS, type Langue } from '../apps/demo-voix/src/catalogue.js';
 import type { DocumentVoix, FichierAudio, IndexVoix, SourceDocument } from '../apps/demo-voix/src/index-voix.js';
 import { MODELE_EMBEDDINGS } from '../apps/demo-voix/src/modeles/config.js';
 
@@ -210,7 +211,7 @@ for (const module of modules) {
   }
 }
 
-// 4. Recordings and native transcriptions produced by `pnpm voix:audio`.
+// 4. Recordings produced by `pnpm voix:audio`.
 const audio: Record<string, FichierAudio> = {};
 const manifeste = lireJson<Record<string, { dureeSecondes?: number }>>(resolve(dossierAudio, 'manifeste.json'), {});
 if (existsSync(dossierAudio)) {
@@ -222,21 +223,6 @@ if (existsSync(dossierAudio)) {
     audio[cle][format] = `corpus-audio/${nom}`;
   }
 }
-const transcriptions = lireJson<Record<string, string>>(resolve(dossierAudio, 'transcriptions.json'), {});
-for (const [cle, texte] of Object.entries(transcriptions)) {
-  const { clip, langue } = decomposer(cle);
-  const reponse = CLIPS_REPONSE.find((c) => c.id === clip);
-  if (reponse === undefined || langue === null || texte.trim().length === 0) continue;
-  ajouter({
-    id: `${clip}:transcription:${langue}`,
-    clip,
-    type: 'transcription',
-    langue,
-    texte: texte.trim(),
-    source: sourceDuClip.get(clip) ?? null,
-  });
-}
-
 // 5. Embeddings: cached by text, computed in headless Chrome on demand.
 const empreinte = (texte: string) => createHash('sha256').update(`${MODELE_EMBEDDINGS}\n${texte}`).digest('hex').slice(0, 24);
 const cache = lireJson<Record<string, number[]>>(fichierCache, {});
@@ -268,7 +254,6 @@ const index: IndexVoix = {
   modeleEmbeddings: avecVecteur > 0 ? MODELE_EMBEDDINGS : null,
   documents,
   audio,
-  transcriptions,
   fiches,
 };
 writeFileSync(fichierIndex, `${JSON.stringify(index)}\n`, 'utf8');
@@ -276,7 +261,7 @@ writeFileSync(fichierIndex, `${JSON.stringify(index)}\n`, 'utf8');
 console.log(`Index ecrit : ${fichierIndex}`);
 console.log(
   `${documents.length} textes (${nombreFiches} fiches parent), ${avecVecteur} avec vecteur, ` +
-    `${Object.keys(audio).length} enregistrements, ${Object.keys(transcriptions).length} transcriptions.`,
+    `${Object.keys(audio).length} enregistrements.`,
 );
 if (avecVecteur < documents.length) {
   console.log(

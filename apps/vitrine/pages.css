@@ -1,0 +1,28 @@
+/* Pages secondaires de TOKAM (mentions légales, confidentialité, 404). */
+@font-face{font-family:'Archivo';font-weight:100 900;font-display:swap;src:url(/polices/Archivo-800.woff2) format('woff2')}
+@font-face{font-family:'Noto Sans';font-weight:100 900;font-display:swap;src:url(/polices/NotoSans-400.woff2) format('woff2')}
+:root{--indigo:#1f3a5f;--encre:#12233a;--safran:#f2a516;--papier:#fdfcfa;--trame:#e7e3db;--sable:#f6f1e7;--gris:#3d4b5f;--gout:clamp(16px,4vw,40px)}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--papier);color:var(--encre);font:1.125rem/1.65 'Noto Sans',system-ui,sans-serif}
+html[lang="fr"] [lang="en"],html[lang="en"] [lang="fr"]{display:none!important}
+a{color:var(--indigo);text-underline-offset:3px;text-decoration-thickness:2px;text-decoration-color:var(--safran)}
+:focus-visible{outline:4px solid var(--safran);outline-offset:3px;border-radius:6px}
+.haut{background:var(--indigo);color:var(--papier)}
+.haut .c{display:flex;align-items:center;gap:16px;min-height:72px}
+.c{max-width:860px;margin-inline:auto;padding-inline:var(--gout)}
+.marque{display:inline-flex;align-items:center;gap:10px;color:var(--papier);text-decoration:none;font:800 1.5rem 'Archivo',sans-serif;min-height:48px}
+.marque svg{width:44px;height:36px}
+.langue{margin-left:auto;font:700 1rem 'Noto Sans',sans-serif;min-width:56px;min-height:48px;border:3px solid var(--papier);background:transparent;color:var(--papier);border-radius:999px;cursor:pointer}
+.langue:hover{background:var(--safran);color:var(--encre);border-color:var(--safran)}
+main{padding-block:48px 72px}
+h1,h2{font-family:'Archivo','Noto Sans',sans-serif;font-weight:800;letter-spacing:-.02em;line-height:1.1}
+h1{font-size:clamp(2.2rem,6vw,3.4rem);margin:0 0 8px}
+h2{font-size:1.5rem;margin:40px 0 8px;padding-top:16px;border-top:2px solid var(--trame)}
+p,li{max-width:68ch}
+ul{padding-left:1.2em}
+.maj{color:var(--gris)}
+.retour{display:inline-flex;align-items:center;min-height:48px;font-weight:700;margin-top:32px}
+footer{background:var(--encre);color:rgba(253,252,250,.88);padding-block:28px;font-size:1rem}
+footer a{color:var(--papier)}
+footer .c{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}

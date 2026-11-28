@@ -38,11 +38,16 @@ const amorce = `<script>
 </script>`;
 
 let page = lire('index.html');
+// Fonts travel inside the file too (data URIs), so it renders the same from a USB stick.
+const avecPolices = (css: string) =>
+  css.replace(/url\('(polices\/[^']+\.woff2)'\)/g, (_, f: string) => `url('data:font/woff2;base64,${readFileSync(resolve(dist, f)).toString('base64')}')`);
 for (const css of ['styles.css', 'telephone.css', 'scenes.css']) {
-  page = page.replace(`<link rel="stylesheet" href="${css}" />`, () => `<style>${lire(css)}</style>`);
+  page = page.replace(`<link rel="stylesheet" href="${css}" />`, () => `<style>${avecPolices(lire(css))}</style>`);
 }
+page = page.replace(/\s*<link rel="preload" href="polices\/[^"]+" as="font"[^>]*>/g, '');
 page = page
   .replace('<link rel="manifest" href="manifest.webmanifest" />', '')
+  .replace(/\s*<link rel="apple-touch-icon"[^>]*>/, '')
   .replace('<link rel="icon" href="icone.svg" type="image/svg+xml" />', () => `<link rel="icon" href="data:image/svg+xml;base64,${Buffer.from(lire('icone.svg')).toString('base64')}" />`)
   .replace('<script type="module" src="demo-voix.js"></script>', () => `${amorce}\n<script type="module">${lire('demo-voix.js')}</script>`);
 

@@ -1,4 +1,4 @@
-/** The "what the voice says" card: transcript, provenance, recording state. */
+/** The "what the voice says" card: wording or French meaning, provenance, recording state. */
 import type { Langue } from '../catalogue.js';
 import { NOMS_LANGUES, sourceDuClip, texteDuClip, titreDuClip } from '../donnees.js';
 import { langueUi, t } from '../i18n.js';
@@ -16,11 +16,11 @@ export function badgeSource(clip: string): string {
 
 export function natureTexte(clip: string, langue: Langue): { html: string; sens: boolean } {
   const { texte, nature } = texteDuClip(clip, langue);
-  if (nature === 'transcription') {
-    return { html: `<p class="texte-voix">« ${echapper(texte)} »</p><p class="nature-texte">${t('voix.transcription')} (${NOMS_LANGUES[langue][langueUi()]})</p>`, sens: false };
-  }
   if (nature === 'sens') {
-    return { html: `<p class="nature-texte">${t('voix.sens')}</p><p class="texte-voix sens">« ${echapper(texte)} »</p>`, sens: true };
+    return {
+      html: `<p class="nature-texte">${ICONES.livre}<span>${t('voix.sens', { langue: NOMS_LANGUES[langue][langueUi()] })}</span></p><p class="texte-voix sens">« ${echapper(texte)} »</p>`,
+      sens: true,
+    };
   }
   return { html: `<p class="texte-voix">« ${echapper(texte)} »</p>`, sens: false };
 }

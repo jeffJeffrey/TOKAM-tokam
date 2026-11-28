@@ -7,11 +7,14 @@
  *   pnpm --filter @tokam/demo-voix voix:audio --force         # re-encode everything
  *
  * Input:  corpus/audio-brut/  — any of webm, m4a, ogg, opus, mp3, wav, aac, 3gp, amr,
- *         named `<identifiant>-<langue>.<ext>` (approximate names are matched),
- *         plus an optional `transcriptions.json` { "m08-r01-frapper-ybb": "…" }.
+ *         named `<identifiant>-<langue>.<ext>` (approximate names are matched).
  * Output: apps/demo-voix/corpus-audio/<identifiant>-<langue>.opus (+ .mp3 fallback),
- *         manifeste.json (source, sha256, duration), transcriptions.json,
+ *         manifeste.json (source, sha256, duration),
  *         then the index is rebuilt and missing clips are listed per language.
+ *
+ * No transcription is ever taken in: nobody on the team can transcribe Yemba
+ * reliably, so a clip is described by its French reference wording (what the
+ * speaker was asked to say), shown as its *meaning*, never as Yemba text.
  *
  * Processing (ffmpeg): mono, 48 kHz, leading/trailing silence trimmed,
  * EBU R128 loudness normalisation (-16 LUFS, the usual target for speech on
@@ -40,7 +43,6 @@ const racine = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const entree = resolve(racine, 'corpus/audio-brut');
 const sortie = resolve(racine, 'apps/demo-voix/corpus-audio');
 const fichierManifeste = resolve(sortie, 'manifeste.json');
-const fichierTranscriptions = resolve(sortie, 'transcriptions.json');
 
 const EXTENSIONS = new Set(['.webm', '.m4a', '.ogg', '.oga', '.opus', '.mp3', '.wav', '.aac', '.3gp', '.amr', '.mp4', '.flac']);
 
@@ -297,21 +299,10 @@ function principal(): void {
   }
   writeFileSync(fichierManifeste, `${JSON.stringify(manifeste, null, 2)}\n`, 'utf8');
 
-  // Native transcriptions (approximate, Yemba first): merged, never overwritten by an empty value.
-  const transcriptions = lireJson<Record<string, string>>(fichierTranscriptions, {});
-  const nouvelles = lireJson<Record<string, string>>(join(entree, 'transcriptions.json'), {});
-  for (const [cleBrute, texte] of Object.entries(nouvelles)) {
-    if (typeof texte !== 'string' || texte.trim().length === 0) continue;
-    const r = reconnaitre(cleBrute);
-    transcriptions['cle' in r ? r.cle : normaliserNom(cleBrute)] = texte.trim();
-  }
-  for (const nom of readdirSync(entree).filter((n) => n.endsWith('.txt'))) {
-    const r = reconnaitre(nom);
-    const texte = readFileSync(join(entree, nom), 'utf8').trim();
-    if ('cle' in r && texte.length > 0) transcriptions[r.cle] = texte;
-  }
-  writeFileSync(fichierTranscriptions, `${JSON.stringify(transcriptions, null, 2)}\n`, 'utf8');
-  console.log(`\n${encodes} fichier(s) encode(s), ${Object.keys(transcriptions).length} transcription(s).`);
+  // Transcriptions are not accepted (see header): warn if someone drops one in.
+  const textes = readdirSync(entree).filter((n) => n.endsWith('.txt') || n === 'transcriptions.json');
+  if (textes.length > 0) console.warn(`! ignore(s), aucune transcription n'est utilisee : ${textes.join(', ')}`);
+  console.log(`\n${encodes} fichier(s) encode(s).`);
 
   // Rebuild the index with the same runtime (tsx) this script runs under.
   const generateur = resolve(racine, 'scripts/generer-index-voix.ts');

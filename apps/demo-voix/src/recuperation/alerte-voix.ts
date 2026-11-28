@@ -19,6 +19,10 @@ interface Motif {
 }
 
 const MOTIFS_PIDGIN_ANGLAIS: readonly Motif[] = [
+  // French words a caller uses to *say* it is an emergency, absent from the core stems.
+  { categorie: 'danger_vital', motif: /\b(en danger|danger|urgence|au secours)\b/, terme: 'danger' },
+  { categorie: 'violence_grave', motif: /\b(cable|fil electrique)\b/, terme: 'cable' },
+  { categorie: 'danger_vital', motif: /\b(emergency|help me)\b/, terme: 'emergency' },
   { categorie: 'violence_sexuelle', motif: /\brap(e|ed|ing)\b/, terme: 'rape' },
   { categorie: 'violence_sexuelle', motif: /\bmolest/, terme: 'molest' },
   { categorie: 'violence_sexuelle', motif: /\bdefile/, terme: 'defile' },

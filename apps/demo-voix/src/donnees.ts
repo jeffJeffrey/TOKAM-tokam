@@ -10,7 +10,6 @@ let index: IndexVoix = {
   modeleEmbeddings: null,
   documents: [],
   audio: {},
-  transcriptions: {},
   fiches: {},
 };
 
@@ -40,18 +39,22 @@ export function languesDisponibles(): Langue[] {
 
 export interface TexteClip {
   texte: string;
-  /** `exact` = wording fixed by the sheet, `transcription` = what the speaker said, `sens` = French reference. */
-  nature: 'exact' | 'transcription' | 'sens';
+  /**
+   * `exact` = the very words of the recording (French, or the fixed sheet wording);
+   * `sens` = the French reference the speaker was given, shown as the *meaning*
+   * of a clip recorded in another language. Yemba text is never displayed:
+   * nobody can transcribe it reliably, so none is invented.
+   */
+  nature: 'exact' | 'sens';
 }
 
 export function texteDuClip(clip: string, langue: Langue): TexteClip {
-  const transcription = index.transcriptions[`${clip}-${langue}`];
-  if (transcription !== undefined && langue !== 'fr') return { texte: transcription, nature: 'transcription' };
   const c = clipParId(clip);
-  const exact = c?.texteParLangue?.[langue];
-  if (exact !== undefined) return { texte: exact, nature: 'exact' };
   const fiche = index.fiches[clip];
   if (c === undefined && fiche !== undefined) return { texte: fiche.reponse, nature: 'sens' };
+  const fixe = c?.texteParLangue?.[langue];
+  if (langue === 'ybb') return { texte: fixe ?? c?.reference ?? clip, nature: 'sens' };
+  if (fixe !== undefined) return { texte: fixe, nature: 'exact' };
   return { texte: c?.reference ?? clip, nature: langue === 'fr' ? 'exact' : 'sens' };
 }
 

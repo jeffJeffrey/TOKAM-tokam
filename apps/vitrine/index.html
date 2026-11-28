@@ -7,12 +7,12 @@
 <meta name="description" content="TOKAM multiplie le facilitateur du programme national de parentalité positive (MINPROFF, appui UNICEF) : une application relais qui marche sans réseau, une ligne vocale qui répond avec de vraies voix camerounaises, un espace cours et un tableau de bord.">
 <meta name="theme-color" content="#1F3A5F">
 <meta name="color-scheme" content="light">
-<link rel="canonical" href="https://tokam-parentalite.vercel.app/">
+<link rel="canonical" href="{{SITE}}/">
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://tokam-parentalite.vercel.app/">
+<meta property="og:url" content="{{SITE}}/">
 <meta property="og:title" content="TOKAM — parle-lui">
 <meta property="og:description" content="Le programme national de parentalité positive, jusqu'au village : application relais hors ligne, vraies voix en yemba, espace cours et tableau de bord.">
-<meta property="og:image" content="https://tokam-parentalite.vercel.app/img/og.jpg">
+<meta property="og:image" content="{{SITE}}/img/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
@@ -88,6 +88,7 @@ html[lang="fr"] [lang="en"],html[lang="en"] [lang="fr"]{display:none!important}
 .heros .conteneur{display:grid;grid-template-columns:1.12fr .88fr;gap:clamp(28px,5vw,64px);padding-block:clamp(40px,7vw,96px) clamp(48px,7vw,104px);align-items:center}
 .bulle-deco{position:absolute;z-index:-1;pointer-events:none;aspect-ratio:128/104;height:auto}
 .bulle-deco.a{width:min(40vw,560px);left:34%;top:-70px;opacity:.06}
+.heros .bulle-deco{display:none}
 .bulle-deco.b{display:none}
 @supports (animation-timeline:scroll()){
   .bulle-deco.a{animation:parallaxe-a linear both;animation-timeline:scroll(root);animation-range:0 100vh}
@@ -119,7 +120,7 @@ html[lang="fr"] [lang="en"],html[lang="en"] [lang="fr"]{display:none!important}
 .cta.voix{background:var(--safran)}
 .cta.voix .ic{background:var(--encre)}
 .cta.voix span.d{color:var(--encre)}
-.ecouter-mini{display:none;align-items:center;gap:12px;margin-top:18px;min-height:56px;padding:6px 18px 6px 6px;border-radius:999px;border:0;background:rgba(255,255,255,.1);color:var(--papier);font:700 1.0625rem var(--body);cursor:pointer}
+.ecouter-mini{display:inline-flex;align-items:center;gap:12px;margin-top:18px;min-height:56px;padding:6px 18px 6px 6px;border-radius:999px;border:0;background:rgba(255,255,255,.1);color:var(--papier);font:700 1.0625rem var(--body);cursor:pointer}
 .ecouter-mini b{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--safran);color:var(--encre)}
 .ecouter-mini svg{width:20px;height:20px;fill:currentColor}
 @media (max-width:1000px){.ecouter-mini{display:inline-flex}}
@@ -166,14 +167,78 @@ html[lang="fr"] [lang="en"],html[lang="en"] [lang="fr"]{display:none!important}
 .transcription .ybb{font-style:italic;color:var(--gris)}
 @media (max-width:1000px){.heros .conteneur{grid-template-columns:1fr}.ctas{grid-template-columns:1fr}.cta{flex-direction:row;align-items:center;gap:14px;padding:14px 48px 14px 14px}.cta .fl{top:50%;transform:translateY(-50%)}.cta:hover .fl{transform:translate(4px,-50%)}.cta .txt{display:flex;flex-direction:column;gap:2px}}
 
-/* ---------------- bandeau « depuis août » ---------------- */
-.depuis{background:var(--encre);color:var(--papier);padding-block:22px;overflow:hidden;overflow:clip}
-.depuis .conteneur{display:flex;gap:18px 28px;align-items:center;flex-wrap:wrap}
-.depuis h2{font-size:1.125rem;font-family:var(--body);font-weight:700;color:var(--safran);letter-spacing:.02em}
-.depuis ul{display:flex;flex-wrap:wrap;gap:10px 22px}
-.depuis li{display:flex;align-items:center;gap:8px;font-size:1.0625rem}
-.depuis li .icone{color:var(--safran)}
-.depuis a{color:var(--papier);text-decoration-color:var(--safran);text-underline-offset:4px;text-decoration-thickness:2px}
+.heros .surtitre{animation:apparaitre .8s var(--ease) both}
+.heros .promesse{animation:apparaitre .9s .45s var(--ease) both}
+.heros .ecouter-mini,.heros .ctas{animation:apparaitre .9s .6s var(--ease) both}
+.heros .lien-apk{animation:apparaitre .9s .75s var(--ease) both}
+.heros .titre-heros .sous{animation:apparaitre .9s .35s var(--ease) both}
+/* ---------------- illustration du héros (SVG fait main, motifs ndop) ---------------- */
+.scene-heros{position:relative;min-width:0}
+.illu{display:block;width:100%;height:auto;margin:0;position:relative;z-index:0;overflow:visible}
+.heros .lecteur{grid-column:1/-1}
+@media (min-width:1001px){
+  .heros .lecteur{display:grid;grid-template-columns:1fr 1.15fr;column-gap:clamp(28px,4vw,56px);align-items:start;padding:34px 36px 28px}
+  .lecteur > h2{grid-column:1;grid-row:1}.lecteur > .question{grid-column:1;grid-row:2}.lecteur > .choix-langue{grid-column:1;grid-row:3}
+  .lecteur > .piste{grid-column:2;grid-row:1}.lecteur > .source{grid-column:2;grid-row:2/4}.lecteur > .transcription{grid-column:1/-1;grid-row:4}
+}
+.scene-heros .lecteur{z-index:1}
+.illu *{transform-box:fill-box}
+.illu-soleil{transform-origin:center;animation:soleil 1.4s var(--ease) both}
+.illu-mere{animation:glisse-g 1.1s .15s var(--ease) both}
+.illu-enfant{animation:glisse-d 1.1s .3s var(--ease) both}
+.illu-feuilles{transform-origin:50% 100%;animation:feuilles 6s ease-in-out 1.2s infinite alternate}
+.illu-trame{animation:trame 28s linear infinite}
+.illu-ondes path{animation:onde 2.4s ease-out 1.3s infinite both}
+.illu-ondes path:nth-child(2){animation-delay:1.6s}.illu-ondes path:nth-child(3){animation-delay:1.9s}
+.illu-bulle{transform-origin:20% 100%;animation:bulle 7s var(--ease) 1s infinite both}
+.illu-bouche{transform-origin:center;animation:parler .32s ease-in-out infinite alternate}
+.illu-tete{transform-origin:50% 100%;animation:ecoute 3.2s ease-in-out 1.4s infinite alternate}
+.illu-etincelles path{transform-origin:center;animation:scintille 2.8s ease-in-out infinite}
+.illu-etincelles path:nth-child(2){animation-delay:.9s}.illu-etincelles path:nth-child(3){animation-delay:1.7s}
+.illu.pause *{animation-play-state:paused!important}
+@keyframes soleil{from{transform:scale(.4);opacity:0}to{transform:none;opacity:1}}
+@keyframes glisse-g{from{transform:translateX(-40px);opacity:0}to{transform:none;opacity:1}}
+@keyframes glisse-d{from{transform:translateX(40px);opacity:0}to{transform:none;opacity:1}}
+@keyframes feuilles{from{transform:rotate(-2.5deg)}to{transform:rotate(2.5deg)}}
+@keyframes trame{to{transform:translate(44px,44px)}}
+@keyframes onde{0%{opacity:0;transform:translateX(-6px)}25%{opacity:1}100%{opacity:0;transform:translateX(10px)}}
+@keyframes bulle{0%{transform:scale(0);opacity:0}8%{transform:scale(1.12);opacity:1}12%,82%{transform:none;opacity:1}90%,100%{transform:scale(0);opacity:0}}
+@keyframes parler{from{transform:scaleY(.45)}to{transform:scaleY(1.35)}}
+@keyframes ecoute{from{transform:rotate(-3deg)}to{transform:rotate(5deg)}}
+@keyframes scintille{0%,100%{transform:scale(.5);opacity:.4}50%{transform:scale(1.1);opacity:1}}
+@media (max-width:1000px){.illu{max-width:560px;margin:0 auto}}
+
+/* ---------------- bande du concours (organisateurs) ---------------- */
+.bande-concours{background:var(--sable);border-bottom:2px solid var(--trame);padding-block:26px 18px}
+.bande-concours > .conteneur:first-child{display:flex;flex-wrap:wrap;align-items:center;gap:18px 32px}
+.bc-texte{flex:1 1 300px}
+.bc-sur{font-family:var(--display);font-weight:800;font-size:clamp(1.15rem,1.8vw,1.35rem);letter-spacing:-.01em;line-height:1.25}
+.bc-org{color:var(--gris);font-size:1.0625rem;margin-top:2px}
+.bc-logos{display:flex;gap:16px;align-items:center}
+/* zone de protection : marge blanche au moins égale à la moitié de la hauteur du logo */
+.plaque{background:#fff;border:2px solid var(--trame);border-radius:14px;display:grid;place-items:center;height:96px}
+.plaque.unicef{padding:0 24px}.plaque.unicef img{width:150px;height:36px}
+.plaque.minproff{padding:0 22px}.plaque.minproff img{width:auto;height:74px}
+.bc-finaliste{display:inline-flex;align-items:center;gap:10px;background:var(--encre);color:var(--papier);font-weight:700;border-radius:999px;padding:12px 20px;min-height:48px}
+.bc-finaliste .icone{color:var(--safran)}
+.bc-note{margin-top:14px;font-size:1rem;color:var(--gris)}
+@media (max-width:520px){.bc-logos{width:100%}.plaque{flex:1;height:88px}.plaque.unicef{padding:0 12px}.plaque.unicef img{width:min(150px,100%);height:auto}}
+
+/* ---------------- familles (photos) ---------------- */
+.familles{background:var(--papier)}
+.mosaique{display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(2,minmax(200px,260px));gap:14px;margin-top:40px}
+.ph{position:relative;margin:0;border:3px solid var(--encre);border-radius:var(--r-l);overflow:hidden;overflow:clip;box-shadow:var(--ombre-s);background:var(--trame)}
+.ph.grand{grid-column:span 2;grid-row:span 2}
+.ph picture,.ph img{width:100%;height:100%}
+.ph img{object-fit:cover;transition:transform .9s var(--ease)}
+.ph:hover img{transform:scale(1.04)}
+.ph figcaption{position:absolute;left:12px;bottom:12px;background:var(--papier);color:var(--encre);font-weight:700;font-size:1rem;padding:6px 14px;border-radius:999px;border:2px solid var(--encre)}
+.ph.grand figcaption{font-size:1.125rem;background:var(--safran)}
+@supports (animation-timeline:view()){
+  .ph img{animation:recadre linear both;animation-timeline:view();animation-range:entry 0% cover 60%}
+  @keyframes recadre{from{transform:scale(1.14)}to{transform:scale(1)}}
+}
+@media (max-width:860px){.mosaique{grid-template-columns:1fr 1fr;grid-template-rows:none;grid-auto-rows:170px}}
 
 /* ---------------- sections ---------------- */
 .section{padding-block:clamp(72px,10vw,140px);position:relative}
@@ -465,7 +530,7 @@ a.brique:hover{transform:translate(-3px,-3px);box-shadow:var(--ombre)}
 .final .ctas{max-width:980px;margin-inline:auto;text-align:left}
 .final .bulle-deco{opacity:.08;width:min(60vw,700px);left:50%;top:50%;transform:translate(-50%,-50%)}
 .pied{background:var(--encre);color:rgba(253,252,250,.88);padding-block:56px 40px;font-size:1rem}
-.pied .grille{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:32px}
+.pied .grille{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:32px}
 .pied h3{font-family:var(--body);font-size:1rem;text-transform:uppercase;letter-spacing:.08em;color:var(--safran);margin-bottom:12px}
 .pied a{color:var(--papier);text-underline-offset:4px;text-decoration-color:rgba(242,165,22,.7)}
 .pied li{margin-bottom:6px}
@@ -473,7 +538,15 @@ a.brique:hover{transform:translate(-3px,-3px);box-shadow:var(--ombre)}
 .pied .marque{color:var(--papier)}
 .pied .concours{margin-top:14px;max-width:46ch}
 .pied .bas-pied{margin-top:40px;padding-top:20px;border-top:1px solid rgba(253,252,250,.2);display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-between}
-@media (max-width:860px){.pied .grille{grid-template-columns:1fr}}
+@media (max-width:980px){.pied .grille{grid-template-columns:1fr 1fr}}@media (max-width:520px){.pied .grille{grid-template-columns:1fr}}
+
+/* ---------------- contact ---------------- */
+.contact{margin:56px auto 0;max-width:980px;text-align:left;background:rgba(253,252,250,.06);border:2px solid rgba(253,252,250,.22);border-radius:var(--r-l);padding:24px clamp(18px,3vw,32px)}
+.contact h3{font-size:1.5rem;color:var(--safran)}
+.contact ul{display:flex;flex-wrap:wrap;gap:8px 28px;margin-top:12px}
+.contact a,.contact .sans-lien{display:inline-flex;align-items:center;gap:10px;min-height:48px;color:var(--papier);font-weight:600;text-underline-offset:4px;text-decoration-color:var(--safran);overflow-wrap:anywhere}
+.contact .icone{color:var(--safran)}
+.durable a{color:inherit;text-underline-offset:3px;text-decoration-thickness:2px;text-decoration-color:var(--safran)}
 
 /* ---------------- transitions de vue (changement de langue) ---------------- */
 ::view-transition-old(root),::view-transition-new(root){animation-duration:.35s}
@@ -511,6 +584,8 @@ a.brique:hover{transform:translate(-3px,-3px);box-shadow:var(--ombre)}
     <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19M12 2.5a14 14 0 0 1 0 19M12 2.5a14 14 0 0 0 0 19"/></symbol>
     <symbol id="i-gens" viewBox="0 0 24 24"><circle cx="9" cy="7" r="3.5"/><path d="M2 21v-1a6 6 0 0 1 6-6h2a6 6 0 0 1 6 6v1"/><path d="M16 3.5a3.5 3.5 0 0 1 0 7M22 21v-1a6 6 0 0 0-4-5.6"/></symbol>
     <symbol id="i-ecole" viewBox="0 0 24 24"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5"/></symbol>
+    <symbol id="i-courriel" viewBox="0 0 24 24"><rect x="2.5" y="5" width="19" height="14" rx="2"/><path d="M3 6.5l9 6.5 9-6.5"/></symbol>
+    <symbol id="i-code" viewBox="0 0 24 24"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></symbol>
     <symbol id="i-sync" viewBox="0 0 24 24"><path d="M21 12a9 9 0 0 1-15.5 6.3L3 16M3 12a9 9 0 0 1 15.5-6.3L21 8"/><path d="M21 3v5h-5M3 21v-5h5"/></symbol>
   </defs>
 </svg>
@@ -521,16 +596,16 @@ a.brique:hover{transform:translate(-3px,-3px);box-shadow:var(--ombre)}
   <div class="conteneur">
     <a class="marque" href="#haut" aria-label="TOKAM"><svg aria-hidden="true"><use href="#logo"/></svg>TOKAM</a>
     <nav class="nav" aria-label="Sections">
-      <a href="#probleme"><span lang="fr">Problème</span><span lang="en">Problem</span></a>
-      <a href="#solution"><span lang="fr">Solution</span><span lang="en">Solution</span></a>
+      <a href="#solution"><span lang="fr">Produit</span><span lang="en">Product</span></a>
       <a href="#programme"><span lang="fr">Programme</span><span lang="en">Programme</span></a>
       <a href="#inclusion"><span lang="fr">Inclusion</span><span lang="en">Inclusion</span></a>
       <a href="#impact"><span lang="fr">Impact et coût</span><span lang="en">Impact &amp; cost</span></a>
-      <a href="#porteur"><span lang="fr">Porteur</span><span lang="en">Team</span></a>
+      <a href="#equipe"><span lang="fr">Équipe</span><span lang="en">Team</span></a>
+      <a href="#contact"><span lang="fr">Contact</span><span lang="en">Contact</span></a>
     </nav>
     <div class="outils">
       <button class="btn-langue" id="btn-langue" type="button" aria-label="Read in English">EN</button>
-      <a class="btn-entete" href="https://tokam-plateforme.vercel.app/cours"><svg class="icone" aria-hidden="true"><use href="#i-livre"/></svg><span lang="fr">Espace <span class="lib-long">cours</span></span><span lang="en"><span class="lib-long">Course </span>space</span></a>
+      <a class="btn-entete" href="{{CONNEXION}}"><svg class="icone" aria-hidden="true"><use href="#i-cadenas"/></svg><span lang="fr">Se connecter</span><span lang="en">Sign in</span></a>
     </div>
   </div>
   <div class="progression" aria-hidden="true"></div>
@@ -552,30 +627,93 @@ a.brique:hover{transform:translate(-3px,-3px);box-shadow:var(--ombre)}
 
       <button class="ecouter-mini" type="button" id="ecouter-mini"><b aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z"/></svg></b><span lang="fr">Écouter une vraie voix en yemba</span><span lang="en">Hear a real voice in Yemba</span></button>
       <div class="ctas">
-        <a class="cta" href="https://tokam-plateforme.vercel.app/cours">
+        <a class="cta" href="{{PLATEFORME}}/cours">
           <span class="ic"><svg class="icone" aria-hidden="true"><use href="#i-livre"/></svg></span>
           <span class="txt"><strong><span lang="fr">Espace cours</span><span lang="en">Course space</span></strong>
           <span class="d"><span lang="fr">Les 13 séances du guide officiel</span><span lang="en">The 13 sessions of the official guide</span></span></span>
           <svg class="icone fl" aria-hidden="true"><use href="#i-fleche"/></svg>
         </a>
-        <a class="cta" href="https://tokam-plateforme.vercel.app/pilotage">
+        <a class="cta" href="{{PLATEFORME}}/pilotage">
           <span class="ic"><svg class="icone" aria-hidden="true"><use href="#i-graph"/></svg></span>
           <span class="txt"><strong><span lang="fr">Tableau de bord</span><span lang="en">Dashboard</span></strong>
-          <span class="d"><span lang="fr">Le pilotage MINPROFF / UNICEF</span><span lang="en">MINPROFF / UNICEF monitoring</span></span></span>
+          <span class="d"><span lang="fr">Le suivi du programme</span><span lang="en">Programme monitoring</span></span></span>
           <svg class="icone fl" aria-hidden="true"><use href="#i-fleche"/></svg>
         </a>
-        <a class="cta voix" href="https://tokam-voix.vercel.app">
+        <a class="cta voix" href="{{VOIX}}">
           <span class="ic"><svg class="icone" aria-hidden="true"><use href="#i-tel"/></svg></span>
           <span class="txt"><strong><span lang="fr">Essayer TOKAM Voix</span><span lang="en">Try TOKAM Voice</span></strong>
           <span class="d"><span lang="fr">Appeler comme un parent, en yemba</span><span lang="en">Call like a parent, in Yemba</span></span></span>
           <svg class="icone fl" aria-hidden="true"><use href="#i-fleche"/></svg>
         </a>
       </div>
-      <a class="lien-apk" href="https://tokam-plateforme.vercel.app/apk/tokam-terrain-arm64-v8a.apk" download>
+      <a class="lien-apk" href="{{APK}}" download>
         <span class="rond"><svg class="icone" aria-hidden="true"><use href="#i-telecharger"/></svg></span>
         <span><span lang="fr">Télécharger l'application du relais</span><span lang="en">Download the community relay app</span>
         <small><span lang="fr">Android 7 et plus · 24 Mo · fonctionne sans réseau</span><span lang="en">Android 7+ · 24 MB · works offline</span></small></span>
       </a>
+    </div>
+
+    <!-- illustration (SVG fait main) -->
+    <div class="scene-heros">
+    <svg class="illu" viewBox="0 0 520 430" role="img" aria-labelledby="illu-titre" data-label-en="Illustration: a seated mother talks to her child; in her hand, a simple keypad phone plays a human voice; behind them, ndop cloth motifs from western Cameroon.">
+      <title id="illu-titre">Illustration : une mère assise parle à son enfant ; dans sa main, un téléphone à touches fait entendre une voix humaine ; derrière eux, des motifs du tissu ndop de l'Ouest.</title>
+      <defs>
+        <pattern id="ndop" width="44" height="44" patternUnits="userSpaceOnUse"><path d="M22 6 38 22 22 38 6 22Z" fill="none" stroke="#f6f1e7" stroke-width="2.4"/><path d="M22 16 28 22 22 28 16 22Z" fill="#f6f1e7"/><g fill="#f6f1e7"><circle r="3.2"/><circle cx="44" r="3.2"/><circle cy="44" r="3.2"/><circle cx="44" cy="44" r="3.2"/></g></pattern>
+        <pattern id="ndop-zigzag" width="30" height="22" patternUnits="userSpaceOnUse"><path d="M0 16 7.5 6 15 16 22.5 6 30 16" fill="none" stroke="#f6f1e7" stroke-width="2.4"/></pattern>
+        <pattern id="wax" width="26" height="26" patternUnits="userSpaceOnUse"><rect width="26" height="26" fill="#f2a516"/><circle cx="13" cy="13" r="7.5" fill="#c2452d"/><circle cx="13" cy="13" r="3" fill="#fdfcfa"/><g fill="#2e7d5b"><circle r="4"/><circle cx="26" r="4"/><circle cy="26" r="4"/><circle cx="26" cy="26" r="4"/></g></pattern>
+        <clipPath id="cadre-ndop"><rect x="30" y="18" width="460" height="336" rx="34"/></clipPath>
+      </defs>
+      <g clip-path="url(#cadre-ndop)">
+        <rect x="30" y="18" width="460" height="336" fill="#142a47"/>
+        <g class="illu-trame"><rect x="-14" y="-26" width="560" height="430" fill="url(#ndop)" opacity=".3"/></g>
+        <rect x="30" y="28" width="460" height="22" fill="url(#ndop-zigzag)" opacity=".45"/>
+      </g>
+      <rect x="30" y="18" width="460" height="336" rx="34" fill="none" stroke="#12233a" stroke-width="4"/>
+      <circle class="illu-soleil" cx="300" cy="176" r="104" fill="#f2a516"/>
+      <g class="illu-etincelles" fill="#fbd98a"><path d="M430 76l4 10 10 4-10 4-4 10-4-10-10-4 10-4z"/><path d="M452 128l3 7 7 3-7 3-3 7-3-7-7-3 7-3z"/><path d="M408 132l2.5 6 6 2.5-6 2.5-2.5 6-2.5-6-6-2.5 6-2.5z"/></g>
+      <g class="illu-feuilles" stroke="#12233a" stroke-width="3" stroke-linejoin="round">
+        <path d="M92 352C90 300 92 250 98 206" fill="none" stroke="#2e7d5b" stroke-width="11" stroke-linecap="round"/>
+        <path d="M98 214C62 186 42 154 46 112c36 20 52 60 52 102z" fill="#2e7d5b"/>
+        <path d="M98 204c22-40 52-62 80-62-14 40-44 60-80 62z" fill="#3a9470"/>
+        <path d="M96 252c-26-8-46-24-56-44 26-2 48 14 56 44z" fill="#3a9470"/>
+      </g>
+      <ellipse cx="262" cy="378" rx="238" ry="32" fill="#a8432c" stroke="#12233a" stroke-width="4"/>
+      <ellipse cx="262" cy="370" rx="168" ry="15" fill="#fbd98a" stroke="#12233a" stroke-width="3"/>
+      <g class="illu-mere" stroke="#12233a" stroke-width="3" stroke-linejoin="round">
+        <rect x="134" y="318" width="92" height="14" rx="6" fill="#c2452d"/>
+        <path d="M144 332v32M214 332v32" stroke-width="6" stroke-linecap="round"/>
+        <path d="M146 298c-6-46 4-74 10-78 22-14 46-12 60-4 10 10 10 36 8 82z" fill="#2e7d5b"/>
+        <path d="M140 294q60-10 112 2 14 4 10 18l-4 48h-32l-4-40-72 2q-16-6-10-30z" fill="url(#wax)"/>
+        <ellipse cx="244" cy="366" rx="18" ry="6.5" fill="#5e3a24"/>
+        <path d="M162 232q-6 54 42 64" fill="none" stroke-width="20" stroke-linecap="round"/>
+        <path d="M162 232q-6 54 42 64" fill="none" stroke="#8a5a3b" stroke-width="13" stroke-linecap="round"/>
+        <rect x="178" y="190" width="20" height="28" fill="#8a5a3b"/>
+        <circle cx="190" cy="168" r="27" fill="#8a5a3b"/>
+        <path d="M162 166q-4-42 30-46 36 0 28 42-20-18-58 4z" fill="#c2452d"/>
+        <path d="M206 124q14-24 30-12-8 14-26 16z" fill="#f2a516"/>
+        <circle cx="203" cy="166" r="3.2" fill="#12233a" stroke="none"/>
+        <ellipse class="illu-bouche" cx="211" cy="182" rx="4.5" ry="2.6" fill="#12233a" stroke="none"/>
+        <circle cx="181" cy="182" r="3.6" fill="#f2a516" stroke-width="2"/>
+        <path d="M212 234q36 36 54 4" fill="none" stroke-width="20" stroke-linecap="round"/>
+        <path d="M212 234q36 36 54 4" fill="none" stroke="#8a5a3b" stroke-width="13" stroke-linecap="round"/>
+        <g class="illu-tel"><rect x="254" y="190" width="25" height="44" rx="6" fill="#12233a"/><rect x="259" y="196" width="15" height="12" rx="2" fill="#9fe3c4" stroke="none"/><g fill="#fdfcfa" stroke="none"><circle cx="262" cy="215" r="1.6"/><circle cx="266.5" cy="215" r="1.6"/><circle cx="271" cy="215" r="1.6"/><circle cx="262" cy="221" r="1.6"/><circle cx="266.5" cy="221" r="1.6"/><circle cx="271" cy="221" r="1.6"/><circle cx="262" cy="227" r="1.6"/><circle cx="266.5" cy="227" r="1.6"/><circle cx="271" cy="227" r="1.6"/></g></g>
+        <circle cx="265" cy="236" r="8" fill="#8a5a3b"/>
+      </g>
+      <g class="illu-ondes" fill="none" stroke="#12233a" stroke-width="4.5" stroke-linecap="round"><path d="M290 200q9 12 0 24"/><path d="M301 190q16 22 0 44"/><path d="M312 180q22 32 0 64"/></g>
+      <g class="illu-bulle"><path d="M232 74h66a14 14 0 0 1 14 14v26a14 14 0 0 1-14 14h-40l-20 16 5-16h-11a14 14 0 0 1-14-14V88a14 14 0 0 1 14-14z" fill="#fdfcfa" stroke="#12233a" stroke-width="3"/><path d="M265 116c-14-9-18-16-14-22 4-5 11-4 14 1 3-5 10-6 14-1 4 6 0 13-14 22z" fill="#c2452d"/></g>
+      <g class="illu-enfant" stroke="#12233a" stroke-width="3" stroke-linejoin="round">
+        <path d="M352 326v34M372 326v34" stroke-width="17" stroke-linecap="round"/>
+        <path d="M352 326v34M372 326v34" stroke="#74482f" stroke-width="10" stroke-linecap="round"/>
+        <ellipse cx="346" cy="364" rx="11" ry="5.5" fill="#12233a"/><ellipse cx="368" cy="364" rx="11" ry="5.5" fill="#12233a"/>
+        <path d="M340 312h44l3 22h-50z" fill="#1f3a5f"/>
+        <path d="M339 264q23-12 46 0l4 52h-54z" fill="#fdfcfa"/>
+        <path d="M339 284h48M338 300h50" stroke="#c2452d" stroke-width="5"/>
+        <path d="M344 276q-24 18-42 8" fill="none" stroke-width="18" stroke-linecap="round"/>
+        <path d="M344 276q-24 18-42 8" fill="none" stroke="#74482f" stroke-width="11" stroke-linecap="round"/>
+        <rect x="355" y="242" width="14" height="16" fill="#74482f"/>
+        <g class="illu-tete"><circle cx="361" cy="226" r="24" fill="#74482f"/><path d="M338 216q4-20 25-18 23 3 21 28-6-14-20-15-15-1-26 5z" fill="#12233a"/><circle cx="349" cy="228" r="3" fill="#12233a" stroke="none"/><path d="M341 238q5 5 10 1" fill="none" stroke-width="2.6" stroke-linecap="round"/></g>
+      </g>
+    </svg>
     </div>
 
     <!-- la preuve : une voix humaine en yemba -->
@@ -615,16 +753,35 @@ a.brique:hover{transform:translate(-3px,-3px);box-shadow:var(--ombre)}
   </div>
 </section>
 
-<!-- ============================== DEPUIS AOÛT ============================== -->
-<section class="depuis" aria-labelledby="titre-depuis">
+<!-- ============================== CONCOURS ============================== -->
+<section class="bande-concours" aria-labelledby="titre-concours">
   <div class="conteneur">
-    <h2 id="titre-depuis"><span lang="fr">Nouveau depuis la candidature&nbsp;:</span><span lang="en">New since the application:</span></h2>
-    <ul>
-      <li><svg class="icone" aria-hidden="true"><use href="#i-ok"/></svg><a href="https://tokam-plateforme.vercel.app/cours"><span lang="fr">Espace cours en ligne</span><span lang="en">Online course space</span></a></li>
-      <li><svg class="icone" aria-hidden="true"><use href="#i-ok"/></svg><a href="https://tokam-plateforme.vercel.app/pilotage"><span lang="fr">Tableau de bord de pilotage</span><span lang="en">Monitoring dashboard</span></a></li>
-      <li><svg class="icone" aria-hidden="true"><use href="#i-ok"/></svg><a href="https://tokam-voix.vercel.app"><span lang="fr">TOKAM Voix avec de vraies voix</span><span lang="en">TOKAM Voice with real voices</span></a></li>
-      <li><svg class="icone" aria-hidden="true"><use href="#i-ok"/></svg><span lang="fr">Application relais&nbsp;: synchro et QR code</span><span lang="en">Relay app: sync and QR code</span></li>
+    <div class="bc-texte">
+      <p class="bc-sur" id="titre-concours"><span lang="fr">Concours d'innovation « Parentalité positive » 2026</span><span lang="en">“Positive Parenting” Innovation Challenge 2026</span></p>
+      <p class="bc-org"><span lang="fr">organisé par l'UNICEF Cameroun et le MINPROFF</span><span lang="en">organised by UNICEF Cameroon and MINPROFF</span></p>
+    </div>
+    <ul class="bc-logos">
+      <li class="plaque unicef"><img src="img/logos/unicef.svg" width="150" height="36" alt="UNICEF"></li>
+      <li class="plaque minproff"><img src="img/logos/minproff.webp" width="62" height="73" alt="MINPROFF, Ministère de la Promotion de la Femme et de la Famille" data-alt-en="MINPROFF, Ministry for the Promotion of Women and the Family"></li>
     </ul>
+    <p class="bc-finaliste"><svg class="icone" aria-hidden="true"><use href="#i-ok"/></svg><span lang="fr">TOKAM, finaliste</span><span lang="en">TOKAM, finalist</span></p>
+  </div>
+  <p class="conteneur bc-note"><span lang="fr">Les logos désignent les organisateurs du concours&nbsp;; ils n'indiquent ni partenariat ni financement.</span><span lang="en">The logos identify the challenge organisers; they do not imply a partnership or funding.</span></p>
+</section>
+
+<!-- ============================== FAMILLES ============================== -->
+<section class="section familles" id="familles" aria-labelledby="titre-familles">
+  <div class="conteneur">
+    <p class="chapitre r"><b><svg class="icone" aria-hidden="true" style="width:20px;height:20px"><use href="#i-gens"/></svg></b><span lang="fr">Pour les familles</span><span lang="en">For families</span></p>
+    <h2 class="titre-section r" id="titre-familles"><span lang="fr">Ce que TOKAM fait grandir&nbsp;: <span class="surligne">des familles qui se parlent.</span></span><span lang="en">What TOKAM helps grow: <span class="surligne">families who talk.</span></span></h2>
+    <p class="chapeau r"><span lang="fr">Féliciter, écouter, poser des règles claires, jouer, lire ensemble&nbsp;: les gestes que le programme national apprend aux parents. TOKAM les porte jusqu'à chaque famille, dans sa langue, même là où le réseau ne passe pas.</span><span lang="en">Praise, listen, set clear rules, play, read together: the everyday skills the national programme teaches parents. TOKAM brings them to every family, in its own language, even where there is no network.</span></p>
+    <div class="mosaique">
+      <figure class="ph grand r"><picture><source type="image/avif" srcset="img/photos/mere-pagne-560.avif 560w, img/photos/mere-pagne-960.avif 960w" sizes="(min-width:900px) 600px, 100vw"><source type="image/webp" srcset="img/photos/mere-pagne-560.webp 560w, img/photos/mere-pagne-960.webp 960w" sizes="(min-width:900px) 600px, 100vw"><img src="img/photos/mere-pagne-960.webp" width="960" height="640" loading="lazy" decoding="async" alt="Une mère soulève son bébé en riant, devant des tissus colorés." data-alt-en="A mother lifts her baby, laughing, in front of colourful fabrics."></picture><figcaption><span lang="fr">Féliciter, encourager</span><span lang="en">Praise and encourage</span></figcaption></figure>
+      <figure class="ph r"><picture><source type="image/avif" srcset="img/photos/pere-lecture-560.avif 560w, img/photos/pere-lecture-960.avif 960w" sizes="(min-width:900px) 300px, 50vw"><source type="image/webp" srcset="img/photos/pere-lecture-560.webp 560w, img/photos/pere-lecture-960.webp 960w" sizes="(min-width:900px) 300px, 50vw"><img src="img/photos/pere-lecture-560.webp" width="560" height="373" loading="lazy" decoding="async" alt="Un père lit un livre avec sa fille, allongés sur le sol." data-alt-en="A father reads a book with his daughter, lying on the floor."></picture><figcaption><span lang="fr">Lire et parler ensemble</span><span lang="en">Read and talk together</span></figcaption></figure>
+      <figure class="ph r"><picture><source type="image/avif" srcset="img/photos/mere-bebe-gambie-560.avif 560w, img/photos/mere-bebe-gambie-960.avif 960w" sizes="(min-width:900px) 300px, 50vw"><source type="image/webp" srcset="img/photos/mere-bebe-gambie-560.webp 560w, img/photos/mere-bebe-gambie-960.webp 960w" sizes="(min-width:900px) 300px, 50vw"><img src="img/photos/mere-bebe-gambie-560.webp" width="560" height="371" loading="lazy" decoding="async" alt="Une mère serre tendrement son bébé contre elle, devant sa maison." data-alt-en="A mother tenderly holds her baby close, outside her home."></picture><figcaption><span lang="fr">Tendresse et attention</span><span lang="en">Tenderness and attention</span></figcaption></figure>
+      <figure class="ph r"><picture><source type="image/avif" srcset="img/photos/mere-sourire-560.avif 560w, img/photos/mere-sourire-960.avif 960w" sizes="(min-width:900px) 300px, 50vw"><source type="image/webp" srcset="img/photos/mere-sourire-560.webp 560w, img/photos/mere-sourire-960.webp 960w" sizes="(min-width:900px) 300px, 50vw"><img src="img/photos/mere-sourire-560.webp" width="560" height="391" loading="lazy" decoding="async" alt="Une mère souriante tient son bébé sur ses genoux." data-alt-en="A smiling mother holds her baby on her lap."></picture><figcaption><span lang="fr">Un parent apaisé</span><span lang="en">A calmer parent</span></figcaption></figure>
+      <figure class="ph r"><picture><source type="image/avif" srcset="img/photos/enfants-village-560.avif 560w, img/photos/enfants-village-960.avif 960w" sizes="(min-width:900px) 300px, 50vw"><source type="image/webp" srcset="img/photos/enfants-village-560.webp 560w, img/photos/enfants-village-960.webp 960w" sizes="(min-width:900px) 300px, 50vw"><img src="img/photos/enfants-village-560.webp" width="560" height="373" loading="lazy" decoding="async" alt="Des enfants courent en riant sur un chemin de village." data-alt-en="Children run and laugh along a village path."></picture><figcaption><span lang="fr">Grandir en confiance</span><span lang="en">Growing up confident</span></figcaption></figure>
+    </div>
   </div>
 </section>
 
@@ -749,9 +906,9 @@ a.brique:hover{transform:translate(-3px,-3px);box-shadow:var(--ombre)}
           <li class="r"><svg class="icone" aria-hidden="true"><use href="#i-ok"/></svg><span lang="fr"><b>Espace cours et tableau de bord du relais</b>, synchronisation quand le réseau passe, QR code sinon.</span><span lang="en"><b>Course space and relay dashboard</b>, sync when the network allows, QR code otherwise.</span></li>
         </ul>
         <div class="boutons r">
-          <a class="bouton safran" href="https://tokam-plateforme.vercel.app/apk/tokam-terrain-arm64-v8a.apk" download><svg class="icone" aria-hidden="true"><use href="#i-telecharger"/></svg><span lang="fr">Télécharger l'APK <small>· 24 Mo</small></span><span lang="en">Download the APK <small>· 24 MB</small></span></a>
+          <a class="bouton safran" href="{{APK}}" download><svg class="icone" aria-hidden="true"><use href="#i-telecharger"/></svg><span lang="fr">Télécharger l'APK <small>· 24 Mo</small></span><span lang="en">Download the APK <small>· 24 MB</small></span></a>
         </div>
-        <p class="statut r"><span lang="fr">Android 7 et plus. Pour les téléphones 32 bits&nbsp;: <a href="https://tokam-plateforme.vercel.app/apk/tokam-terrain-armeabi-v7a.apk" download>version armeabi-v7a</a>. Les packs audio se téléchargent par module et passent de téléphone à téléphone.</span><span lang="en">Android 7 and above. For 32-bit phones: <a href="https://tokam-plateforme.vercel.app/apk/tokam-terrain-armeabi-v7a.apk" download>armeabi-v7a build</a>. Audio packs download per module and travel phone to phone.</span></p>
+        <p class="statut r"><span lang="fr">Android 7 et plus. Pour les téléphones 32 bits&nbsp;: <a href="{{APK32}}" download>version armeabi-v7a</a>. Les packs audio se téléchargent par module et passent de téléphone à téléphone.</span><span lang="en">Android 7 and above. For 32-bit phones: <a href="{{APK32}}" download>armeabi-v7a build</a>. Audio packs download per module and travel phone to phone.</span></p>
       </div>
       <div class="galerie-wrap r">
         <div class="galerie" tabindex="0" role="region" aria-label="Captures de l'application TOKAM Terrain">
@@ -759,7 +916,7 @@ a.brique:hover{transform:translate(-3px,-3px);box-shadow:var(--ombre)}
           <figure><div class="tel"><img src="img/terrain-sequence.webp" width="432" height="960" loading="lazy" decoding="async" alt="Séquence en cours avec minuteur : science et discipline." data-alt-en="Sequence in progress with timer: science and discipline."></div><figcaption><b><span lang="fr">Séance minutée</span><span lang="en">Timed session</span></b><span lang="fr">Le texte du guide, séquence par séquence</span><span lang="en">The guide's text, sequence by sequence</span></figcaption></figure>
           <figure><div class="tel"><img src="img/terrain-voix.webp" width="432" height="960" loading="lazy" decoding="async" alt="Module 8 : boutons Écouter en français et Écouter en yemba." data-alt-en="Module 8: Listen in French and Listen in Yemba buttons."></div><figcaption><b><span lang="fr">Écouter en yemba</span><span lang="en">Listen in Yemba</span></b><span lang="fr">Les voix des parents, dans l'app</span><span lang="en">Parents' voices, in the app</span></figcaption></figure>
           <figure><div class="tel"><img src="img/terrain-cours.webp" width="432" height="960" loading="lazy" decoding="async" alt="Espace cours de l'application : les séances du guide, de la session introductive au module 10." data-alt-en="App course space: the guide's sessions, from the introductory session to module 10."></div><figcaption><b><span lang="fr">Espace cours</span><span lang="en">Course space</span></b><span lang="fr">Toutes les séances du guide</span><span lang="en">All of the guide's sessions</span></figcaption></figure>
-          <figure><div class="tel"><img src="img/terrain-tableau.webp" width="432" height="960" loading="lazy" decoding="async" alt="Tableau de bord du relais, données de démonstration : parents inscrits, assiduité, fidélité au guide, certificats." data-alt-en="Relay dashboard, demonstration data: enrolled parents, attendance, fidelity to the guide, certificates."></div><figcaption><b><span lang="fr">Tableau de bord du relais</span><span lang="en">Relay dashboard</span></b><span lang="fr">Calculé sur l'appareil, sans réseau</span><span lang="en">Computed on the device, offline</span></figcaption></figure>
+          <figure><div class="tel"><img src="img/terrain-tableau.webp" width="432" height="960" loading="lazy" decoding="async" alt="Tableau de bord du relais (espace de démonstration) : parents inscrits, assiduité, fidélité au guide, certificats." data-alt-en="Relay dashboard (demo workspace): enrolled parents, attendance, fidelity to the guide, certificates."></div><figcaption><b><span lang="fr">Tableau de bord du relais</span><span lang="en">Relay dashboard</span></b><span lang="fr">Calculé sur l'appareil, sans réseau</span><span lang="en">Computed on the device, offline</span></figcaption></figure>
           <figure><div class="tel"><img src="img/terrain-certificats.webp" width="432" height="960" loading="lazy" decoding="async" alt="Fin de séance : séance signée et enregistrée, règle du certificat." data-alt-en="End of session: session signed and saved, certificate rule."></div><figcaption><b><span lang="fr">Fidélité et certificats</span><span lang="en">Fidelity &amp; certificates</span></b><span lang="fr">Mesurés, pas cochés de mémoire</span><span lang="en">Measured, not ticked from memory</span></figcaption></figure>
         </div>
         <p class="galerie-aide" aria-hidden="true"><svg class="icone" style="width:1.1em;height:1.1em"><use href="#i-fleche"/></svg><span lang="fr">Faites défiler les écrans</span><span lang="en">Scroll the screens</span></p>
@@ -778,11 +935,11 @@ a.brique:hover{transform:translate(-3px,-3px);box-shadow:var(--ombre)}
           <li class="r"><svg class="icone" aria-hidden="true"><use href="#i-ok"/></svg><span lang="fr">Recherche et reconnaissance vocale en local&nbsp;: <b>0&nbsp;FCFA d'IA par appel</b>.</span><span lang="en">Search and speech recognition run locally: <b>0 FCFA of AI per call</b>.</span></li>
           <li class="r"><svg class="icone" aria-hidden="true"><use href="#i-ok"/></svg><span lang="fr">Hors du guide&nbsp;: « je ne sais pas ». Danger&nbsp;: <b>mise en relation avec un travailleur social</b>.</span><span lang="en">Outside the guide: “I don't know”. Danger: <b>referral to a social worker</b>.</span></li>
         </ul>
-        <div class="boutons r"><a class="bouton safran" href="https://tokam-voix.vercel.app"><svg class="icone" aria-hidden="true"><use href="#i-tel"/></svg><span lang="fr">Essayer TOKAM Voix</span><span lang="en">Try TOKAM Voice</span></a></div>
-        <p class="statut r"><span lang="fr">Le simulateur reproduit le parcours exact d'un appel. Le passage sur un numéro court demande l'accord de MTN et d'Orange&nbsp;; en attendant, notes vocales et rappel par le relais. Pidgin et anglais&nbsp;: à enregistrer avec TOKAM Studio.</span><span lang="en">The simulator reproduces the exact call flow. A real short code requires MTN and Orange approval; meanwhile, voice notes and call-backs by the relay. Pidgin and English: to be recorded with TOKAM Studio.</span></p>
+        <div class="boutons r"><a class="bouton safran" href="{{VOIX}}"><svg class="icone" aria-hidden="true"><use href="#i-tel"/></svg><span lang="fr">Essayer TOKAM Voix</span><span lang="en">Try TOKAM Voice</span></a></div>
+        <p class="statut r"><span lang="fr">Dans le navigateur, TOKAM Voix suit exactement le parcours d'un appel. L'ouverture d'un numéro court dépend des opérateurs MTN et Orange&nbsp;; d'ici là, notes vocales et rappel par le relais. Pidgin et anglais&nbsp;: enregistrements à venir avec TOKAM Studio.</span><span lang="en">In the browser, TOKAM Voice follows the exact flow of a call. Opening a short code depends on the operators MTN and Orange; until then, voice notes and call-backs by the relay. Pidgin and English: recordings coming with TOKAM Studio.</span></p>
       </div>
-      <a class="cadre-lien r" href="https://tokam-voix.vercel.app">
-        <div class="nav-cadre v"><div class="barre-nav"><i></i><i></i><i></i><span class="url">tokam-voix.vercel.app</span></div><img src="img/voix-reponse-yemba.webp" width="1200" height="750" loading="lazy" decoding="async" alt="TOKAM Voix : simulateur d'appel ; réponse en yemba à « Faut-il frapper un enfant qui désobéit ? », voix humaine enregistrée, fidèle au guide MINPROFF module 8, page 89." data-alt-en="TOKAM Voice: call simulator; Yemba answer to “Should I hit a child who disobeys?”, recorded human voice, faithful to the MINPROFF guide, module 8, page 89."></div>
+      <a class="cadre-lien r" href="{{VOIX}}">
+        <div class="nav-cadre v"><div class="barre-nav"><i></i><i></i><i></i><span class="url">{{VOIX_HOTE}}</span></div><img src="img/voix-reponse-yemba.webp" width="1200" height="750" loading="lazy" decoding="async" alt="TOKAM Voix dans le navigateur : réponse en yemba à « Faut-il frapper un enfant qui désobéit ? », voix humaine enregistrée, fidèle au guide MINPROFF module 8, page 89." data-alt-en="TOKAM Voice in the browser: Yemba answer to “Should I hit a child who disobeys?”, recorded human voice, faithful to the MINPROFF guide, module 8, page 89."></div>
       </a>
     </div>
 
@@ -798,7 +955,7 @@ a.brique:hover{transform:translate(-3px,-3px);box-shadow:var(--ombre)}
           <li class="r"><span lang="fr">Un second locuteur écoute et valide.</span><span lang="en">A second speaker listens and validates.</span></li>
           <li class="r"><span lang="fr">L'enregistrement entre au corpus, avec sa transcription et le consentement.</span><span lang="en">The recording joins the corpus, with its transcript and consent.</span></li>
         </ol>
-        <p class="statut r"><span lang="fr">Statut&nbsp;: le mécanisme est démontré par la séance d'enregistrement du corpus actuel (fiche, consentement, nommage, validation)&nbsp;; l'interface web dédiée est en cours de conception.</span><span lang="en">Status: the mechanism is demonstrated by the current corpus recording session (script, consent, naming, validation); the dedicated web interface is being designed.</span></p>
+        <p class="statut r"><span lang="fr">Le corpus actuel a été enregistré selon ce protocole (fiche, consentement, nommage, double écoute). L'interface web de TOKAM Studio arrive ensuite.</span><span lang="en">The current corpus was recorded with this protocol (script, consent, naming, double listening). The TOKAM Studio web interface comes next.</span></p>
       </div>
     </div>
 
@@ -811,12 +968,12 @@ a.brique:hover{transform:translate(-3px,-3px);box-shadow:var(--ombre)}
       </div>
       <div class="duo">
         <figure class="r">
-          <a class="cadre-lien" href="https://tokam-plateforme.vercel.app/cours"><div class="nav-cadre"><div class="barre-nav"><i></i><i></i><i></i><span class="url">tokam-plateforme.vercel.app/cours</span></div><img src="img/plateforme-cours.webp" width="1200" height="833" loading="lazy" decoding="async" alt="Espace cours : les modules du guide officiel, avec durée, pages et nombre de séquences." data-alt-en="Course space: the official guide's modules, with duration, pages and number of sequences."></div></a>
+          <a class="cadre-lien" href="{{PLATEFORME}}/cours"><div class="nav-cadre"><div class="barre-nav"><i></i><i></i><i></i><span class="url">{{PLATEFORME_HOTE}}/cours</span></div><img src="img/plateforme-cours.webp" width="1200" height="833" loading="lazy" decoding="async" alt="Espace cours : les modules du guide officiel, avec durée, pages et nombre de séquences." data-alt-en="Course space: the official guide's modules, with duration, pages and number of sequences."></div></a>
           <figcaption><b><span lang="fr">Espace cours</span><span lang="en">Course space</span></b><span lang="fr">Les 13 séances du guide, 111 séquences, 57 fiches parent. Mode relais (déroulé minuté) et mode parent (fiches à écouter).</span><span lang="en">The guide's 13 sessions, 111 sequences, 57 parent cards. Relay mode (timed run-through) and parent mode (cards to listen to).</span></figcaption>
         </figure>
         <figure class="r">
-          <a class="cadre-lien" href="https://tokam-plateforme.vercel.app/pilotage"><span class="badge-demo"><span lang="fr">Données de démonstration</span><span lang="en">Demonstration data</span></span><div class="nav-cadre"><div class="barre-nav"><i></i><i></i><i></i><span class="url">tokam-plateforme.vercel.app/pilotage</span></div><img src="img/plateforme-pilotage.webp" width="1200" height="833" loading="lazy" decoding="async" alt="Tableau de bord de pilotage, données de démonstration : parents inscrits, atteints, relais actifs, séances tenues, assiduité, certificats, fidélité, coût par parent." data-alt-en="Monitoring dashboard, demonstration data: enrolled and reached parents, active relays, sessions held, attendance, certificates, fidelity, cost per parent."></div></a>
-          <figcaption><b><span lang="fr">Tableau de bord de pilotage</span><span lang="en">Monitoring dashboard</span></b><span lang="fr">Les chiffres affichés sont des données de démonstration, construites sur le pilote prévu&nbsp;: ce ne sont pas des résultats réels.</span><span lang="en">The figures shown are demonstration data modelled on the planned pilot: they are not real results.</span></figcaption>
+          <a class="cadre-lien" href="{{PLATEFORME}}/pilotage"><span class="badge-demo"><span lang="fr">Espace de démonstration</span><span lang="en">Demo workspace</span></span><div class="nav-cadre"><div class="barre-nav"><i></i><i></i><i></i><span class="url">{{PLATEFORME_HOTE}}/pilotage</span></div><img src="img/plateforme-pilotage.webp" width="1200" height="833" loading="lazy" decoding="async" alt="Tableau de bord de pilotage (espace de démonstration) : parents inscrits, atteints, relais actifs, séances tenues, assiduité, certificats, fidélité, coût par parent." data-alt-en="Monitoring dashboard (demo workspace): enrolled and reached parents, active relays, sessions held, attendance, certificates, fidelity, cost per parent."></div></a>
+          <figcaption><b><span lang="fr">Tableau de bord de pilotage</span><span lang="en">Monitoring dashboard</span></b><span lang="fr">Entonnoir, assiduité, carte des communes, équité, alertes. Capture de l'espace de démonstration de la Menoua&nbsp;: chiffres d'exemple.</span><span lang="en">Funnel, attendance, map of communes, equity, alerts. Screenshot of the Menoua demo workspace: sample figures.</span></figcaption>
         </figure>
       </div>
       <ul class="indicateurs" aria-label="Indicateurs suivis">
@@ -832,8 +989,8 @@ a.brique:hover{transform:translate(-3px,-3px);box-shadow:var(--ombre)}
         <li class="r"><svg class="icone" aria-hidden="true"><use href="#i-ok"/></svg><span lang="fr">Export CSV agrégé et anonymisé</span><span lang="en">Aggregated, anonymised CSV export</span></li>
       </ul>
       <div class="boutons r">
-        <a class="bouton" href="https://tokam-plateforme.vercel.app/cours"><svg class="icone" aria-hidden="true"><use href="#i-livre"/></svg><span lang="fr">Ouvrir l'espace cours</span><span lang="en">Open the course space</span></a>
-        <a class="bouton clair" href="https://tokam-plateforme.vercel.app/pilotage"><svg class="icone" aria-hidden="true"><use href="#i-graph"/></svg><span lang="fr">Ouvrir le tableau de bord</span><span lang="en">Open the dashboard</span></a>
+        <a class="bouton" href="{{PLATEFORME}}/cours"><svg class="icone" aria-hidden="true"><use href="#i-livre"/></svg><span lang="fr">Ouvrir l'espace cours</span><span lang="en">Open the course space</span></a>
+        <a class="bouton clair" href="{{PLATEFORME}}/pilotage"><svg class="icone" aria-hidden="true"><use href="#i-graph"/></svg><span lang="fr">Ouvrir le tableau de bord</span><span lang="en">Open the dashboard</span></a>
       </div>
     </div>
   </div>
@@ -854,19 +1011,19 @@ a.brique:hover{transform:translate(-3px,-3px);box-shadow:var(--ombre)}
     </p>
 
     <ol class="seances">
-      <li class="r"><a class="seance int" href="https://tokam-plateforme.vercel.app/cours/0"><span class="no"><span lang="fr">Intro</span><span lang="en">Intro</span></span><h3><span lang="fr">Session introductive&nbsp;: présentation, règles, groupes de soutien</span><span lang="en">Introductory session: presentation, rules, support groups</span></h3><svg class="icone lien-m" aria-hidden="true"><use href="#i-fleche"/></svg></a></li>
-      <li class="r"><a class="seance" href="https://tokam-plateforme.vercel.app/cours/1"><span class="no">1</span><h3><span lang="fr">La perception de l'enfance, dont les enfants en situation de handicap</span><span lang="en">Perceptions of childhood, including children with disabilities</span></h3><svg class="icone lien-m" aria-hidden="true"><use href="#i-fleche"/></svg></a></li>
-      <li class="r"><a class="seance" href="https://tokam-plateforme.vercel.app/cours/2"><span class="no">2</span><h3><span lang="fr">Rôle des familles et des communautés dans le bien-être et la protection de l'enfant</span><span lang="en">The role of families and communities in child well-being and protection</span></h3><svg class="icone lien-m" aria-hidden="true"><use href="#i-fleche"/></svg></a></li>
-      <li class="r"><a class="seance" href="https://tokam-plateforme.vercel.app/cours/3"><span class="no">3</span><h3><span lang="fr">Développement de l'enfant, pratiques parentales, enregistrement des naissances</span><span lang="en">Child development, parenting practices, birth registration</span></h3><svg class="icone lien-m" aria-hidden="true"><use href="#i-fleche"/></svg></a></li>
-      <li class="r"><a class="seance" href="https://tokam-plateforme.vercel.app/cours/4"><span class="no">4</span><h3><span lang="fr">Les 1000 premiers jours (1)&nbsp;: capital humain, nutrition</span><span lang="en">The first 1,000 days (1): human capital, nutrition</span></h3><svg class="icone lien-m" aria-hidden="true"><use href="#i-fleche"/></svg></a></li>
-      <li class="r"><a class="seance" href="https://tokam-plateforme.vercel.app/cours/4b"><span class="no">4b</span><h3><span lang="fr">Les 1000 premiers jours (2)&nbsp;: vaccination, hygiène des mains, eau, paludisme</span><span lang="en">The first 1,000 days (2): vaccination, handwashing, water, malaria</span></h3><svg class="icone lien-m" aria-hidden="true"><use href="#i-fleche"/></svg></a></li>
-      <li class="r"><a class="seance" href="https://tokam-plateforme.vercel.app/cours/5"><span class="no">5</span><h3><span lang="fr">Budget familial&nbsp;: prioriser les besoins de l'enfant</span><span lang="en">Family budget: prioritising the child's needs</span></h3><svg class="icone lien-m" aria-hidden="true"><use href="#i-fleche"/></svg></a></li>
-      <li class="r"><a class="seance" href="https://tokam-plateforme.vercel.app/cours/6"><span class="no">6</span><h3><span lang="fr">Prendre soin de soi pour prendre soin des autres</span><span lang="en">Caring for yourself to care for others</span></h3><svg class="icone lien-m" aria-hidden="true"><use href="#i-fleche"/></svg></a></li>
-      <li class="r"><a class="seance" href="https://tokam-plateforme.vercel.app/cours/7"><span class="no">7</span><h3><span lang="fr">Communiquer avec les enfants selon leur âge</span><span lang="en">Communicating with children according to their age</span></h3><svg class="icone lien-m" aria-hidden="true"><use href="#i-fleche"/></svg></a></li>
-      <li class="r"><a class="seance vitrine" href="https://tokam-plateforme.vercel.app/cours/8"><span class="no">8</span><h3><span lang="fr">Discipline positive — le module de la voix yemba</span><span lang="en">Positive discipline — the module with the Yemba voice</span></h3><svg class="icone lien-m" aria-hidden="true"><use href="#i-fleche"/></svg></a></li>
-      <li class="r"><a class="seance" href="https://tokam-plateforme.vercel.app/cours/9"><span class="no">9</span><h3><span lang="fr">Pratiques néfastes contre les enfants</span><span lang="en">Harmful practices against children</span></h3><svg class="icone lien-m" aria-hidden="true"><use href="#i-fleche"/></svg></a></li>
-      <li class="r"><a class="seance" href="https://tokam-plateforme.vercel.app/cours/10"><span class="no">10</span><h3><span lang="fr">Accompagner son enfant face aux défis de l'adolescence</span><span lang="en">Supporting your child through the challenges of adolescence</span></h3><svg class="icone lien-m" aria-hidden="true"><use href="#i-fleche"/></svg></a></li>
-      <li class="r"><a class="seance fin" href="https://tokam-plateforme.vercel.app/cours/11"><span class="no"><span lang="fr">Fin</span><span lang="en">End</span></span><h3><span lang="fr">Module de fin&nbsp;: engagement, ouvert aux conjoints, aux enfants et à la communauté</span><span lang="en">Closing module: commitment, open to spouses, children and the community</span></h3><svg class="icone lien-m" aria-hidden="true"><use href="#i-fleche"/></svg></a></li>
+      <li class="r"><a class="seance int" href="{{PLATEFORME}}/cours/0"><span class="no"><span lang="fr">Intro</span><span lang="en">Intro</span></span><h3><span lang="fr">Session introductive&nbsp;: présentation, règles, groupes de soutien</span><span lang="en">Introductory session: presentation, rules, support groups</span></h3><svg class="icone lien-m" aria-hidden="true"><use href="#i-fleche"/></svg></a></li>
+      <li class="r"><a class="seance" href="{{PLATEFORME}}/cours/1"><span class="no">1</span><h3><span lang="fr">La perception de l'enfance, dont les enfants en situation de handicap</span><span lang="en">Perceptions of childhood, including children with disabilities</span></h3><svg class="icone lien-m" aria-hidden="true"><use href="#i-fleche"/></svg></a></li>
+      <li class="r"><a class="seance" href="{{PLATEFORME}}/cours/2"><span class="no">2</span><h3><span lang="fr">Rôle des familles et des communautés dans le bien-être et la protection de l'enfant</span><span lang="en">The role of families and communities in child well-being and protection</span></h3><svg class="icone lien-m" aria-hidden="true"><use href="#i-fleche"/></svg></a></li>
+      <li class="r"><a class="seance" href="{{PLATEFORME}}/cours/3"><span class="no">3</span><h3><span lang="fr">Développement de l'enfant, pratiques parentales, enregistrement des naissances</span><span lang="en">Child development, parenting practices, birth registration</span></h3><svg class="icone lien-m" aria-hidden="true"><use href="#i-fleche"/></svg></a></li>
+      <li class="r"><a class="seance" href="{{PLATEFORME}}/cours/4"><span class="no">4</span><h3><span lang="fr">Les 1000 premiers jours (1)&nbsp;: capital humain, nutrition</span><span lang="en">The first 1,000 days (1): human capital, nutrition</span></h3><svg class="icone lien-m" aria-hidden="true"><use href="#i-fleche"/></svg></a></li>
+      <li class="r"><a class="seance" href="{{PLATEFORME}}/cours/4b"><span class="no">4b</span><h3><span lang="fr">Les 1000 premiers jours (2)&nbsp;: vaccination, hygiène des mains, eau, paludisme</span><span lang="en">The first 1,000 days (2): vaccination, handwashing, water, malaria</span></h3><svg class="icone lien-m" aria-hidden="true"><use href="#i-fleche"/></svg></a></li>
+      <li class="r"><a class="seance" href="{{PLATEFORME}}/cours/5"><span class="no">5</span><h3><span lang="fr">Budget familial&nbsp;: prioriser les besoins de l'enfant</span><span lang="en">Family budget: prioritising the child's needs</span></h3><svg class="icone lien-m" aria-hidden="true"><use href="#i-fleche"/></svg></a></li>
+      <li class="r"><a class="seance" href="{{PLATEFORME}}/cours/6"><span class="no">6</span><h3><span lang="fr">Prendre soin de soi pour prendre soin des autres</span><span lang="en">Caring for yourself to care for others</span></h3><svg class="icone lien-m" aria-hidden="true"><use href="#i-fleche"/></svg></a></li>
+      <li class="r"><a class="seance" href="{{PLATEFORME}}/cours/7"><span class="no">7</span><h3><span lang="fr">Communiquer avec les enfants selon leur âge</span><span lang="en">Communicating with children according to their age</span></h3><svg class="icone lien-m" aria-hidden="true"><use href="#i-fleche"/></svg></a></li>
+      <li class="r"><a class="seance vitrine" href="{{PLATEFORME}}/cours/8"><span class="no">8</span><h3><span lang="fr">Discipline positive — le module de la voix yemba</span><span lang="en">Positive discipline — the module with the Yemba voice</span></h3><svg class="icone lien-m" aria-hidden="true"><use href="#i-fleche"/></svg></a></li>
+      <li class="r"><a class="seance" href="{{PLATEFORME}}/cours/9"><span class="no">9</span><h3><span lang="fr">Pratiques néfastes contre les enfants</span><span lang="en">Harmful practices against children</span></h3><svg class="icone lien-m" aria-hidden="true"><use href="#i-fleche"/></svg></a></li>
+      <li class="r"><a class="seance" href="{{PLATEFORME}}/cours/10"><span class="no">10</span><h3><span lang="fr">Accompagner son enfant face aux défis de l'adolescence</span><span lang="en">Supporting your child through the challenges of adolescence</span></h3><svg class="icone lien-m" aria-hidden="true"><use href="#i-fleche"/></svg></a></li>
+      <li class="r"><a class="seance fin" href="{{PLATEFORME}}/cours/11"><span class="no"><span lang="fr">Fin</span><span lang="en">End</span></span><h3><span lang="fr">Module de fin&nbsp;: engagement, ouvert aux conjoints, aux enfants et à la communauté</span><span lang="en">Closing module: commitment, open to spouses, children and the community</span></h3><svg class="icone lien-m" aria-hidden="true"><use href="#i-fleche"/></svg></a></li>
     </ol>
 
     <div class="chiffres-cours">
@@ -923,7 +1080,7 @@ a.brique:hover{transform:translate(-3px,-3px);box-shadow:var(--ombre)}
           <li><span lang="fr">Pidgin</span><span lang="en">Pidgin</span> <small><span lang="fr">· à enregistrer</span><span lang="en">· to record</span></small></li>
           <li><span lang="fr">Anglais</span><span lang="en">English</span> <small><span lang="fr">· à enregistrer</span><span lang="en">· to record</span></small></li>
         </ul>
-        <p><span lang="fr">Le pidgin traverse la frontière anglophone et francophone&nbsp;; le yemba est la langue de la Menoua, celle du pilote. Les polices Noto écrivent correctement les caractères et les tons des langues camerounaises.</span><span lang="en">Pidgin crosses the English/French-speaking divide; Yemba is the language of the Menoua, where the pilot runs. Noto fonts correctly render the characters and tones of Cameroonian languages.</span></p>
+        <p><span lang="fr">Le pidgin traverse la frontière anglophone et francophone&nbsp;; le yemba est la langue de la Menoua, où commence le déploiement. Les polices Noto écrivent correctement les caractères et les tons des langues camerounaises.</span><span lang="en">Pidgin crosses the English/French-speaking divide; Yemba is the language of the Menoua, where roll-out begins. Noto fonts correctly render the characters and tones of Cameroonian languages.</span></p>
       </div>
       <div class="pilier alerte r">
         <div class="tete"><span style="background:var(--brique)"><svg class="icone" aria-hidden="true"><use href="#i-bouclier"/></svg></span><h3><span lang="fr">Protection de l'enfance</span><span lang="en">Child protection</span></h3></div>
@@ -945,8 +1102,8 @@ a.brique:hover{transform:translate(-3px,-3px);box-shadow:var(--ombre)}
 <section class="section sombre" id="impact" aria-labelledby="titre-impact">
   <div class="conteneur">
     <p class="chapitre r"><b>5</b><span lang="fr">Impact, coût, durabilité</span><span lang="en">Impact, cost, sustainability</span></p>
-    <h2 class="titre-section r" id="titre-impact"><span lang="fr">Un pilote de trois mois, <span class="surligne">chez nous, dans la Menoua.</span></span><span lang="en">A three-month pilot, <span class="surligne">at home, in the Menoua.</span></span></h2>
-    <p class="chapeau r"><span lang="fr">Le produit existe déjà&nbsp;: le pilote finance l'extension et le terrain, pas l'invention. Trois mois à compter du démarrage, dans trois communes de la Menoua (région de l'Ouest).</span><span lang="en">The product already exists: the pilot funds roll-out and fieldwork, not invention. Three months from launch, in three communes of the Menoua (West region).</span></p>
+    <h2 class="titre-section r" id="titre-impact"><span lang="fr">Premier déploiement&nbsp;: <span class="surligne">trois mois, dans la Menoua.</span></span><span lang="en">First roll-out: <span class="surligne">three months, in the Menoua.</span></span></h2>
+    <p class="chapeau r"><span lang="fr">Le logiciel existe et fonctionne&nbsp;: le premier déploiement finance le terrain, pas l'invention. Trois mois dans trois communes de la Menoua (région de l'Ouest), puis la région, puis le pays.</span><span lang="en">The software exists and works: the first roll-out funds fieldwork, not invention. Three months in three communes of the Menoua (West region), then the region, then the country.</span></p>
     <div class="pilote">
       <div class="r"><b data-compte="3">3</b><span lang="fr">communes</span><span lang="en">communes</span></div>
       <div class="r"><b data-compte="60">60</b><span lang="fr">relais formés</span><span lang="en">trained relays</span></div>
@@ -954,7 +1111,7 @@ a.brique:hover{transform:translate(-3px,-3px);box-shadow:var(--ombre)}
       <div class="r"><b data-compte="12">12</b><span lang="fr">semaines</span><span lang="en">weeks</span></div>
       <div class="r"><b><span lang="fr">≈&nbsp;<span data-compte="1700">1&nbsp;700</span></span><span lang="en">≈&nbsp;<span data-compte="1700" data-format="en">1,700</span></span></b><span lang="fr">certificats attendus (hypothèse prudente&nbsp;: 70&nbsp;% d'assiduité complète)</span><span lang="en">expected certificates (cautious assumption: 70% full attendance)</span></div>
     </div>
-    <p class="communes r"><span lang="fr">Communes pilotes&nbsp;: Dschang, Penka-Michel, Santchou.</span><span lang="en">Pilot communes: Dschang, Penka-Michel, Santchou.</span></p>
+    <p class="communes r"><span lang="fr">Premières communes&nbsp;: Dschang, Penka-Michel, Santchou.</span><span lang="en">First communes: Dschang, Penka-Michel, Santchou.</span></p>
 
     <div class="couts" style="color:var(--encre)">
       <div class="cout fort r"><b><span lang="fr">2&nbsp;093</span><span lang="en">2,093</span><small>FCFA</small></b><p><span lang="fr">par parent, développement compris (5&nbsp;024&nbsp;000 ÷ 2&nbsp;400)</span><span lang="en">per parent, development included (5,024,000 ÷ 2,400)</span></p></div>
@@ -964,31 +1121,31 @@ a.brique:hover{transform:translate(-3px,-3px);box-shadow:var(--ombre)}
     </div>
 
     <div class="budget r" style="color:var(--encre)">
-      <div class="total"><span><span lang="fr">Budget du pilote soumis</span><span lang="en">Submitted pilot budget</span></span><b><span lang="fr">5&nbsp;024&nbsp;000 FCFA</span><span lang="en">5,024,000 FCFA</span></b></div>
+      <div class="total"><span><span lang="fr">Budget du premier déploiement</span><span lang="en">First roll-out budget</span></span><b><span lang="fr">5&nbsp;024&nbsp;000 FCFA</span><span lang="en">5,024,000 FCFA</span></b></div>
       <div class="empile" aria-hidden="true"><i style="--v:2240"></i><i style="--v:2545"></i><i style="--v:239"></i></div>
       <ul class="legende">
         <li><span><b><span lang="fr">2&nbsp;240&nbsp;000</span><span lang="en">2,240,000</span></b> — <span lang="fr">développement, payé une fois&nbsp;: application, corpus audio en 3 langues, 60 kits d'images</span><span lang="en">development, paid once: app, audio corpus in 3 languages, 60 picture kits</span></span></li>
         <li><span><b><span lang="fr">2&nbsp;545&nbsp;000</span><span lang="en">2,545,000</span></b> — <span lang="fr">déploiement et fonctionnement&nbsp;: dont supervision clinique par un psychologue (600&nbsp;000) et formation des 60 relais (550&nbsp;000)</span><span lang="en">deployment and operations: incl. clinical supervision by a psychologist (600,000) and training of 60 relays (550,000)</span></span></li>
         <li><span><b><span lang="fr">239&nbsp;000</span><span lang="en">239,000</span></b> — <span lang="fr">imprévus (5&nbsp;%), jamais pris sur la supervision clinique, l'accessibilité ou la validation des contenus</span><span lang="en">contingency (5%), never taken from clinical supervision, accessibility or content validation</span></span></li>
       </ul>
-      <p class="note-budget"><span lang="fr">En plus, environ 2&nbsp;000&nbsp;000 FCFA apportés en nature par le porteur&nbsp;: le prototype déjà développé, le serveur, le matériel de prise de son.</span><span lang="en">In addition, about 2,000,000 FCFA contributed in kind by the project lead: the existing prototype, the server, the recording equipment.</span></p>
+      <p class="note-budget"><span lang="fr">En plus, environ 2&nbsp;000&nbsp;000 FCFA apportés en nature par l'équipe&nbsp;: le logiciel déjà développé, le serveur, le matériel de prise de son.</span><span lang="en">In addition, about 2,000,000 FCFA contributed in kind by the team: the software already built, the server, the recording equipment.</span></p>
     </div>
 
     <div class="durable" style="color:var(--encre)">
       <div class="r">
         <h3><span lang="fr">Un bien public numérique</span><span lang="en">A digital public good</span></h3>
         <ul class="liste-ok">
-          <li><svg class="icone" aria-hidden="true"><use href="#i-ok"/></svg><span lang="fr">Code destiné à être publié sous licence ouverte&nbsp;: le MINPROFF pourra le faire tourner, le modifier, le confier à une autre équipe.</span><span lang="en">Code intended to be released under an open licence: MINPROFF will be able to run it, modify it, hand it to another team.</span></li>
+          <li><svg class="icone" aria-hidden="true"><use href="#i-ok"/></svg><span lang="fr">Code source ouvert, sous licence MIT, <a href="{{DEPOT}}">public sur GitHub</a>&nbsp;: le MINPROFF peut le faire tourner, le modifier, le confier à une autre équipe.</span><span lang="en">Open-source code under the MIT licence, <a href="{{DEPOT}}">public on GitHub</a>: MINPROFF can run it, modify it, hand it to another team.</span></li>
           <li><svg class="icone" aria-hidden="true"><use href="#i-ok"/></svg><span lang="fr">Le corpus audio appartient au programme national.</span><span lang="en">The audio corpus belongs to the national programme.</span></li>
           <li><svg class="icone" aria-hidden="true"><use href="#i-ok"/></svg><span lang="fr">Hébergeur visé à terme&nbsp;: le MINPROFF, avec l'appui technique de l'UNICEF.</span><span lang="en">Long-term host: MINPROFF, with UNICEF technical support.</span></li>
         </ul>
       </div>
       <div class="r">
-        <h3><span lang="fr">Qui paie après le pilote&nbsp;?</span><span lang="en">Who pays after the pilot?</span></h3>
+        <h3><span lang="fr">Qui paie ensuite&nbsp;?</span><span lang="en">Who pays next?</span></h3>
         <ul class="liste-ok">
           <li><svg class="icone" aria-hidden="true"><use href="#i-ok"/></svg><span lang="fr">Coûts récurrents faibles&nbsp;: hébergement et sauvegardes de l'ordre de 200&nbsp;000 à 240&nbsp;000 FCFA par an, minutes vocales selon l'usage.</span><span lang="en">Low recurring costs: hosting and backups around 200,000–240,000 FCFA a year, voice minutes as used.</span></li>
           <li><svg class="icone" aria-hidden="true"><use href="#i-ok"/></svg><span lang="fr">Budget du programme national, communes (initiative Communes amies des enfants), programmes de protection existants.</span><span lang="en">National programme budget, communes (Child-Friendly Communes initiative), existing protection programmes.</span></li>
-          <li><svg class="icone" aria-hidden="true"><use href="#i-ok"/></svg><span lang="fr">Engagement du porteur&nbsp;: maintenir le service au moins 12 mois après le pilote, le temps du transfert.</span><span lang="en">Lead's commitment: maintain the service for at least 12 months after the pilot, during hand-over.</span></li>
+          <li><svg class="icone" aria-hidden="true"><use href="#i-ok"/></svg><span lang="fr">Engagement de l'équipe&nbsp;: maintenir le service au moins 12 mois après le premier déploiement, le temps du transfert.</span><span lang="en">Team commitment: maintain the service for at least 12 months after the first roll-out, during hand-over.</span></li>
         </ul>
       </div>
     </div>
@@ -1010,26 +1167,26 @@ a.brique:hover{transform:translate(-3px,-3px);box-shadow:var(--ombre)}
 </section>
 
 <!-- ============================== PORTEUR ============================== -->
-<section class="section" id="porteur" aria-labelledby="titre-porteur">
+<section class="section" id="equipe" aria-labelledby="titre-porteur">
   <div class="conteneur">
-    <p class="chapitre r"><b>6</b><span lang="fr">Le porteur</span><span lang="en">The project lead</span></p>
+    <p class="chapitre r"><b>6</b><span lang="fr">L'équipe</span><span lang="en">The team</span></p>
     <h2 class="titre-section r" id="titre-porteur"><span lang="fr">Fait à Dschang, <span class="surligne">par quelqu'un qui parle yemba.</span></span><span lang="en">Made in Dschang, <span class="surligne">by a Yemba speaker.</span></span></h2>
     <div class="porteur">
       <div class="r">
         <div class="carte-porteur">
-          <div class="haut"><span class="monogramme" aria-hidden="true">JNK</span><div><h3>Jelf NGUIMDO KENFACK</h3><p style="margin-top:6px;opacity:.9"><span lang="fr">Porteur du projet, développeur</span><span lang="en">Project lead, developer</span></p></div></div>
+          <div class="haut"><span class="monogramme" aria-hidden="true">JNK</span><div><h3>Jelf NGUIMDO KENFACK</h3><p style="margin-top:6px;opacity:.9"><span lang="fr">Fondateur, concepteur et développeur</span><span lang="en">Founder, designer and developer</span></p></div></div>
           <div class="bas">
-            <div><svg class="icone" aria-hidden="true"><use href="#i-route"/></svg><span lang="fr">Vit à Dschang (Menoua, Ouest)&nbsp;: le pilote se fait chez lui.</span><span lang="en">Lives in Dschang (Menoua, West): the pilot happens at home.</span></div>
-            <div><svg class="icone" aria-hidden="true"><use href="#i-micro"/></svg><span lang="fr">Locuteur natif du yemba, la langue du pilote.</span><span lang="en">Native speaker of Yemba, the pilot's language.</span></div>
+            <div><svg class="icone" aria-hidden="true"><use href="#i-route"/></svg><span lang="fr">Vit à Dschang (Menoua, Ouest)&nbsp;: le premier déploiement se fait chez lui.</span><span lang="en">Lives in Dschang (Menoua, West): the first roll-out happens at home.</span></div>
+            <div><svg class="icone" aria-hidden="true"><use href="#i-micro"/></svg><span lang="fr">Locuteur natif du yemba, la langue de la Menoua.</span><span lang="en">Native speaker of Yemba, the language of the Menoua.</span></div>
             <div><svg class="icone" aria-hidden="true"><use href="#i-ecole"/></svg><span lang="fr">Master en intelligence artificielle, Université de Dschang.</span><span lang="en">Master's in artificial intelligence, University of Dschang.</span></div>
-            <div><svg class="icone" aria-hidden="true"><use href="#i-android"/></svg><span lang="fr">A construit seul le prototype d'août en 18 jours, puis la plateforme et TOKAM Voix avec de vraies voix.</span><span lang="en">Built the August prototype alone in 18 days, then the platform and TOKAM Voice with real voices.</span></div>
+            <div><svg class="icone" aria-hidden="true"><use href="#i-android"/></svg><span lang="fr">A conçu et développé TOKAM&nbsp;: l'application relais, la plateforme et TOKAM Voix.</span><span lang="en">Designed and built TOKAM: the relay app, the platform and TOKAM Voice.</span></div>
           </div>
         </div>
-        <p class="voix-unique"><span lang="fr">Aujourd'hui, le corpus ne contient qu'une voix, la sienne&nbsp;: aucune voix n'entre au corpus sans consentement enregistré. Le corpus du pilote sera enregistré par des mères et des pères de la Menoua.</span><span lang="en">Today the corpus holds a single voice, his own: no voice enters the corpus without recorded consent. The pilot corpus will be recorded by mothers and fathers from the Menoua.</span></p>
+        <p class="voix-unique"><span lang="fr">Aujourd'hui, le corpus ne contient qu'une voix, la sienne&nbsp;: aucune voix n'entre au corpus sans consentement enregistré. Le corpus du déploiement sera enregistré par des mères et des pères de la Menoua.</span><span lang="en">Today the corpus holds a single voice, his own: no voice enters the corpus without recorded consent. The roll-out corpus will be recorded by mothers and fathers from the Menoua.</span></p>
       </div>
       <div>
-        <h3 class="r" style="font-size:1.6rem"><span lang="fr">Appuis prévus au plan de travail</span><span lang="en">Support planned in the work plan</span></h3>
-        <p class="r" style="color:var(--gris);margin-top:8px;font-size:1.0625rem"><span lang="fr">Des rôles, pas encore des engagements signés&nbsp;: chacun a sa semaine dans le plan du pilote.</span><span lang="en">Roles, not yet signed commitments: each has its week in the pilot plan.</span></p>
+        <h3 class="r" style="font-size:1.6rem"><span lang="fr">Partenaires de terrain</span><span lang="en">Field partners</span></h3>
+        <p class="r" style="color:var(--gris);margin-top:8px;font-size:1.0625rem"><span lang="fr">Les rôles prévus au plan de déploiement&nbsp;; les engagements se signent au démarrage.</span><span lang="en">Roles planned in the roll-out plan; commitments are signed at launch.</span></p>
         <ul class="appuis" style="margin-top:18px">
           <li class="r"><span><b><span lang="fr">Supervision clinique</span><span lang="en">Clinical supervision</span></b><span class="d"><span lang="fr">Un psychologue&nbsp;: validation des contenus, suivi des alertes</span><span lang="en">A psychologist: content validation, alert follow-up</span></span></span><span class="etat b"><span lang="fr">Budgétée</span><span lang="en">Budgeted</span></span></li>
           <li class="r"><span><b><span lang="fr">MINPROFF, délégation régionale de l'Ouest</span><span lang="en">MINPROFF, West regional delegation</span></b><span class="d"><span lang="fr">Validation du corpus, circuit de référencement avec les centres sociaux</span><span lang="en">Corpus validation, referral pathway with social centres</span></span></span><span class="etat"><span lang="fr">Semaines 1–2</span><span lang="en">Weeks 1–2</span></span></li>
@@ -1048,14 +1205,22 @@ a.brique:hover{transform:translate(-3px,-3px);box-shadow:var(--ombre)}
 <section class="final" aria-labelledby="titre-final">
   <svg class="bulle-deco" aria-hidden="true"><use href="#logo-clair"/></svg>
   <div class="conteneur">
-    <h2 id="titre-final" class="r"><span lang="fr">Tout est en ligne. Essayez.</span><span lang="en">Everything is live. Try it.</span></h2>
-    <p class="r"><span lang="fr">L'espace cours et le tableau de bord sont branchés sur l'application du relais. La voix yemba vous répond au téléphone.</span><span lang="en">The course space and the dashboard are connected to the relay app. The Yemba voice answers you on the phone.</span></p>
+    <h2 id="titre-final" class="r"><span lang="fr">Tout est en ligne. Essayez-le.</span><span lang="en">Everything is live. Try it.</span></h2>
+    <p class="r"><span lang="fr">L'espace cours et le tableau de bord sont branchés sur l'application du relais. La voix yemba vous répond. Une question, un projet de déploiement&nbsp;? Écrivez-nous.</span><span lang="en">The course space and the dashboard are connected to the relay app. The Yemba voice answers you. A question, a roll-out project? Write to us.</span></p>
     <div class="ctas r">
-      <a class="cta" href="https://tokam-plateforme.vercel.app/cours"><span class="ic"><svg class="icone" aria-hidden="true"><use href="#i-livre"/></svg></span><span class="txt"><strong><span lang="fr">Espace cours</span><span lang="en">Course space</span></strong><span class="d"><span lang="fr">13 séances du guide</span><span lang="en">13 guide sessions</span></span></span><svg class="icone fl" aria-hidden="true"><use href="#i-fleche"/></svg></a>
-      <a class="cta" href="https://tokam-plateforme.vercel.app/pilotage"><span class="ic"><svg class="icone" aria-hidden="true"><use href="#i-graph"/></svg></span><span class="txt"><strong><span lang="fr">Tableau de bord</span><span lang="en">Dashboard</span></strong><span class="d"><span lang="fr">Données de démonstration</span><span lang="en">Demonstration data</span></span></span><svg class="icone fl" aria-hidden="true"><use href="#i-fleche"/></svg></a>
-      <a class="cta voix" href="https://tokam-voix.vercel.app"><span class="ic"><svg class="icone" aria-hidden="true"><use href="#i-tel"/></svg></span><span class="txt"><strong><span lang="fr">Essayer TOKAM Voix</span><span lang="en">Try TOKAM Voice</span></strong><span class="d"><span lang="fr">Fonctionne aussi hors ligne</span><span lang="en">Also works offline</span></span></span><svg class="icone fl" aria-hidden="true"><use href="#i-fleche"/></svg></a>
+      <a class="cta" href="{{PLATEFORME}}/cours"><span class="ic"><svg class="icone" aria-hidden="true"><use href="#i-livre"/></svg></span><span class="txt"><strong><span lang="fr">Espace cours</span><span lang="en">Course space</span></strong><span class="d"><span lang="fr">13 séances du guide</span><span lang="en">13 guide sessions</span></span></span><svg class="icone fl" aria-hidden="true"><use href="#i-fleche"/></svg></a>
+      <a class="cta" href="{{PLATEFORME}}/pilotage"><span class="ic"><svg class="icone" aria-hidden="true"><use href="#i-graph"/></svg></span><span class="txt"><strong><span lang="fr">Tableau de bord</span><span lang="en">Dashboard</span></strong><span class="d"><span lang="fr">Le suivi du programme</span><span lang="en">Programme monitoring</span></span></span><svg class="icone fl" aria-hidden="true"><use href="#i-fleche"/></svg></a>
+      <a class="cta voix" href="{{VOIX}}"><span class="ic"><svg class="icone" aria-hidden="true"><use href="#i-tel"/></svg></span><span class="txt"><strong><span lang="fr">Essayer TOKAM Voix</span><span lang="en">Try TOKAM Voice</span></strong><span class="d"><span lang="fr">Fonctionne aussi hors ligne</span><span lang="en">Also works offline</span></span></span><svg class="icone fl" aria-hidden="true"><use href="#i-fleche"/></svg></a>
     </div>
-    <a class="lien-apk" href="https://tokam-plateforme.vercel.app/apk/tokam-terrain-arm64-v8a.apk" download><span class="rond"><svg class="icone" aria-hidden="true"><use href="#i-telecharger"/></svg></span><span><span lang="fr">Télécharger l'application du relais</span><span lang="en">Download the relay app</span><small><span lang="fr">Android 7 et plus · 24 Mo</span><span lang="en">Android 7+ · 24 MB</span></small></span></a>
+    <a class="lien-apk" href="{{APK}}" download><span class="rond"><svg class="icone" aria-hidden="true"><use href="#i-telecharger"/></svg></span><span><span lang="fr">Télécharger l'application du relais</span><span lang="en">Download the relay app</span><small><span lang="fr">Android 7 et plus · 24 Mo</span><span lang="en">Android 7+ · 24 MB</span></small></span></a>
+    <div class="contact r" id="contact">
+      <h3><span lang="fr">Contact</span><span lang="en">Contact</span></h3>
+      <ul>
+        <li><a href="mailto:{{CONTACT}}"><svg class="icone" aria-hidden="true"><use href="#i-courriel"/></svg><span>{{CONTACT}}</span></a></li>
+        <li><span class="sans-lien"><svg class="icone" aria-hidden="true"><use href="#i-route"/></svg><span lang="fr">Dschang, région de l'Ouest, Cameroun</span><span lang="en">Dschang, West region, Cameroon</span></span></li>
+        <li><a href="{{DEPOT}}"><svg class="icone" aria-hidden="true"><use href="#i-code"/></svg><span lang="fr">Code source (GitHub, licence MIT)</span><span lang="en">Source code (GitHub, MIT licence)</span></a></li>
+      </ul>
+    </div>
   </div>
 </section>
 </main>
@@ -1065,36 +1230,46 @@ a.brique:hover{transform:translate(-3px,-3px);box-shadow:var(--ombre)}
     <div class="grille">
       <div>
         <a class="marque" href="#haut"><svg aria-hidden="true"><use href="#logo-clair"/></svg>TOKAM</a>
-        <p class="concours"><span lang="fr">Concours d'innovation « Parentalité positive » — UNICEF Cameroun × MINPROFF. Projet finaliste, présenté par Jelf NGUIMDO KENFACK.</span><span lang="en">“Positive Parenting” Innovation Challenge — UNICEF Cameroon × MINPROFF. Finalist project, presented by Jelf NGUIMDO KENFACK.</span></p>
-        <p class="concours"><span lang="fr">Prototype&nbsp;: les chiffres du tableau de bord sont des données de démonstration. Code destiné à être publié sous licence ouverte.</span><span lang="en">Prototype: dashboard figures are demonstration data. Code intended to be released under an open licence.</span></p>
+        <p class="concours"><span lang="fr">« Parle-lui ». Le programme national de parentalité positive du Cameroun, jusqu'au village&nbsp;: application relais hors ligne, vraies voix camerounaises, espace cours et tableau de bord.</span><span lang="en">“Talk to them”. Cameroon's national positive parenting programme, all the way to the village: offline relay app, real Cameroonian voices, course space and dashboard.</span></p>
       </div>
       <div>
-        <h3><span lang="fr">Essayer</span><span lang="en">Try it</span></h3>
+        <h3><span lang="fr">Produit</span><span lang="en">Product</span></h3>
         <ul>
-          <li><a href="https://tokam-plateforme.vercel.app/cours"><span lang="fr">Espace cours</span><span lang="en">Course space</span></a></li>
-          <li><a href="https://tokam-plateforme.vercel.app/pilotage"><span lang="fr">Tableau de bord</span><span lang="en">Dashboard</span></a></li>
-          <li><a href="https://tokam-voix.vercel.app">TOKAM Voix</a></li>
-          <li><a href="https://tokam-plateforme.vercel.app/apk/tokam-terrain-arm64-v8a.apk" download><span lang="fr">Application relais (APK)</span><span lang="en">Relay app (APK)</span></a></li>
-          <li><a href="https://tokam-plateforme.vercel.app"><span lang="fr">Plateforme</span><span lang="en">Platform</span></a></li>
+          <li><a href="{{PLATEFORME}}/cours"><span lang="fr">Espace cours</span><span lang="en">Course space</span></a></li>
+          <li><a href="{{PLATEFORME}}/pilotage"><span lang="fr">Tableau de bord</span><span lang="en">Dashboard</span></a></li>
+          <li><a href="{{VOIX}}">TOKAM Voix</a></li>
+          <li><a href="{{APK}}" download><span lang="fr">Application relais (Android)</span><span lang="en">Relay app (Android)</span></a></li>
+          <li><a href="{{CONNEXION}}"><span lang="fr">Se connecter</span><span lang="en">Sign in</span></a></li>
         </ul>
       </div>
       <div>
         <h3><span lang="fr">Comprendre</span><span lang="en">Learn</span></h3>
         <ul>
           <li><a href="#probleme"><span lang="fr">Le problème</span><span lang="en">The problem</span></a></li>
-          <li><a href="#solution"><span lang="fr">Les quatre briques</span><span lang="en">The four blocks</span></a></li>
+          <li><a href="#solution"><span lang="fr">Le produit</span><span lang="en">The product</span></a></li>
           <li><a href="#programme"><span lang="fr">Les 13 séances</span><span lang="en">The 13 sessions</span></a></li>
-          <li><a href="#inclusion"><span lang="fr">Inclusion et protection</span><span lang="en">Inclusion &amp; protection</span></a></li>
-          <li><a href="#impact"><span lang="fr">Impact et coût</span><span lang="en">Impact &amp; cost</span></a></li>
+          <li><a href="#inclusion"><span lang="fr">Inclusion et protection</span><span lang="en">Inclusion and protection</span></a></li>
+          <li><a href="#impact"><span lang="fr">Impact et coût</span><span lang="en">Impact and cost</span></a></li>
+        </ul>
+      </div>
+      <div>
+        <h3><span lang="fr">À propos</span><span lang="en">About</span></h3>
+        <ul>
+          <li><a href="/mentions-legales"><span lang="fr">Mentions légales</span><span lang="en">Legal notice</span></a></li>
+          <li><a href="/confidentialite"><span lang="fr">Confidentialité</span><span lang="en">Privacy</span></a></li>
+          <li><a href="/mentions-legales#credits"><span lang="fr">Crédits photo</span><span lang="en">Photo credits</span></a></li>
+          <li><a href="{{DEPOT}}">GitHub</a></li>
+          <li><a href="mailto:{{CONTACT}}"><span lang="fr">Nous écrire</span><span lang="en">Write to us</span></a></li>
         </ul>
       </div>
     </div>
     <div class="bas-pied">
-      <span><span lang="fr">TOKAM — « parle-lui ». Dschang, Cameroun, 2026.</span><span lang="en">TOKAM — “talk to them”. Dschang, Cameroon, 2026.</span></span>
-      <span><span lang="fr">Les logos de l'UNICEF et du MINPROFF ne sont pas utilisés&nbsp;: TOKAM n'est pas un produit officiel de ces institutions.</span><span lang="en">UNICEF and MINPROFF logos are not used: TOKAM is not an official product of these institutions.</span></span>
+      <span><span lang="fr">© 2026 TOKAM · Dschang, Cameroun · code sous licence MIT</span><span lang="en">© 2026 TOKAM · Dschang, Cameroon · MIT-licensed code</span></span>
+      <span><span lang="fr">Finaliste du Concours d'innovation « Parentalité positive » 2026, organisé par l'UNICEF Cameroun et le MINPROFF.</span><span lang="en">Finalist of the 2026 “Positive Parenting” Innovation Challenge, organised by UNICEF Cameroon and MINPROFF.</span></span>
     </div>
   </div>
 </footer>
+
 
 <script>
 (function(){
@@ -1114,6 +1289,7 @@ a.brique:hover{transform:translate(-3px,-3px);box-shadow:var(--ombre)}
       if(!img.dataset.altFr) img.dataset.altFr=img.alt;
       img.alt=l==='en'?img.dataset.altEn:img.dataset.altFr;
     });
+    var ti=d.getElementById('illu-titre'); if(ti&&ti.dataset.fr){var sv=ti.parentNode; ti.textContent=l==='en'?sv.getAttribute('data-label-en'):ti.dataset.fr}
     var j=d.getElementById('jouer'); if(j) majBouton();
   }
   function choisir(l,anime){
@@ -1199,6 +1375,13 @@ a.brique:hover{transform:translate(-3px,-3px);box-shadow:var(--ombre)}
       requestAnimationFrame(pas);
     })},{threshold:.6});
     d.querySelectorAll('[data-compte]').forEach(function(el){ if(el.getBoundingClientRect().top>innerHeight) el.textContent='0'; co.observe(el)});
+  }
+
+  /* ---------- illustration : libellé bilingue, pause hors écran ---------- */
+  var illu=d.querySelector('.illu');
+  if(illu){
+    var tIllu=d.getElementById('illu-titre'); if(tIllu) tIllu.dataset.fr=tIllu.textContent;
+    if('IntersectionObserver' in window) new IntersectionObserver(function(es){illu.classList.toggle('pause',!es[0].isIntersecting)}).observe(illu);
   }
 
   appliquer(initiale);

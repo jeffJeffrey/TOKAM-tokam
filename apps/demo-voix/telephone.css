@@ -111,11 +111,14 @@
 .carte-voix[data-etat='attente-clip'] .progression-clip i { background: repeating-linear-gradient(45deg, var(--safran) 0 8px, #f7c45c 8px 16px); }
 .texte-voix { font-size: 22px; line-height: 1.5; margin: 16px 0 0; min-height: 3em; }
 .texte-voix.sens { color: var(--gris); font-style: italic; }
-.nature-texte { color: var(--gris); font-weight: 700; margin-top: 10px; }
+.nature-texte { display: flex; align-items: center; gap: 8px; color: var(--feuille); font-weight: 700; margin: 14px 0 0; }
+.nature-texte svg { width: 20px; height: 20px; flex: none; }
+.texte-voix.sens { margin-top: 6px; }
 .bandeau-attente { margin-top: 14px; padding: 12px 14px; border-radius: 12px; background: var(--safran-clair); border: 1px dashed var(--safran); display: flex; gap: 10px; align-items: flex-start; }
 .bandeau-attente svg { flex: none; width: 24px; height: 24px; color: #a76c00; }
-.circuit { margin: 16px 0 0; color: var(--gris); display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.circuit { margin: 16px 0 0; color: var(--gris); display: grid; grid-template-columns: auto 1fr auto; gap: 10px; align-items: center; }
 .circuit svg { width: 20px; height: 20px; color: var(--feuille); }
+@media (max-width: 520px) { .circuit { grid-template-columns: auto 1fr; } .circuit .btn-passer { grid-column: 1 / -1; justify-self: end; } }
 .btn-passer { margin-left: auto; min-height: 48px; padding: 6px 16px; border-radius: 12px; border: 2px solid var(--trame); background: #fff; font-weight: 700; }
 
 .parcours { padding: 18px 20px; }
