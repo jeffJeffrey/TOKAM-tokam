@@ -12,6 +12,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:terrain/app/etat_app.dart';
 import 'package:terrain/data/base_locale.dart';
 import 'package:terrain/main.dart';
+import 'package:terrain/ui/acces/portail.dart';
 import 'package:terrain/ui/coquille.dart';
 import 'package:terrain/ui/demarrage.dart';
 
@@ -173,5 +174,77 @@ void main() {
       accueil: const Coquille(ongletInitial: Coquille.suivi),
     );
     await capturer(tester, '24-tableau-de-bord-anglais');
+  });
+
+  testWidgets('connexion, code d activation et code secret', (tester) async {
+    await telephone(tester);
+    Future<void> v3(String nom) async {
+      await tester.pump(const Duration(milliseconds: 900));
+      await expectLater(
+        find.byType(AppTokam),
+        matchesGoldenFile('v3/$nom.png'),
+      );
+    }
+
+    final transport = TransportDeTest()
+      ..reponseConnexion = (
+        statut: 401,
+        corps: '{"erreur":"identifiants"}',
+      );
+    final etat = await demarrerApp(
+      tester,
+      transport: transport,
+      connecte: false,
+      accueil: const Portail(),
+    );
+    await v3('01-connexion');
+    await tester.enterText(
+      find.byKey(const Key('identifiant')),
+      'relais.foto@demo.tokam.app',
+    );
+    await tester.enterText(find.byKey(const Key('motDePasse')), 'secret');
+    await toucher(tester, 'Se connecter');
+    await v3('02-connexion-erreur');
+
+    await toucher(tester, 'Découvrir en démonstration');
+    await v3('03-code-activation-demonstration');
+    await retour(tester);
+
+    transport.reponseConnexion = (
+      statut: 200,
+      corps:
+          '{"cle":"tkd_${'k' * 43}","profil":{"nom":"Relais de Foto (démo)","email":"relais.foto@demo.tokam.app","commune":"Dschang","region":"Ouest","departement":"Menoua","relaisId":"rlB0d2c3e4f5a6b7","espace":"menoua","espaceNom":"Menoua","demonstration":true}}',
+    );
+    await toucher(tester, 'Se connecter');
+    await laisserFiler(tester, tours: 12);
+    for (final c in ['4', '8', '2']) {
+      await tester.tap(find.text(c));
+      await tester.pump();
+    }
+    await v3('04-choisir-code-secret');
+    await tester.tap(find.text('6'));
+    await tester.pump();
+    await tester.tap(find.byIcon(Icons.check_rounded));
+    await laisserFiler(tester);
+    for (final c in ['4', '8', '2', '6']) {
+      await tester.tap(find.text(c));
+      await tester.pump();
+    }
+    await tester.tap(find.byIcon(Icons.check_rounded));
+    await laisserFiler(tester, tours: 10);
+    await v3('05-accueil-connecte');
+
+    await tester.runAsync(etat.verrouiller);
+    await laisserFiler(tester);
+    await tester.tap(find.text('1').last);
+    await tester.pump();
+    await v3('06-verrouille');
+
+    await tester.runAsync(() => etat.deverrouiller('4826'));
+    await laisserFiler(tester);
+    await tester.tap(find.byTooltip('Réglages'));
+    await laisserFiler(tester);
+    await v3('07-reglages-compte');
+    await tester.pumpWidget(const SizedBox());
   });
 }

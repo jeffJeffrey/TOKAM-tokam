@@ -67,6 +67,9 @@ class _EcranEnvoiState extends State<EcranEnvoi> {
         IssueEnvoi.rienAEnvoyer => l.envoiRien,
         IssueEnvoi.horsLigne => l.envoiHorsLigne,
         IssueEnvoi.refuse => l.envoiRefuse(r!.detail),
+        IssueEnvoi.nonConnecte => l.envoiNonConnecte,
+        IssueEnvoi.cleRefusee => l.envoiCleRefusee,
+        IssueEnvoi.compteDesactive => l.envoiCompteDesactive,
         null => null,
       };
     });

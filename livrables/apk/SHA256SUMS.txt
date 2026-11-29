@@ -1,2 +1,2 @@
-178d4e6fa73183d787db09354bc4dd7f882ff2e6c96538241a52a03c96cbc0f6  tokam-terrain-arm64-v8a.apk
-0c65b867dcd6e0122050d4ccd27e95e20a1471f0e33e6f9bb91fa037895955a6  tokam-terrain-armeabi-v7a.apk
+ab605bf2e24fdb310a9ac9c0bbd5b1739c3b1d1b9d0e16d159c2c6dcfecea058  tokam-terrain-arm64-v8a.apk
+e081d8933be544f22cee4438b4dd129e7531271cd0c038a1dc26fc05c6b8d51b  tokam-terrain-armeabi-v7a.apk

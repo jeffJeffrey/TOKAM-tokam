@@ -771,4 +771,165 @@ class AppLocalizationsFr extends AppLocalizations {
   String journalSeances(Object n) {
     return '$n séances';
   }
+
+  @override
+  String get connexionTitre => 'Connexion';
+
+  @override
+  String get connexionIntro =>
+      'Connectez-vous avec le compte relais créé par votre superviseur. Ensuite, l’application fonctionne sans réseau.';
+
+  @override
+  String get connexionIdentifiant => 'E-mail ou téléphone';
+
+  @override
+  String get connexionMotDePasse => 'Mot de passe';
+
+  @override
+  String get connexionValider => 'Se connecter';
+
+  @override
+  String get connexionEnCours => 'Connexion…';
+
+  @override
+  String get connexionCode => 'Activer avec un code';
+
+  @override
+  String get connexionDemo => 'Découvrir en démonstration';
+
+  @override
+  String get connexionExplorer => 'Explorer sans réseau';
+
+  @override
+  String get connexionPremiere =>
+      'La première connexion demande du réseau. Ensuite, tout fonctionne hors ligne.';
+
+  @override
+  String get connexionErreurIdentifiants =>
+      'Identifiant ou mot de passe incorrect.';
+
+  @override
+  String get connexionErreurLimite =>
+      'Trop de tentatives. Réessayez dans 15 minutes.';
+
+  @override
+  String get connexionErreurDesactive =>
+      'Ce compte est désactivé. Contactez votre superviseur.';
+
+  @override
+  String get connexionErreurRole => 'Ce compte n’est pas un compte relais.';
+
+  @override
+  String get connexionErreurCode =>
+      'Code inconnu ou expiré. Demandez un nouveau code à votre superviseur.';
+
+  @override
+  String get connexionErreurHorsLigne =>
+      'Pas de réseau. Rapprochez-vous d’une zone couverte, ou explorez la démonstration sans réseau.';
+
+  @override
+  String get connexionErreurServeur =>
+      'La plateforme ne répond pas. Réessayez plus tard.';
+
+  @override
+  String get codeTitre => 'Code d’activation';
+
+  @override
+  String get codeIntro =>
+      'Saisissez le code remis par votre superviseur. Il est valable 48 heures et ne sert qu’une fois.';
+
+  @override
+  String get codeChamp => 'Code';
+
+  @override
+  String get codeValider => 'Activer';
+
+  @override
+  String get codeDemoAide =>
+      'Code de démonstration pré-rempli : il relie ce téléphone à l’espace de démonstration Menoua.';
+
+  @override
+  String get pinCreerTitre => 'Choisissez un code secret';
+
+  @override
+  String get pinCreerIntro =>
+      '4 à 6 chiffres. Il protège les données des parents si le téléphone est prêté.';
+
+  @override
+  String get pinConfirmerTitre => 'Confirmez le code secret';
+
+  @override
+  String get pinDifferent => 'Les deux codes sont différents. Recommencez.';
+
+  @override
+  String get pinTitre => 'Code secret';
+
+  @override
+  String pinBonjour(String nom) {
+    return 'Bonjour, $nom';
+  }
+
+  @override
+  String get pinFaux => 'Code incorrect.';
+
+  @override
+  String pinAttendre(int secondes) {
+    return 'Trop d’essais. Patientez $secondes secondes.';
+  }
+
+  @override
+  String get pinOublie => 'Code oublié ? Se reconnecter';
+
+  @override
+  String get pinValider => 'Valider';
+
+  @override
+  String get pinEffacer => 'Effacer';
+
+  @override
+  String get compteTitre => 'Mon compte';
+
+  @override
+  String compteEspace(String espace) {
+    return 'Espace : $espace';
+  }
+
+  @override
+  String get compteDemo => 'Espace de démonstration';
+
+  @override
+  String get compteSansCompte =>
+      'Démonstration sans compte : les séances restent sur ce téléphone.';
+
+  @override
+  String get compteSeConnecter => 'Se connecter';
+
+  @override
+  String get compteDeconnexion => 'Se déconnecter';
+
+  @override
+  String get compteDeconnexionAide =>
+      'Les séances sont d’abord envoyées, puis les données des parents sont effacées de ce téléphone.';
+
+  @override
+  String compteEnAttente(int n) {
+    return '$n séance(s) n’ont pas pu être envoyées. Si vous vous déconnectez maintenant, elles seront perdues.';
+  }
+
+  @override
+  String get compteDeconnecterQuandMeme => 'Se déconnecter quand même';
+
+  @override
+  String get compteAnnuler => 'Annuler';
+
+  @override
+  String get envoiNonConnecte => 'Connectez-vous pour envoyer vos séances.';
+
+  @override
+  String get envoiCleRefusee =>
+      'Ce téléphone a été déconnecté par la plateforme. Reconnectez-vous pour envoyer.';
+
+  @override
+  String get envoiCompteDesactive =>
+      'Votre compte est désactivé. Contactez votre superviseur.';
 }

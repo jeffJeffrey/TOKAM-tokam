@@ -10,7 +10,8 @@
     "build": "pnpm preparer && next build",
     "start": "next start",
     "test": "vitest run",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "comptes:amorcer": "tsx scripts/amorcer-comptes.ts"
   },
   "dependencies": {
     "@tokam/contenu": "workspace:*",

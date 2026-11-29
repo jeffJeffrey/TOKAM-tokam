@@ -1,10 +1,10 @@
 import { NextResponse } from 'next/server';
 
-/** L'app Android n'a pas besoin de CORS ; les demos web (simulateur, terrain web) si. Sans cookies. */
+/** CORS ouvert mais sans cookies : l'authentification des API passe par une cle Bearer. */
 export const CORS = {
   'Access-Control-Allow-Origin': '*',
-  'Access-Control-Allow-Methods': 'GET, POST, OPTIONS',
-  'Access-Control-Allow-Headers': 'Content-Type',
+  'Access-Control-Allow-Methods': 'GET, POST, DELETE, OPTIONS',
+  'Access-Control-Allow-Headers': 'Content-Type, Authorization',
   'Access-Control-Max-Age': '86400',
 };
 

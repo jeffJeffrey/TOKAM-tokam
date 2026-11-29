@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/widgets.dart';
 
 import '../data/base_locale.dart';
+import '../data/depot_compte.dart';
 import '../data/depot_contenu.dart';
 import '../data/depot_session.dart';
 import '../data/depot_sync.dart';
@@ -10,6 +11,10 @@ import '../data/jeu_de_demonstration.dart';
 import '../data/reglages.dart';
 import '../domain/indicateurs.dart';
 import '../domain/programme.dart';
+
+/// Where the relay stands on this device: signed out, PIN to create, locked
+/// (shared phone left idle) or in.
+enum Acces { deconnecte, pinACreer, verrouille, ouvert }
 
 /// Application state shared by every screen: the local stores, the catalogue,
 /// the active group and the outgoing queue.
@@ -25,14 +30,23 @@ class EtatApp extends ChangeNotifier {
     this.envoiAutomatique = true,
   }) : depot = DepotSession(base),
        reglages = Reglages(base) {
-    sync = DepotSync(base, reglages, transport: transport);
+    final t = transport ?? const TransportHttp();
+    sync = DepotSync(base, reglages, transport: t);
+    compte = DepotCompte(base, reglages, t);
   }
+
+  /// Background time after which the PIN is asked again.
+  static const Duration verrouAuRetour = Duration(minutes: 2);
 
   final BaseLocale base;
   final DepotSession depot;
   final Reglages reglages;
   final DepotContenu contenu;
   late final DepotSync sync;
+  late final DepotCompte compte;
+  Acces acces = Acces.deconnecte;
+  ProfilRelais? profil;
+  DateTime? _enFondDepuis;
   final bool envoiAutomatique;
 
   List<EntreeCatalogue> catalogue = const [];
@@ -63,6 +77,7 @@ class EtatApp extends ChangeNotifier {
     if (code != null) langueInterface = Locale(code);
     await reglages.appareilId();
     await rafraichir();
+    acces = await _accesInitial();
     pret = true;
     notifyListeners();
     if (envoiAutomatique) {
@@ -85,7 +100,100 @@ class EtatApp extends ChangeNotifier {
         : await depot.indicateursDuGroupe(groupe!.id, cycle: cycle);
     enAttente = await sync.nombreEnAttente();
     demonstration = await reglages.demonstrationActive();
+    profil = await reglages.profil();
     notifyListeners();
+  }
+
+  Future<Acces> _accesInitial() async {
+    if (await reglages.cleAppareil() == null) {
+      // Offline exploration of the demonstration data needs no account.
+      return demonstration && profil == null ? Acces.ouvert : Acces.deconnecte;
+    }
+    return await reglages.pinDefini() ? Acces.verrouille : Acces.pinACreer;
+  }
+
+  /* ------------------------------------------------------------ account */
+
+  Future<ResultatConnexion> connecter(String identifiant, String motDePasse) =>
+      _apresConnexion(compte.connecter(identifiant, motDePasse));
+
+  Future<ResultatConnexion> activerCode(String code) =>
+      _apresConnexion(compte.activer(code));
+
+  Future<ResultatConnexion> _apresConnexion(
+    Future<ResultatConnexion> tentative,
+  ) async {
+    final r = await tentative;
+    if (!r.reussie) return r;
+    // The demonstration account loads the demonstration workspace's groups.
+    if (r.profil!.demonstration) await installerDemonstration();
+    await rafraichir();
+    acces = await reglages.pinDefini() ? Acces.ouvert : Acces.pinACreer;
+    notifyListeners();
+    return r;
+  }
+
+  /// Explore the demonstration data with no network and no account.
+  Future<void> explorerHorsLigne() async {
+    await installerDemonstration();
+    acces = Acces.ouvert;
+    notifyListeners();
+  }
+
+  Future<void> definirPin(String pin) async {
+    await reglages.definirPin(pin);
+    acces = Acces.ouvert;
+    notifyListeners();
+  }
+
+  Future<bool> deverrouiller(String pin) async {
+    final ok = await reglages.verifierPin(pin);
+    if (ok) {
+      acces = Acces.ouvert;
+      notifyListeners();
+    }
+    return ok;
+  }
+
+  /// Locks the app behind the PIN (idle phone, app left in the background).
+  Future<void> verrouiller() async {
+    if (acces != Acces.ouvert || !await reglages.pinDefini()) return;
+    acces = Acces.verrouille;
+    notifyListeners();
+  }
+
+  /// Forgotten PIN: the relay proves who they are again with the password.
+  /// The parents' data stays if the same relay signs back in.
+  Future<void> pinOublie() async {
+    await reglages.oublierCleEtPin();
+    acces = Acces.deconnecte;
+    notifyListeners();
+  }
+
+  void mettreEnFond() => _enFondDepuis = DateTime.now();
+
+  Future<void> revenir() async {
+    final depuis = _enFondDepuis;
+    _enFondDepuis = null;
+    if (depuis != null && DateTime.now().difference(depuis) >= verrouAuRetour) {
+      await verrouiller();
+    }
+  }
+
+  /// Signs out: sends what waits, revokes the key, then purges every parent
+  /// record from this (shared) phone. Returns the number of sessions that
+  /// could not be sent; nothing is purged then unless [forcer] is set.
+  Future<int> deconnecter({bool forcer = false}) async {
+    await envoyerSiPossible(manuel: true);
+    final restant = await sync.nombreEnAttente();
+    if (restant > 0 && !forcer) return restant;
+    await compte.revoquerCle();
+    await compte.purgerDonneesParents();
+    await reglages.oublierConnexion();
+    acces = Acces.deconnecte;
+    dernierEnvoi = null;
+    await rafraichir();
+    return 0;
   }
 
   Future<void> choisirGroupe(String id) async {

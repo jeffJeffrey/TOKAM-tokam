@@ -2,10 +2,12 @@
  * Stockage PostgreSQL (Neon, offre gratuite) par l'API HTTP `/sql` de Neon : un simple
  * `fetch`, aucune dependance npm, aucune connexion persistante (adapte au serverless).
  *
- * Deux tables :
- *  - tokam_sync (tbl, cle, valeur jsonb) : groupes, participants, seances, certificats,
- *    alertes, appareils. La cle primaire (tbl, cle) porte l'idempotence.
- *  - tokam_voix (valeur jsonb) : evenements anonymes du canal Voix.
+ * Tables (creees a la demande) :
+ *  - tokam_donnees (espace, tbl, cle, valeur jsonb) : groupes, participants, seances,
+ *    certificats, alertes, appareils, par espace. La cle primaire porte l'idempotence.
+ *  - tokam_voix (espace, valeur jsonb) : evenements anonymes du canal Voix.
+ *  - tokam_auth (tbl, cle, valeur jsonb) : comptes, sessions, cles d'appareil, journal
+ *    (voir lib/auth/depot.ts).
  */
 import type { Voix } from '../donnees';
 import type { Appareil, Ecriture, Support, Table } from './stockage';
@@ -25,12 +27,12 @@ export function configNeon(): Config | null {
   }
 }
 
-interface Requete {
+export interface Requete {
   query: string;
   params: unknown[];
 }
 
-async function sql(requetes: Requete[]): Promise<Record<string, unknown>[][]> {
+export async function sql(requetes: Requete[]): Promise<Record<string, unknown>[][]> {
   const cfg = configNeon();
   if (!cfg) throw new Error('Postgres non configure');
   const reponse = await fetch(`https://${cfg.hote}/sql`, {
@@ -53,10 +55,11 @@ async function sql(requetes: Requete[]): Promise<Record<string, unknown>[][]> {
 const SCHEMA: Requete[] = [
   {
     query:
-      'create table if not exists tokam_sync (tbl text not null, cle text not null, valeur jsonb not null, maj timestamptz not null default now(), primary key (tbl, cle))',
+      'create table if not exists tokam_donnees (espace text not null, tbl text not null, cle text not null, valeur jsonb not null, maj timestamptz not null default now(), primary key (espace, tbl, cle))',
     params: [],
   },
   { query: 'create table if not exists tokam_voix (id bigserial primary key, valeur jsonb not null, recu timestamptz not null default now())', params: [] },
+  { query: "alter table tokam_voix add column if not exists espace text not null default 'menoua'", params: [] },
 ];
 
 let schemaPret: Promise<unknown> | null = null;
@@ -68,26 +71,26 @@ function assurerSchema(): Promise<unknown> {
   return schemaPret;
 }
 
-function insertion(ecritures: Ecriture[], siAbsent: boolean): Requete {
+function insertion(espace: string, ecritures: Ecriture[], siAbsent: boolean): Requete {
   return {
-    query: `insert into tokam_sync (tbl, cle, valeur)
-      select * from unnest($1::text[], $2::text[], $3::jsonb[])
-      on conflict (tbl, cle) do ${siAbsent ? 'nothing' : 'update set valeur = excluded.valeur, maj = now()'}
+    query: `insert into tokam_donnees (espace, tbl, cle, valeur)
+      select $1, * from unnest($2::text[], $3::text[], $4::jsonb[])
+      on conflict (espace, tbl, cle) do ${siAbsent ? 'nothing' : 'update set valeur = excluded.valeur, maj = now()'}
       returning tbl, cle`,
-    params: [ecritures.map((e) => e.table), ecritures.map((e) => e.cle), ecritures.map((e) => JSON.stringify(e.valeur))],
+    params: [espace, ecritures.map((e) => e.table), ecritures.map((e) => e.cle), ecritures.map((e) => JSON.stringify(e.valeur))],
   };
 }
 
 export const supportNeon: Support = {
   mode: 'postgres',
-  async ecrire(ecritures, appareilId, appareil) {
+  async ecrire(espace, ecritures, appareilId, appareil) {
     await assurerSchema();
     const absents = ecritures.filter((e) => e.siAbsent);
     const majs = ecritures.filter((e) => !e.siAbsent);
     const requetes: Requete[] = [];
-    if (absents.length) requetes.push(insertion(absents, true));
-    if (majs.length) requetes.push(insertion(majs, false));
-    requetes.push({ query: "select valeur from tokam_sync where tbl = 'appareils' and cle = $1", params: [appareilId] });
+    if (absents.length) requetes.push(insertion(espace, absents, true));
+    if (majs.length) requetes.push(insertion(espace, majs, false));
+    requetes.push({ query: "select valeur from tokam_donnees where espace = $1 and tbl = 'appareils' and cle = $2", params: [espace, appareilId] });
     const resultats = await sql(requetes);
     const nouveaux = new Set((absents.length ? resultats[0]! : []).map((r) => `${r.tbl}|${r.cle}`));
     let recu = 0;
@@ -98,24 +101,31 @@ export const supportNeon: Support = {
       else doublons++;
     }
     const precedent = (resultats.at(-1)?.[0]?.valeur as Appareil | undefined) ?? null;
-    await sql([insertion([{ table: 'appareils', cle: appareilId, valeur: appareil(precedent), siAbsent: false }], false)]);
+    // Retention : 24 mois (politique de confidentialite). Menage opportuniste.
+    if (Math.random() < 0.02) {
+      await sql([
+        { query: "delete from tokam_donnees where maj < now() - interval '24 months'", params: [] },
+        { query: "delete from tokam_voix where recu < now() - interval '24 months'", params: [] },
+      ]).catch(() => undefined);
+    }
+    await sql([insertion(espace, [{ table: 'appareils', cle: appareilId, valeur: appareil(precedent), siAbsent: false }], false)]);
     return { recu, doublons };
   },
-  async ajouterVoix(evenements: Voix[]) {
+  async ajouterVoix(espace, evenements: Voix[]) {
     await assurerSchema();
     await sql([
       {
-        query: 'insert into tokam_voix (valeur) select * from unnest($1::jsonb[])',
-        params: [evenements.map((e) => JSON.stringify(e))],
+        query: 'insert into tokam_voix (espace, valeur) select $1, * from unnest($2::jsonb[])',
+        params: [espace, evenements.map((e) => JSON.stringify(e))],
       },
     ]);
     return evenements.length;
   },
-  async lire() {
+  async lire(espace) {
     await assurerSchema();
     const [lignes, voix] = await sql([
-      { query: 'select tbl, valeur from tokam_sync', params: [] },
-      { query: 'select valeur from tokam_voix order by id desc limit 50000', params: [] },
+      { query: 'select tbl, valeur from tokam_donnees where espace = $1', params: [espace] },
+      { query: 'select valeur from tokam_voix where espace = $1 order by id desc limit 50000', params: [espace] },
     ]);
     const tables: Record<Table, unknown[]> = { groupes: [], participants: [], seances: [], certificats: [], alertes: [], appareils: [] };
     for (const l of lignes ?? []) {

@@ -229,5 +229,79 @@
   "groupeCommune": "Commune",
   "groupeLangue": "Langue du groupe",
   "groupeCreer": "Créer le groupe",
-  "journalSeances": "{n} séances"
+  "journalSeances": "{n} séances",
+  "connexionTitre": "Connexion",
+  "connexionIntro": "Connectez-vous avec le compte relais créé par votre superviseur. Ensuite, l’application fonctionne sans réseau.",
+  "connexionIdentifiant": "E-mail ou téléphone",
+  "connexionMotDePasse": "Mot de passe",
+  "connexionValider": "Se connecter",
+  "connexionEnCours": "Connexion…",
+  "connexionCode": "Activer avec un code",
+  "connexionDemo": "Découvrir en démonstration",
+  "connexionExplorer": "Explorer sans réseau",
+  "connexionPremiere": "La première connexion demande du réseau. Ensuite, tout fonctionne hors ligne.",
+  "connexionErreurIdentifiants": "Identifiant ou mot de passe incorrect.",
+  "connexionErreurLimite": "Trop de tentatives. Réessayez dans 15 minutes.",
+  "connexionErreurDesactive": "Ce compte est désactivé. Contactez votre superviseur.",
+  "connexionErreurRole": "Ce compte n’est pas un compte relais.",
+  "connexionErreurCode": "Code inconnu ou expiré. Demandez un nouveau code à votre superviseur.",
+  "connexionErreurHorsLigne": "Pas de réseau. Rapprochez-vous d’une zone couverte, ou explorez la démonstration sans réseau.",
+  "connexionErreurServeur": "La plateforme ne répond pas. Réessayez plus tard.",
+  "codeTitre": "Code d’activation",
+  "codeIntro": "Saisissez le code remis par votre superviseur. Il est valable 48 heures et ne sert qu’une fois.",
+  "codeChamp": "Code",
+  "codeValider": "Activer",
+  "codeDemoAide": "Code de démonstration pré-rempli : il relie ce téléphone à l’espace de démonstration Menoua.",
+  "pinCreerTitre": "Choisissez un code secret",
+  "pinCreerIntro": "4 à 6 chiffres. Il protège les données des parents si le téléphone est prêté.",
+  "pinConfirmerTitre": "Confirmez le code secret",
+  "pinDifferent": "Les deux codes sont différents. Recommencez.",
+  "pinTitre": "Code secret",
+  "pinBonjour": "Bonjour, {nom}",
+  "@pinBonjour": {
+    "placeholders": {
+      "nom": {
+        "type": "String"
+      }
+    }
+  },
+  "pinFaux": "Code incorrect.",
+  "pinAttendre": "Trop d’essais. Patientez {secondes} secondes.",
+  "@pinAttendre": {
+    "placeholders": {
+      "secondes": {
+        "type": "int"
+      }
+    }
+  },
+  "pinOublie": "Code oublié ? Se reconnecter",
+  "pinValider": "Valider",
+  "pinEffacer": "Effacer",
+  "compteTitre": "Mon compte",
+  "compteEspace": "Espace : {espace}",
+  "@compteEspace": {
+    "placeholders": {
+      "espace": {
+        "type": "String"
+      }
+    }
+  },
+  "compteDemo": "Espace de démonstration",
+  "compteSansCompte": "Démonstration sans compte : les séances restent sur ce téléphone.",
+  "compteSeConnecter": "Se connecter",
+  "compteDeconnexion": "Se déconnecter",
+  "compteDeconnexionAide": "Les séances sont d’abord envoyées, puis les données des parents sont effacées de ce téléphone.",
+  "compteEnAttente": "{n} séance(s) n’ont pas pu être envoyées. Si vous vous déconnectez maintenant, elles seront perdues.",
+  "@compteEnAttente": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "compteDeconnecterQuandMeme": "Se déconnecter quand même",
+  "compteAnnuler": "Annuler",
+  "envoiNonConnecte": "Connectez-vous pour envoyer vos séances.",
+  "envoiCleRefusee": "Ce téléphone a été déconnecté par la plateforme. Reconnectez-vous pour envoyer.",
+  "envoiCompteDesactive": "Votre compte est désactivé. Contactez votre superviseur."
 }

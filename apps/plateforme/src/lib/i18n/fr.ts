@@ -28,7 +28,7 @@ export const fr = {
     nouvelOnglet: '(nouvel onglet)',
   },
   accueil: {
-    surtitre: 'Programme national de parentalité positive · Menoua, Ouest',
+    surtitre: 'Programme national de parentalité positive · Cameroun',
     titre: 'Le guide du MINPROFF, porté jusqu’au village — et mesuré.',
     intro:
       'Une seule plateforme pour préparer les séances, suivre la progression des parents et rendre compte au ministère. Le relais anime hors ligne ; les données remontent quand le réseau passe.',
@@ -38,18 +38,9 @@ export const fr = {
       voix: { titre: 'TOKAM Voix', texte: 'Le parent appelle depuis un téléphone à touches et entend une réponse enregistrée par une voix de sa communauté.', action: 'Essayer la démo vocale' },
       appli: { titre: 'Application relais', texte: 'L’app Android du relais, 100 % hors ligne, moins de 25 Mo. Espace cours des 13 sessions, déroulé minuté, présences, certificats, tableau de bord, synchronisation.', action: 'Télécharger l’APK' },
     },
-    chiffres: 'Pilote simulé · données de démonstration',
     principe: 'L’IA ne génère jamais de parole en langue camerounaise : elle retrouve la bonne parole, enregistrée par un locuteur natif.',
   },
-  demo: {
-    bandeau: 'Données de démonstration — pilote simulé, Menoua (Ouest). Ce ne sont pas des résultats réels.',
-    sourceLibelle: 'Données affichées',
-    sources: { fusion: 'Démo + reçues', demo: 'Démo seule', recues: 'Reçues du terrain' },
-    recuesVide: 'Aucune donnée reçue du terrain pour l’instant. Les paquets envoyés par l’application relais sur /api/sync apparaîtront ici.',
-    recuesEtat: '{n} séance(s) reçue(s) de {a} appareil(s) · dernier paquet {d}',
-    stockageMemoire: 'Stockage temporaire (mémoire du serveur) : les données reçues peuvent être perdues au redémarrage.',
-    stockagePersistant: 'Stockage persistant ({m}).',
-  },
+
 } as const;
 
 type Elargir<T> = T extends string ? string : { [K in keyof T]: Elargir<T[K]> };

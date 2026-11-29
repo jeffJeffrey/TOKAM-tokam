@@ -7,9 +7,11 @@
  * retombent sur le francais — on n'invente pas une traduction.
  */
 import { en } from './en';
+import { enCompte } from './en-compte';
 import { enCours, type DictCours } from './en-cours';
 import { enPilotage, type DictPilotage } from './en-pilotage';
 import { fr, type DictionnaireBase } from './fr';
+import { frCompte, type DictCompte } from './fr-compte';
 import { frCours } from './fr-cours';
 import { frPilotage } from './fr-pilotage';
 
@@ -20,10 +22,10 @@ export const LOCALES_PROPOSEES: readonly Locale[] = ['fr', 'en'];
 export const LOCALE_DEFAUT: Locale = 'fr';
 export const COOKIE_LOCALE = 'tokam-lang';
 
-export type Dictionnaire = DictionnaireBase & { pilotage: DictPilotage; cours: DictCours };
+export type Dictionnaire = DictionnaireBase & { pilotage: DictPilotage; cours: DictCours; compte: DictCompte };
 
-const FR: Dictionnaire = { ...fr, pilotage: frPilotage, cours: frCours };
-const EN: Dictionnaire = { ...en, pilotage: enPilotage, cours: enCours };
+const FR: Dictionnaire = { ...fr, pilotage: frPilotage, cours: frCours, compte: frCompte };
+const EN: Dictionnaire = { ...en, pilotage: enPilotage, cours: enCours, compte: enCompte };
 
 const DICTIONNAIRES: Record<Locale, Dictionnaire> = { fr: FR, en: EN, pcm: FR, ybb: FR };
 

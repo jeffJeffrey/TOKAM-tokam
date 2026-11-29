@@ -113,4 +113,4 @@ p { margin: 0; text-wrap: pretty; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-delay: 0ms !important; transition-duration: 0.01ms !important; }
 }
-@media print { .entete, .pied, .bandeau-demo, .bouton { display: none !important; } body { background: #fff; } }
+@media print { .entete, .pied, .bouton { display: none !important; } body { background: #fff; } }

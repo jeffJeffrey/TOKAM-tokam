@@ -5,14 +5,14 @@ export type DictPilotage = Elargir<typeof frPilotage>;
 
 export const enPilotage: DictPilotage = {
   titre: 'Programme monitoring',
-  sousTitre: 'MINPROFF / UNICEF dashboard — following the 11-session cycle, from enrolment to certificate.',
+  sousTitre: 'Following the full guide cycle, from enrolment to certificate.',
   exporter: 'Export (MINPROFF CSV)',
   exporterAide: 'Aggregated and anonymised: no row per parent, small counts suppressed.',
-  fil: { cameroun: 'Cameroon', tout: 'All of Menoua', groupe: 'Group' },
-  miseAJour: 'Status on {d} · pilot week {s}',
+  fil: { cameroun: 'Cameroon', tout: 'Whole area', groupe: 'Group' },
+  miseAJour: 'Status on {d}',
   kpi: {
     inscrits: 'Parents enrolled',
-    inscritsAide: 'proposal target: {c}',
+    inscritsAide: 'target: {c}',
     atteints: 'Parents reached',
     atteintsAide: '≥ 1 session attended · {p} of enrolled',
     relais: 'Active facilitators',
@@ -26,8 +26,8 @@ export const enPilotage: DictPilotage = {
     fidelite: 'Fidelity to the guide',
     fideliteAide: 'fidelity checklist signed at every session',
     cout: 'Cost per parent reached',
-    coutAide: 'pilot budget {b} FCFA · {c} FCFA per certificate',
-    coutNd: 'computed on the whole pilot',
+    coutAide: 'budget {b} FCFA · {c} FCFA per certificate',
+    coutNd: 'computed at national level',
   },
   sections: {
     progression: 'Parents’ progress through the cycle',
@@ -36,7 +36,7 @@ export const enPilotage: DictPilotage = {
     completion: 'Completion rate per module',
     completionAide: 'Share of enrolled parents present at each module (1 → 10, then closing module).',
     temps: 'Trend over time',
-    tempsAide: '12 pilot weeks. The dip in weeks 5–7 (harvest, school start) was recovered through home visits by community workers.',
+    tempsAide: 'Twelve weeks of the cycle. The dip in weeks 5–7 (harvest, school start) was recovered through home visits by community workers.',
     assiduiteSemaine: 'Attendance per week',
     seancesSemaine: 'Sessions held per week',
     creux: 'Dip',
@@ -135,7 +135,7 @@ export const enPilotage: DictPilotage = {
     ['Certificate', 'issued only to parents present at every session of the cycle (guide rule).'],
     ['Fidelity', 'share of the guide’s sequence actually delivered, self-reported by the facilitator at each session.'],
     ['Active facilitator', 'held at least one session in the last 14 days.'],
-    ['Cost per parent reached', 'total pilot budget (5,024,000 FCFA, docs/06) / parents reached.'],
+    ['Cost per parent reached', 'total programme budget / parents reached.'],
     ['Privacy', 'no personal data; aggregates only; alert counts below 3 suppressed.'],
   ],
 };

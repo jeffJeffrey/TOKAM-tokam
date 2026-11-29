@@ -11,10 +11,17 @@ import '../domain/programme.dart';
 import 'base_locale.dart';
 import 'reglages.dart';
 
-/// Transport of a packet to the platform. Abstracted so the queue can be
+/// Transport to the platform. Abstracted so the queue and the sign-in can be
 /// tested without a network, and so nothing else in the app opens a socket.
+/// [cle] is the device key, sent as `Authorization: Bearer`.
 abstract class TransportSync {
-  Future<({int statut, String corps})> poster(Uri url, String json);
+  Future<({int statut, String corps})> poster(
+    Uri url,
+    String json, {
+    String? cle,
+  });
+
+  Future<({int statut, String corps})> supprimer(Uri url, {String? cle});
 }
 
 /// Plain `dart:io` client: no package, no paid service, a hard timeout so a
@@ -25,12 +32,32 @@ class TransportHttp implements TransportSync {
   final Duration delai;
 
   @override
-  Future<({int statut, String corps})> poster(Uri url, String json) async {
+  Future<({int statut, String corps})> poster(
+    Uri url,
+    String json, {
+    String? cle,
+  }) => _requete('POST', url, json: json, cle: cle);
+
+  @override
+  Future<({int statut, String corps})> supprimer(Uri url, {String? cle}) =>
+      _requete('DELETE', url, cle: cle);
+
+  Future<({int statut, String corps})> _requete(
+    String methode,
+    Uri url, {
+    String? json,
+    String? cle,
+  }) async {
     final client = HttpClient()..connectionTimeout = delai;
     try {
-      final requete = await client.postUrl(url).timeout(delai);
-      requete.headers.contentType = ContentType.json;
-      requete.add(utf8.encode(json));
+      final requete = await client.openUrl(methode, url).timeout(delai);
+      if (cle != null) {
+        requete.headers.set(HttpHeaders.authorizationHeader, 'Bearer $cle');
+      }
+      if (json != null) {
+        requete.headers.contentType = ContentType.json;
+        requete.add(utf8.encode(json));
+      }
       final reponse = await requete.close().timeout(delai);
       final corps = await reponse.transform(utf8.decoder).join().timeout(delai);
       return (statut: reponse.statusCode, corps: corps);
@@ -40,7 +67,21 @@ class TransportHttp implements TransportSync {
   }
 }
 
-enum IssueEnvoi { envoye, rienAEnvoyer, horsLigne, refuse }
+enum IssueEnvoi {
+  envoye,
+  rienAEnvoyer,
+  horsLigne,
+  refuse,
+
+  /// No device key yet: the relay has not signed in.
+  nonConnecte,
+
+  /// The platform revoked the key: sign in again.
+  cleRefusee,
+
+  /// The relay's account was disabled by a supervisor.
+  compteDesactive,
+}
 
 class ResultatEnvoi {
   const ResultatEnvoi(
@@ -194,16 +235,32 @@ class DepotSync {
   Future<ResultatEnvoi> envoyer({DateTime? maintenant}) async {
     final paquet = await construirePaquet(maintenant: maintenant);
     if (paquet.estVide) return const ResultatEnvoi(IssueEnvoi.rienAEnvoyer);
+    final cle = await _reglages.cleAppareil();
+    if (cle == null) return const ResultatEnvoi(IssueEnvoi.nonConnecte);
 
     final url = Uri.parse('${await _reglages.urlApi()}/api/sync');
     final ({int statut, String corps}) reponse;
     try {
-      reponse = await _transport.poster(url, paquet.versTexte());
+      reponse = await _transport.poster(url, paquet.versTexte(), cle: cle);
     } catch (erreur) {
       await _journaliser('reseau', false, paquet.seances.length, '$erreur');
       return ResultatEnvoi(IssueEnvoi.horsLigne, detail: '$erreur');
     }
 
+    if (reponse.statut == 401 || reponse.statut == 403) {
+      await _journaliser(
+        'reseau',
+        false,
+        paquet.seances.length,
+        'HTTP ${reponse.statut}',
+      );
+      return ResultatEnvoi(
+        reponse.statut == 401
+            ? IssueEnvoi.cleRefusee
+            : IssueEnvoi.compteDesactive,
+        detail: 'HTTP ${reponse.statut}',
+      );
+    }
     if (reponse.statut != 200) {
       final detail = 'HTTP ${reponse.statut}';
       await _journaliser('reseau', false, paquet.seances.length, detail);

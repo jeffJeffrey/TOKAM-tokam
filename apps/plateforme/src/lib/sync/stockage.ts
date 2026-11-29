@@ -1,15 +1,13 @@
 /**
  * Stockage des donnees recues du terrain (POST /api/sync, POST /api/voix/evenements).
  *
- * Trois implementations, choisies a l'execution :
+ * Deux implementations, choisies a l'execution :
  *  - PostgreSQL Neon (offre gratuite, Vercel Marketplace) via son API HTTP `/sql`, sans
  *    dependance npm (lib/sync/neon.ts). Variable : DATABASE_URL.
- *  - Redis via l'API REST d'Upstash (offre gratuite, provisionnee par la Vercel Marketplace),
- *    sans dependance npm : un simple `fetch`. Variables : KV_REST_API_URL / KV_REST_API_TOKEN
- *    ou UPSTASH_REDIS_REST_URL / UPSTASH_REDIS_REST_TOKEN.
- *  - Memoire du processus, en dernier recours : les donnees vivent tant que l'instance
- *    serverless est chaude. Suffisant pour une demonstration, pas pour un pilote ; l'interface
- *    l'indique.
+ *  - Memoire du processus, pour les tests et le developpement local sans base.
+ *
+ * Toutes les donnees sont rangees par espace (lib/espaces.ts) : un paquet n'est lu que dans
+ * l'espace de la cle d'appareil qui l'a transmis.
  *
  * Idempotence : une seance (ou un certificat) deja connue n'est jamais reecrite ni comptee
  * deux fois. Les alertes, elles, sont mises a jour (leur statut evolue).
@@ -25,7 +23,7 @@ export interface ResultatSync {
 }
 
 export interface EtatStockage {
-  mode: 'postgres' | 'redis' | 'memoire';
+  mode: 'postgres' | 'memoire';
   appareils: number;
   dernierPaquet: string | null;
 }
@@ -37,16 +35,7 @@ export interface Appareil {
   paquets: number;
 }
 
-const CLES = {
-  groupes: 'tokam:v1:groupes',
-  participants: 'tokam:v1:participants',
-  seances: 'tokam:v1:seances',
-  certificats: 'tokam:v1:certificats',
-  alertes: 'tokam:v1:alertes',
-  appareils: 'tokam:v1:appareils',
-  voix: 'tokam:v1:voix',
-} as const;
-export type Table = Exclude<keyof typeof CLES, 'voix'>;
+export type Table = 'groupes' | 'participants' | 'seances' | 'certificats' | 'alertes' | 'appareils';
 
 /** Ecritures d'un paquet, independantes du support. */
 export interface Ecriture {
@@ -101,9 +90,9 @@ export function ecrituresDuPaquet(paquet: PaquetSync): Ecriture[] {
 
 export interface Support {
   mode: EtatStockage['mode'];
-  ecrire(ecritures: Ecriture[], appareilId: string, appareil: (precedent: Appareil | null) => Appareil): Promise<ResultatSync>;
-  ajouterVoix(evenements: Voix[]): Promise<number>;
-  lire(): Promise<{ tables: Record<Table, unknown[]>; voix: Voix[]; appareils: Appareil[] }>;
+  ecrire(espace: string, ecritures: Ecriture[], appareilId: string, appareil: (precedent: Appareil | null) => Appareil): Promise<ResultatSync>;
+  ajouterVoix(espace: string, evenements: Voix[]): Promise<number>;
+  lire(espace: string): Promise<{ tables: Record<Table, unknown[]>; voix: Voix[]; appareils: Appareil[] }>;
 }
 
 /* ------------------------------------------------------------------ memoire */
@@ -113,10 +102,13 @@ interface Memoire {
   voix: Voix[];
 }
 
-const globale = globalThis as typeof globalThis & { __tokamMemoire?: Memoire };
+const globale = globalThis as typeof globalThis & { __tokamMemoire?: Map<string, Memoire> };
 
-function memoire(): Memoire {
-  globale.__tokamMemoire ??= {
+function memoire(espace: string): Memoire {
+  globale.__tokamMemoire ??= new Map();
+  const existant = globale.__tokamMemoire.get(espace);
+  if (existant) return existant;
+  const m: Memoire = {
     tables: {
       groupes: new Map(),
       participants: new Map(),
@@ -127,13 +119,14 @@ function memoire(): Memoire {
     },
     voix: [],
   };
-  return globale.__tokamMemoire;
+  globale.__tokamMemoire.set(espace, m);
+  return m;
 }
 
 export const supportMemoire: Support = {
   mode: 'memoire',
-  async ecrire(ecritures, appareilId, appareil) {
-    const m = memoire();
+  async ecrire(espace, ecritures, appareilId, appareil) {
+    const m = memoire(espace);
     let recu = 0;
     let doublons = 0;
     for (const e of ecritures) {
@@ -149,14 +142,14 @@ export const supportMemoire: Support = {
     m.tables.appareils.set(appareilId, appareil(precedent));
     return { recu, doublons };
   },
-  async ajouterVoix(evenements) {
-    const m = memoire();
+  async ajouterVoix(espace, evenements) {
+    const m = memoire(espace);
     m.voix.push(...evenements);
     if (m.voix.length > 50_000) m.voix.splice(0, m.voix.length - 50_000);
     return evenements.length;
   },
-  async lire() {
-    const m = memoire();
+  async lire(espace) {
+    const m = memoire(espace);
     const tables = Object.fromEntries(
       Object.entries(m.tables).map(([k, v]) => [k, [...v.values()]]),
     ) as Record<Table, unknown[]>;
@@ -164,83 +157,15 @@ export const supportMemoire: Support = {
   },
 };
 
-/* -------------------------------------------------------------------- redis */
-
-function configRedis(): { url: string; jeton: string } | null {
-  const url = process.env.KV_REST_API_URL ?? process.env.UPSTASH_REDIS_REST_URL;
-  const jeton = process.env.KV_REST_API_TOKEN ?? process.env.UPSTASH_REDIS_REST_TOKEN;
-  return url && jeton ? { url: url.replace(/\/$/, ''), jeton } : null;
-}
-
-async function pipeline(commandes: (string | number)[][]): Promise<unknown[]> {
-  const cfg = configRedis();
-  if (!cfg) throw new Error('Redis non configure');
-  const reponse = await fetch(`${cfg.url}/pipeline`, {
-    method: 'POST',
-    headers: { Authorization: `Bearer ${cfg.jeton}`, 'Content-Type': 'application/json' },
-    body: JSON.stringify(commandes),
-    cache: 'no-store',
-  });
-  if (!reponse.ok) throw new Error(`Redis REST ${reponse.status}`);
-  const corps = (await reponse.json()) as { result?: unknown; error?: string }[];
-  const erreur = corps.find((c) => c.error);
-  if (erreur) throw new Error(`Redis : ${erreur.error}`);
-  return corps.map((c) => c.result);
-}
-
-function parserTout<T>(valeurs: unknown): T[] {
-  if (!Array.isArray(valeurs)) return [];
-  return valeurs.flatMap((v) => {
-    try {
-      return [JSON.parse(String(v)) as T];
-    } catch {
-      return [];
-    }
-  });
-}
-
-const supportRedis: Support = {
-  mode: 'redis',
-  async ecrire(ecritures, appareilId, appareil) {
-    const commandes = ecritures.map((e) => [e.siAbsent ? 'HSETNX' : 'HSET', CLES[e.table], e.cle, JSON.stringify(e.valeur)]);
-    const resultats = commandes.length ? await pipeline(commandes) : [];
-    let recu = 0;
-    let doublons = 0;
-    ecritures.forEach((e, i) => {
-      if (!e.compte) return;
-      if (Number(resultats[i]) === 1) recu++;
-      else doublons++;
-    });
-    const [precedentBrut] = await pipeline([['HGET', CLES.appareils, appareilId]]);
-    const precedent = precedentBrut ? (JSON.parse(String(precedentBrut)) as Appareil) : null;
-    await pipeline([['HSET', CLES.appareils, appareilId, JSON.stringify(appareil(precedent))]]);
-    return { recu, doublons };
-  },
-  async ajouterVoix(evenements) {
-    await pipeline([
-      ['RPUSH', CLES.voix, ...evenements.map((e) => JSON.stringify(e))],
-      ['LTRIM', CLES.voix, -50_000, -1],
-    ]);
-    return evenements.length;
-  },
-  async lire() {
-    const tables: Table[] = ['groupes', 'participants', 'seances', 'certificats', 'alertes', 'appareils'];
-    const resultats = await pipeline([...tables.map((t) => ['HVALS', CLES[t]]), ['LRANGE', CLES.voix, 0, -1]]);
-    const lu = Object.fromEntries(tables.map((t, i) => [t, parserTout(resultats[i])])) as Record<Table, unknown[]>;
-    return { tables: lu, voix: parserTout<Voix>(resultats[tables.length]), appareils: lu.appareils as Appareil[] };
-  },
-};
-
 export function support(): Support {
-  if (configNeon()) return supportNeon;
-  return configRedis() ? supportRedis : supportMemoire;
+  return configNeon() ? supportNeon : supportMemoire;
 }
 
 /* ------------------------------------------------------------------- facade */
 
-export async function enregistrerPaquet(paquet: PaquetSync, maintenant = new Date().toISOString()): Promise<ResultatSync> {
+export async function enregistrerPaquet(paquet: PaquetSync, espace: string, maintenant = new Date().toISOString()): Promise<ResultatSync> {
   const ecritures = ecrituresDuPaquet(paquet);
-  return support().ecrire(ecritures, paquet.appareilId, (precedent) => ({
+  return support().ecrire(espace, ecritures, paquet.appareilId, (precedent) => ({
     envoyeLe: paquet.envoyeLe,
     recuLe: maintenant,
     commune: normaliserCommune(paquet.commune),
@@ -248,17 +173,18 @@ export async function enregistrerPaquet(paquet: PaquetSync, maintenant = new Dat
   }));
 }
 
-export async function enregistrerVoix(evenements: EvenementVoix[]): Promise<number> {
+export async function enregistrerVoix(evenements: EvenementVoix[], espace: string): Promise<number> {
   return support().ajouterVoix(
+    espace,
     evenements.map((e) => ({ ...e, commune: e.commune ? normaliserCommune(e.commune) : null })),
   );
 }
 
 /** Donnees recues, au format du tableau de bord. Ne leve jamais : en cas d'erreur, jeu vide. */
-export async function lireRecues(): Promise<{ jeu: JeuDeDonnees; etat: EtatStockage; erreur: string | null }> {
+export async function lireRecues(espace: string): Promise<{ jeu: JeuDeDonnees; etat: EtatStockage; erreur: string | null }> {
   const s = support();
   try {
-    const { tables, voix, appareils } = await s.lire();
+    const { tables, voix, appareils } = await s.lire(espace);
     const jeu = jeuVide();
     jeu.groupes = tables.groupes as JeuDeDonnees['groupes'];
     jeu.participants = tables.participants as JeuDeDonnees['participants'];

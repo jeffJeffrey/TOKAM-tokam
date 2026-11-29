@@ -1,6 +1,8 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { notFound } from 'next/navigation';
+import { forbidden, notFound } from 'next/navigation';
+import { peut } from '@/lib/auth/roles';
+import { exigerSession } from '@/lib/auth/serveur';
 import { Ecouter } from '@/components/Ecouter';
 import { Icone } from '@/components/Icone';
 import { NOMS_LANGUES } from '@/components/cours/FichesParent';
@@ -24,6 +26,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
  */
 export default async function PageParent({ params }: Props) {
   const { slug } = await params;
+  const session = await exigerSession(`/cours/${slug}/parent`);
+  if (!peut(session.utilisateur.role, 'seance')) forbidden();
   const { d } = await contexte();
   const c = d.cours;
   const entree = catalogue().find((e) => e.numero === numeroDepuisSlug(slug));

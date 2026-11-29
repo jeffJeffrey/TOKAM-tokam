@@ -766,4 +766,164 @@ class AppLocalizationsEn extends AppLocalizations {
   String journalSeances(Object n) {
     return '$n sessions';
   }
+
+  @override
+  String get connexionTitre => 'Sign in';
+
+  @override
+  String get connexionIntro =>
+      'Sign in with the facilitator account your supervisor created. After that, the app works without a network.';
+
+  @override
+  String get connexionIdentifiant => 'Email or phone';
+
+  @override
+  String get connexionMotDePasse => 'Password';
+
+  @override
+  String get connexionValider => 'Sign in';
+
+  @override
+  String get connexionEnCours => 'Signing in…';
+
+  @override
+  String get connexionCode => 'Activate with a code';
+
+  @override
+  String get connexionDemo => 'Explore the demonstration';
+
+  @override
+  String get connexionExplorer => 'Explore without network';
+
+  @override
+  String get connexionPremiere =>
+      'The first sign-in needs a network. After that, everything works offline.';
+
+  @override
+  String get connexionErreurIdentifiants => 'Incorrect identifier or password.';
+
+  @override
+  String get connexionErreurLimite =>
+      'Too many attempts. Try again in 15 minutes.';
+
+  @override
+  String get connexionErreurDesactive =>
+      'This account is disabled. Contact your supervisor.';
+
+  @override
+  String get connexionErreurRole => 'This is not a facilitator account.';
+
+  @override
+  String get connexionErreurCode =>
+      'Unknown or expired code. Ask your supervisor for a new one.';
+
+  @override
+  String get connexionErreurHorsLigne =>
+      'No network. Move to an area with coverage, or explore the demonstration offline.';
+
+  @override
+  String get connexionErreurServeur =>
+      'The platform is not responding. Try again later.';
+
+  @override
+  String get codeTitre => 'Activation code';
+
+  @override
+  String get codeIntro =>
+      'Enter the code your supervisor gave you. It is valid for 48 hours and works only once.';
+
+  @override
+  String get codeChamp => 'Code';
+
+  @override
+  String get codeValider => 'Activate';
+
+  @override
+  String get codeDemoAide =>
+      'Demonstration code pre-filled: it links this phone to the Menoua demonstration workspace.';
+
+  @override
+  String get pinCreerTitre => 'Choose a secret code';
+
+  @override
+  String get pinCreerIntro =>
+      '4 to 6 digits. It protects parents’ data if the phone is lent.';
+
+  @override
+  String get pinConfirmerTitre => 'Confirm the secret code';
+
+  @override
+  String get pinDifferent => 'The two codes differ. Start again.';
+
+  @override
+  String get pinTitre => 'Secret code';
+
+  @override
+  String pinBonjour(String nom) {
+    return 'Hello, $nom';
+  }
+
+  @override
+  String get pinFaux => 'Wrong code.';
+
+  @override
+  String pinAttendre(int secondes) {
+    return 'Too many attempts. Wait $secondes seconds.';
+  }
+
+  @override
+  String get pinOublie => 'Forgot the code? Sign in again';
+
+  @override
+  String get pinValider => 'Confirm';
+
+  @override
+  String get pinEffacer => 'Delete';
+
+  @override
+  String get compteTitre => 'My account';
+
+  @override
+  String compteEspace(String espace) {
+    return 'Workspace: $espace';
+  }
+
+  @override
+  String get compteDemo => 'Demonstration workspace';
+
+  @override
+  String get compteSansCompte =>
+      'Demonstration without an account: sessions stay on this phone.';
+
+  @override
+  String get compteSeConnecter => 'Sign in';
+
+  @override
+  String get compteDeconnexion => 'Sign out';
+
+  @override
+  String get compteDeconnexionAide =>
+      'Sessions are sent first, then parents’ data is erased from this phone.';
+
+  @override
+  String compteEnAttente(int n) {
+    return '$n session(s) could not be sent. If you sign out now, they will be lost.';
+  }
+
+  @override
+  String get compteDeconnecterQuandMeme => 'Sign out anyway';
+
+  @override
+  String get compteAnnuler => 'Cancel';
+
+  @override
+  String get envoiNonConnecte => 'Sign in to send your sessions.';
+
+  @override
+  String get envoiCleRefusee =>
+      'This phone was signed out by the platform. Sign in again to send.';
+
+  @override
+  String get envoiCompteDesactive =>
+      'Your account is disabled. Contact your supervisor.';
 }

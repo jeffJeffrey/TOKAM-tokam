@@ -5,7 +5,6 @@
  */
 import type { JeuDeDonnees } from './donnees';
 import { desagreger, effectifMasque, parModule, restreindre, synthese, syntheseAlertes } from './indicateurs';
-import { DEPARTEMENT_PILOTE, REGION_PILOTE } from './territoire';
 import { DIMENSIONS } from './tableau-dimensions';
 
 const ENTETES = ['region', 'departement', 'commune', 'rubrique', 'indicateur', 'modalite', 'valeur', 'unite'] as const;
@@ -16,15 +15,21 @@ function cellule(v: string | number | null): string {
   return /[;"\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
 }
 
-export function exporterCsv(jeu: JeuDeDonnees, communes: readonly string[], source: string, genereLe: string): string {
+export function exporterCsv(jeu: JeuDeDonnees, communes: readonly string[], espace: string, genereLe: string): string {
   const lignes: (string | number | null)[][] = [];
   const niveaux: (string | null)[] = [null, ...communes];
   for (const commune of niveaux) {
     const j = commune ? restreindre(jeu, { commune }) : jeu;
     if (commune && !j.participants.length && !j.alertes.length) continue;
     const c = commune ?? 'TOTAL';
+    const unique = (x: (g: JeuDeDonnees['groupes'][number]) => string) => {
+      const v = [...new Set(j.groupes.map(x))];
+      return v.length === 1 ? v[0]! : '';
+    };
+    const region = unique((g) => g.region);
+    const departement = unique((g) => g.departement);
     const L = (rubrique: string, indicateur: string, modalite: string, valeur: number | string | null, unite: string) =>
-      lignes.push([REGION_PILOTE, DEPARTEMENT_PILOTE, c, rubrique, indicateur, modalite, valeur, unite]);
+      lignes.push([region, departement, c, rubrique, indicateur, modalite, valeur, unite]);
     const s = synthese(j);
     L('couverture', 'parents_inscrits', '', s.parentsInscrits, 'nombre');
     L('couverture', 'parents_atteints', '', s.parentsAtteints, 'nombre');
@@ -56,8 +61,8 @@ export function exporterCsv(jeu: JeuDeDonnees, communes: readonly string[], sour
     L('protection', 'part_prises_en_charge_24h', '', a.partSous24h, 'ratio');
   }
   const entete = [
-    `# TOKAM — export agrege format MINPROFF ; source=${source} ; genere=${genereLe}`,
-    '# Aucune donnee nominative. Effectifs d alertes < 3 masques. Donnees de demonstration si source=demo ou fusion.',
+    `# TOKAM — export agrege format MINPROFF ; espace=${espace} ; genere=${genereLe}`,
+    '# Aucune donnee nominative. Effectifs d alertes < 3 masques.',
     ENTETES.join(';'),
   ];
   return '﻿' + [...entete, ...lignes.map((l) => l.map(cellule).join(';'))].join('\r\n') + '\r\n';

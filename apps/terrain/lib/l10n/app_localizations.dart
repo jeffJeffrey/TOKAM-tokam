@@ -1439,6 +1439,282 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'{n} séances'**
   String journalSeances(Object n);
+
+  /// No description provided for @connexionTitre.
+  ///
+  /// In fr, this message translates to:
+  /// **'Connexion'**
+  String get connexionTitre;
+
+  /// No description provided for @connexionIntro.
+  ///
+  /// In fr, this message translates to:
+  /// **'Connectez-vous avec le compte relais créé par votre superviseur. Ensuite, l’application fonctionne sans réseau.'**
+  String get connexionIntro;
+
+  /// No description provided for @connexionIdentifiant.
+  ///
+  /// In fr, this message translates to:
+  /// **'E-mail ou téléphone'**
+  String get connexionIdentifiant;
+
+  /// No description provided for @connexionMotDePasse.
+  ///
+  /// In fr, this message translates to:
+  /// **'Mot de passe'**
+  String get connexionMotDePasse;
+
+  /// No description provided for @connexionValider.
+  ///
+  /// In fr, this message translates to:
+  /// **'Se connecter'**
+  String get connexionValider;
+
+  /// No description provided for @connexionEnCours.
+  ///
+  /// In fr, this message translates to:
+  /// **'Connexion…'**
+  String get connexionEnCours;
+
+  /// No description provided for @connexionCode.
+  ///
+  /// In fr, this message translates to:
+  /// **'Activer avec un code'**
+  String get connexionCode;
+
+  /// No description provided for @connexionDemo.
+  ///
+  /// In fr, this message translates to:
+  /// **'Découvrir en démonstration'**
+  String get connexionDemo;
+
+  /// No description provided for @connexionExplorer.
+  ///
+  /// In fr, this message translates to:
+  /// **'Explorer sans réseau'**
+  String get connexionExplorer;
+
+  /// No description provided for @connexionPremiere.
+  ///
+  /// In fr, this message translates to:
+  /// **'La première connexion demande du réseau. Ensuite, tout fonctionne hors ligne.'**
+  String get connexionPremiere;
+
+  /// No description provided for @connexionErreurIdentifiants.
+  ///
+  /// In fr, this message translates to:
+  /// **'Identifiant ou mot de passe incorrect.'**
+  String get connexionErreurIdentifiants;
+
+  /// No description provided for @connexionErreurLimite.
+  ///
+  /// In fr, this message translates to:
+  /// **'Trop de tentatives. Réessayez dans 15 minutes.'**
+  String get connexionErreurLimite;
+
+  /// No description provided for @connexionErreurDesactive.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ce compte est désactivé. Contactez votre superviseur.'**
+  String get connexionErreurDesactive;
+
+  /// No description provided for @connexionErreurRole.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ce compte n’est pas un compte relais.'**
+  String get connexionErreurRole;
+
+  /// No description provided for @connexionErreurCode.
+  ///
+  /// In fr, this message translates to:
+  /// **'Code inconnu ou expiré. Demandez un nouveau code à votre superviseur.'**
+  String get connexionErreurCode;
+
+  /// No description provided for @connexionErreurHorsLigne.
+  ///
+  /// In fr, this message translates to:
+  /// **'Pas de réseau. Rapprochez-vous d’une zone couverte, ou explorez la démonstration sans réseau.'**
+  String get connexionErreurHorsLigne;
+
+  /// No description provided for @connexionErreurServeur.
+  ///
+  /// In fr, this message translates to:
+  /// **'La plateforme ne répond pas. Réessayez plus tard.'**
+  String get connexionErreurServeur;
+
+  /// No description provided for @codeTitre.
+  ///
+  /// In fr, this message translates to:
+  /// **'Code d’activation'**
+  String get codeTitre;
+
+  /// No description provided for @codeIntro.
+  ///
+  /// In fr, this message translates to:
+  /// **'Saisissez le code remis par votre superviseur. Il est valable 48 heures et ne sert qu’une fois.'**
+  String get codeIntro;
+
+  /// No description provided for @codeChamp.
+  ///
+  /// In fr, this message translates to:
+  /// **'Code'**
+  String get codeChamp;
+
+  /// No description provided for @codeValider.
+  ///
+  /// In fr, this message translates to:
+  /// **'Activer'**
+  String get codeValider;
+
+  /// No description provided for @codeDemoAide.
+  ///
+  /// In fr, this message translates to:
+  /// **'Code de démonstration pré-rempli : il relie ce téléphone à l’espace de démonstration Menoua.'**
+  String get codeDemoAide;
+
+  /// No description provided for @pinCreerTitre.
+  ///
+  /// In fr, this message translates to:
+  /// **'Choisissez un code secret'**
+  String get pinCreerTitre;
+
+  /// No description provided for @pinCreerIntro.
+  ///
+  /// In fr, this message translates to:
+  /// **'4 à 6 chiffres. Il protège les données des parents si le téléphone est prêté.'**
+  String get pinCreerIntro;
+
+  /// No description provided for @pinConfirmerTitre.
+  ///
+  /// In fr, this message translates to:
+  /// **'Confirmez le code secret'**
+  String get pinConfirmerTitre;
+
+  /// No description provided for @pinDifferent.
+  ///
+  /// In fr, this message translates to:
+  /// **'Les deux codes sont différents. Recommencez.'**
+  String get pinDifferent;
+
+  /// No description provided for @pinTitre.
+  ///
+  /// In fr, this message translates to:
+  /// **'Code secret'**
+  String get pinTitre;
+
+  /// No description provided for @pinBonjour.
+  ///
+  /// In fr, this message translates to:
+  /// **'Bonjour, {nom}'**
+  String pinBonjour(String nom);
+
+  /// No description provided for @pinFaux.
+  ///
+  /// In fr, this message translates to:
+  /// **'Code incorrect.'**
+  String get pinFaux;
+
+  /// No description provided for @pinAttendre.
+  ///
+  /// In fr, this message translates to:
+  /// **'Trop d’essais. Patientez {secondes} secondes.'**
+  String pinAttendre(int secondes);
+
+  /// No description provided for @pinOublie.
+  ///
+  /// In fr, this message translates to:
+  /// **'Code oublié ? Se reconnecter'**
+  String get pinOublie;
+
+  /// No description provided for @pinValider.
+  ///
+  /// In fr, this message translates to:
+  /// **'Valider'**
+  String get pinValider;
+
+  /// No description provided for @pinEffacer.
+  ///
+  /// In fr, this message translates to:
+  /// **'Effacer'**
+  String get pinEffacer;
+
+  /// No description provided for @compteTitre.
+  ///
+  /// In fr, this message translates to:
+  /// **'Mon compte'**
+  String get compteTitre;
+
+  /// No description provided for @compteEspace.
+  ///
+  /// In fr, this message translates to:
+  /// **'Espace : {espace}'**
+  String compteEspace(String espace);
+
+  /// No description provided for @compteDemo.
+  ///
+  /// In fr, this message translates to:
+  /// **'Espace de démonstration'**
+  String get compteDemo;
+
+  /// No description provided for @compteSansCompte.
+  ///
+  /// In fr, this message translates to:
+  /// **'Démonstration sans compte : les séances restent sur ce téléphone.'**
+  String get compteSansCompte;
+
+  /// No description provided for @compteSeConnecter.
+  ///
+  /// In fr, this message translates to:
+  /// **'Se connecter'**
+  String get compteSeConnecter;
+
+  /// No description provided for @compteDeconnexion.
+  ///
+  /// In fr, this message translates to:
+  /// **'Se déconnecter'**
+  String get compteDeconnexion;
+
+  /// No description provided for @compteDeconnexionAide.
+  ///
+  /// In fr, this message translates to:
+  /// **'Les séances sont d’abord envoyées, puis les données des parents sont effacées de ce téléphone.'**
+  String get compteDeconnexionAide;
+
+  /// No description provided for @compteEnAttente.
+  ///
+  /// In fr, this message translates to:
+  /// **'{n} séance(s) n’ont pas pu être envoyées. Si vous vous déconnectez maintenant, elles seront perdues.'**
+  String compteEnAttente(int n);
+
+  /// No description provided for @compteDeconnecterQuandMeme.
+  ///
+  /// In fr, this message translates to:
+  /// **'Se déconnecter quand même'**
+  String get compteDeconnecterQuandMeme;
+
+  /// No description provided for @compteAnnuler.
+  ///
+  /// In fr, this message translates to:
+  /// **'Annuler'**
+  String get compteAnnuler;
+
+  /// No description provided for @envoiNonConnecte.
+  ///
+  /// In fr, this message translates to:
+  /// **'Connectez-vous pour envoyer vos séances.'**
+  String get envoiNonConnecte;
+
+  /// No description provided for @envoiCleRefusee.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ce téléphone a été déconnecté par la plateforme. Reconnectez-vous pour envoyer.'**
+  String get envoiCleRefusee;
+
+  /// No description provided for @envoiCompteDesactive.
+  ///
+  /// In fr, this message translates to:
+  /// **'Votre compte est désactivé. Contactez votre superviseur.'**
+  String get envoiCompteDesactive;
 }
 
 class _AppLocalizationsDelegate

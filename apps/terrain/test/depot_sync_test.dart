@@ -16,12 +16,24 @@ class _TransportFactice implements TransportSync {
   int statut = 200;
   bool panne = false;
   final List<({Uri url, Map<String, dynamic> corps})> recus = [];
+  final List<String?> cles = [];
 
   @override
-  Future<({int statut, String corps})> poster(Uri url, String json) async {
+  Future<({int statut, String corps})> supprimer(
+    Uri url, {
+    String? cle,
+  }) async => (statut: 200, corps: '{}');
+
+  @override
+  Future<({int statut, String corps})> poster(
+    Uri url,
+    String json, {
+    String? cle,
+  }) async {
     if (panne) throw const SocketException('Pas de reseau');
     final corps = jsonDecode(json) as Map<String, dynamic>;
     recus.add((url: url, corps: corps));
+    cles.add(cle);
     return (
       statut: statut,
       corps: jsonEncode({
@@ -32,6 +44,18 @@ class _TransportFactice implements TransportSync {
     );
   }
 }
+
+const profilDeTest = ProfilRelais(
+  nom: 'Relais de test',
+  email: 'relais@exemple.cm',
+  commune: 'Dschang',
+  region: 'Ouest',
+  departement: 'Menoua',
+  relaisId: 'rl_test_relais',
+  espace: 'production',
+  espaceNom: 'Production',
+  demonstration: false,
+);
 
 /// The outgoing queue: a closed session waits until the platform says it has
 /// it, and nothing is lost when the network is not there.
@@ -48,6 +72,7 @@ void main() {
     reglages = Reglages(base);
     transport = _TransportFactice();
     sync = DepotSync(base, reglages, transport: transport);
+    await reglages.definirConnexion('tkd_cle_de_test', profilDeTest);
     await depot.creerGroupe(
       id: 'g1',
       nom: 'Foto',
@@ -173,6 +198,23 @@ void main() {
     );
     expect(await sync.alertesEnAttente(), isEmpty);
   });
+
+  test(
+    'envoie la cle d appareil ; une cle revoquee demande une reconnexion',
+    () async {
+      await tenir('s1');
+      expect((await sync.envoyer()).issue, IssueEnvoi.envoye);
+      expect(transport.cles.single, 'tkd_cle_de_test');
+      await tenir('s2');
+      transport.statut = 401;
+      expect((await sync.envoyer()).issue, IssueEnvoi.cleRefusee);
+      transport.statut = 403;
+      expect((await sync.envoyer()).issue, IssueEnvoi.compteDesactive);
+      expect(await sync.nombreEnAttente(), 1);
+      await reglages.oublierConnexion();
+      expect((await sync.envoyer()).issue, IssueEnvoi.nonConnecte);
+    },
+  );
 
   test('l adresse de la plateforme est configurable', () async {
     await reglages.definirUrlApi('https://exemple.cm/');

@@ -8,6 +8,8 @@ import { ModeCours } from '@/components/cours/ModeCours';
 import { catalogue, dureeSequences, etiquetteModule, minutages, numeroDepuisSlug, pagesModule, texteOfficiel } from '@/lib/cours';
 import { t } from '@/lib/i18n';
 import { contexte } from '@/lib/i18n/serveur';
+import { peut } from '@/lib/auth/roles';
+import { sessionCourante } from '@/lib/auth/serveur';
 
 interface Props { params: Promise<{ slug: string }> }
 
@@ -24,6 +26,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function PageModule({ params }: Props) {
   const { slug } = await params;
   const { d, locale } = await contexte();
+  const session = await sessionCourante();
+  const outils = !!session && peut(session.utilisateur.role, 'seance');
   const c = d.cours;
   const entrees = catalogue();
   const numero = numeroDepuisSlug(slug);
@@ -57,7 +61,11 @@ export default async function PageModule({ params }: Props) {
         <div className="panneau"><p><span className="puce puce--attention">{c.enIntegration}</span> {c.enIntegrationAide}</p></div>
       ) : (
         <>
-          <ModeCours slug={slug} actif="relais" d={c} />
+          {outils ? <ModeCours slug={slug} actif="relais" d={c} /> : (
+            <p className="avis avis--info" style={{ marginBottom: 20 }}>
+              <span>{d.compte.cours.public} <Link href={`/connexion?retour=/cours/${slug}`}>{d.compte.cours.seConnecter}</Link></span>
+            </p>
+          )}
           <div className="cours__grille">
             <div className="cours__principal">
               <section className="panneau" aria-labelledby="deroule">
@@ -123,20 +131,20 @@ export default async function PageModule({ params }: Props) {
                     {m.questionsEvaluation.map((q, i) => (
                       <li key={i}>
                         {texteOfficiel(q.question) ?? c.nonDetaille}
-                        {q.reponsesAttendues?.length ? <><br /><small>{c.reponsesAttendues} : {q.reponsesAttendues.map((r) => texteOfficiel(r) ?? c.nonDetaille).join(' ; ')}</small></> : null}
+                        {outils && q.reponsesAttendues?.length ? <><br /><small>{c.reponsesAttendues} : {q.reponsesAttendues.map((r) => texteOfficiel(r) ?? c.nonDetaille).join(' ; ')}</small></> : null}
                       </li>
                     ))}
                   </ol>
                 </section>
               ) : null}
-              <section className="panneau" aria-labelledby="checklist">
+              {outils ? <section className="panneau" aria-labelledby="checklist">
                 <h2 id="checklist"><Icone nom="coche" /> {c.checklist}</h2>
                 <ul className="cases">
                   {c.checklistItems.map((x, i) => (
                     <li key={i}><label><input type="checkbox" /> <span>{x}</span></label></li>
                   ))}
                 </ul>
-              </section>
+              </section> : null}
               {pages ? <p className="citation">{t(c.source, { p: pages })}</p> : null}
             </aside>
           </div>

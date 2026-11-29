@@ -8,6 +8,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:terrain/app/etat_app.dart';
 import 'package:terrain/data/base_locale.dart';
 import 'package:terrain/data/depot_sync.dart';
+import 'package:terrain/data/reglages.dart';
 import 'package:terrain/main.dart';
 import 'package:terrain/ui/coquille.dart';
 
@@ -16,9 +17,28 @@ class TransportDeTest implements TransportSync {
   final List<Map<String, dynamic>> paquets = [];
   bool horsLigne = false;
 
+  /// Answer to sign-in calls (`/api/appareils/...`), as the platform would.
+  ({int statut, String corps})? reponseConnexion;
+  final List<Uri> appels = [];
+
   @override
-  Future<({int statut, String corps})> poster(Uri url, String json) async {
+  Future<({int statut, String corps})> supprimer(Uri url, {String? cle}) async {
+    appels.add(url);
     if (horsLigne) throw StateError('hors ligne');
+    return (statut: 200, corps: '{"revoque":true}');
+  }
+
+  @override
+  Future<({int statut, String corps})> poster(
+    Uri url,
+    String json, {
+    String? cle,
+  }) async {
+    appels.add(url);
+    if (horsLigne) throw StateError('hors ligne');
+    if (url.path.startsWith('/api/appareils/')) {
+      return reponseConnexion ?? (statut: 503, corps: '{"erreur":"technique"}');
+    }
     final paquet = jsonDecode(json) as Map<String, dynamic>;
     paquets.add(paquet);
     return (
@@ -30,6 +50,18 @@ class TransportDeTest implements TransportSync {
     );
   }
 }
+
+const profilDeTest = ProfilRelais(
+  nom: 'Relais de Foto',
+  email: 'relais.foto@demo.tokam.app',
+  commune: 'Dschang',
+  region: 'Ouest',
+  departement: 'Menoua',
+  relaisId: 'rl_test_relais',
+  espace: 'menoua',
+  espaceNom: 'Menoua',
+  demonstration: true,
+);
 
 bool _policesChargees = false;
 
@@ -79,6 +111,7 @@ Future<EtatApp> demarrerApp(
   TransportSync? transport,
   Locale? locale,
   Widget? accueil,
+  bool connecte = true,
 }) async {
   final etat = EtatApp(
     base: BaseLocale.enMemoire(),
@@ -88,6 +121,9 @@ Future<EtatApp> demarrerApp(
   await tester.runAsync(() async {
     await chargerPolices();
     await etat.demarrer();
+    if (connecte) {
+      await etat.reglages.definirConnexion('tkd_cle_de_test', profilDeTest);
+    }
     if (demonstration) await etat.installerDemonstration();
     await etat.changerLangue(locale ?? const Locale('fr'));
   });

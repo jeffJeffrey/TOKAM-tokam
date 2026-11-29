@@ -3,23 +3,20 @@ import Link from 'next/link';
 import { Icone, type NomIcone } from '@/components/Icone';
 import { Logo } from '@/components/Logo';
 import { catalogue } from '@/lib/cours';
-import { demo } from '@/lib/demo/generateur';
 import { contexte } from '@/lib/i18n/serveur';
-import { synthese } from '@/lib/indicateurs';
 import { LIENS } from '@/lib/liens';
 
 export const dynamic = 'force-dynamic';
 
 export default async function Accueil() {
-  const { d, f } = await contexte();
+  const { d } = await contexte();
   const a = d.accueil;
-  const s = synthese(demo());
   const modules = catalogue();
   const integres = modules.filter((m) => m.module).length;
 
   const portes: { cle: keyof typeof a.portes; href: string; icone: NomIcone; externe?: boolean; chiffre: string; teinte: string }[] = [
     { cle: 'cours', href: '/cours', icone: 'livre', chiffre: `${integres} / ${modules.length} modules`, teinte: 'var(--s1)' },
-    { cle: 'pilotage', href: '/pilotage', icone: 'graphe', chiffre: `${f.n(s.parentsAtteints)} parents · ${d.accueil.chiffres}`, teinte: 'var(--s3)' },
+    { cle: 'pilotage', href: '/pilotage', icone: 'graphe', chiffre: Object.values(d.compte.rolesCourts).join(' · '), teinte: 'var(--s3)' },
     { cle: 'voix', href: LIENS.voix, icone: 'telephone', externe: true, chiffre: 'Yemba · Français', teinte: 'var(--s2)' },
     { cle: 'appli', href: LIENS.apk, icone: 'android', chiffre: 'Android 7+ · APK 24 Mo', teinte: 'var(--s4)' },
   ];

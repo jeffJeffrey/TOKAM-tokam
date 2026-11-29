@@ -6,7 +6,7 @@ import 'app/etat_app.dart';
 import 'app/localisation.dart';
 import 'data/base_locale.dart';
 import 'l10n/app_localizations.dart';
-import 'ui/coquille.dart';
+import 'ui/acces/portail.dart';
 import 'ui/demarrage.dart';
 import 'ui/theme_tokam.dart';
 
@@ -46,7 +46,9 @@ class _AppTokamState extends State<AppTokam> with WidgetsBindingObserver {
   /// just have walked into network coverage.
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.paused) widget.etat.mettreEnFond();
     if (state == AppLifecycleState.resumed && widget.etat.pret) {
+      unawaited(widget.etat.revenir());
       unawaited(widget.etat.envoyerSiPossible());
     }
   }
@@ -65,9 +67,10 @@ class _AppTokamState extends State<AppTokam> with WidgetsBindingObserver {
           supportedLocales: AppLocalizations.supportedLocales,
           localizationsDelegates: delegatesTokam,
           localeResolutionCallback: resoudreLocale,
+          builder: (context, enfant) => Verrou(child: enfant),
           home:
               widget.accueil ??
-              Demarrage(etat: widget.etat, ensuite: (_) => const Coquille()),
+              Demarrage(etat: widget.etat, ensuite: (_) => const Portail()),
         ),
       ),
     );

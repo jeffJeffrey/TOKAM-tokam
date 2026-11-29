@@ -1,12 +1,4 @@
 /* Tableau de bord */
-.bandeau-demo { background: repeating-linear-gradient(-45deg, var(--attention-fond), var(--attention-fond) 14px, color-mix(in srgb, var(--attention-fond) 70%, var(--safran)) 14px, color-mix(in srgb, var(--attention-fond) 70%, var(--safran)) 28px); border-bottom: 1px solid color-mix(in srgb, var(--safran) 50%, transparent); color: var(--texte); }
-.bandeau-demo .conteneur { display: flex; flex-wrap: wrap; gap: 10px 20px; align-items: center; padding-block: 10px; }
-.bandeau-demo__texte { display: flex; gap: 10px; align-items: center; font-weight: 700; background: var(--surface); padding: 6px 12px; border-radius: 999px; }
-.bandeau-demo__texte svg { color: var(--attention); flex: none; }
-.segmente { display: inline-flex; padding: 4px; gap: 2px; border-radius: 999px; background: var(--surface); border: 1px solid var(--bord); margin-left: auto; }
-.segmente a { display: inline-flex; align-items: center; min-height: 40px; padding: 0 14px; border-radius: 999px; text-decoration: none; color: var(--texte-2); font-weight: 700; font-size: 0.9rem; }
-.segmente a[aria-current='true'] { background: var(--texte); color: var(--surface); }
-.etat-recues { width: 100%; font-size: 0.9rem; color: var(--texte-2); }
 
 .tete-page { display: grid; grid-template-columns: 1fr auto; gap: 16px 24px; align-items: end; padding-block: 32px 20px; }
 .tete-page p { color: var(--texte-2); max-width: 70ch; margin-top: 8px; }

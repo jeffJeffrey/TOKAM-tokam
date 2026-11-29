@@ -29,7 +29,7 @@ export const en: DictionnaireBase = {
     nouvelOnglet: '(new tab)',
   },
   accueil: {
-    surtitre: 'National positive parenting programme · Menoua, West region',
+    surtitre: 'National positive parenting programme · Cameroon',
     titre: 'The MINPROFF guide, carried to the village — and measured.',
     intro:
       'One platform to prepare sessions, follow parents’ progress and report to the ministry. Facilitators run sessions offline; data flows up whenever the network is there.',
@@ -39,16 +39,7 @@ export const en: DictionnaireBase = {
       voix: { titre: 'TOKAM Voice', texte: 'Parents call from a basic phone and hear an answer recorded by a voice from their own community.', action: 'Try the voice demo' },
       appli: { titre: 'Facilitator app', texte: 'The facilitator’s Android app, 100% offline, under 25 MB. All 13 sessions, timed run-through, attendance, certificates, dashboard, sync.', action: 'Download the APK' },
     },
-    chiffres: 'Simulated pilot · demonstration data',
     principe: 'AI never generates speech in a Cameroonian language: it retrieves the right words, recorded by a native speaker.',
   },
-  demo: {
-    bandeau: 'Demonstration data — simulated pilot, Menoua (West). These are not real results.',
-    sourceLibelle: 'Data shown',
-    sources: { fusion: 'Demo + received', demo: 'Demo only', recues: 'Received from the field' },
-    recuesVide: 'No field data received yet. Packets sent by the facilitator app to /api/sync will appear here.',
-    recuesEtat: '{n} session(s) received from {a} device(s) · last packet {d}',
-    stockageMemoire: 'Temporary storage (server memory): received data may be lost on restart.',
-    stockagePersistant: 'Persistent storage ({m}).',
-  },
+
 };

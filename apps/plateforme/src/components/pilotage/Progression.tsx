@@ -5,7 +5,7 @@ export function Progression({ tb, d, f }: PropsSection) {
   const semaines = tb.semaines;
   const assiduites = semaines.flatMap((s) => (s.assiduite === null ? [] : [s.assiduite]));
   const minY = assiduites.length ? Math.max(0, Math.floor((Math.min(...assiduites) - 0.08) * 10) / 10) : 0;
-  const demoVisible = tb.p.source !== 'recues';
+  const demoVisible = tb.espace.demonstration;
   const maxSeances = Math.max(1, ...semaines.map((s) => s.seances));
 
   return (
