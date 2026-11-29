@@ -1,0 +1,5 @@
+1. Ouvrir : double-cliquer sur TOKAM-presentation.html (Chrome ou Edge). Pas besoin d'Internet. Garder le dossier "assets" à côté.
+2. Plein écran : cliquer sur le gros bouton « Plein écran » de la 1re slide (ou touche F11). Échap pour sortir.
+3. Avancer : flèche droite, barre Espace, ou un clic. Reculer : flèche gauche. Le numéro (ex. 3 / 12) est en bas à droite.
+4. Secours : ouvrir TOKAM-presentation.pdf (même contenu, une slide par page) ; sans Internet, TOKAM Voix marche aussi depuis secours/TOKAM-Voix-sans-internet.html.
+5. Après la slide 12 « Merci » viennent 4 annexes (budget, plan, données, risques), pour répondre aux questions.

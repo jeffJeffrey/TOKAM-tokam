@@ -1,0 +1,59 @@
+    <svg xmlns="http://www.w3.org/2000/svg" class="illu" viewBox="0 0 520 430" role="img" aria-labelledby="illu-titre" data-label-en="Illustration: a seated mother talks to her child; in her hand, a simple keypad phone plays a human voice; behind them, ndop cloth motifs from western Cameroon.">
+      <title id="illu-titre">Illustration : une mère assise parle à son enfant ; dans sa main, un téléphone à touches fait entendre une voix humaine ; derrière eux, des motifs du tissu ndop de l'Ouest.</title>
+      <defs>
+        <pattern id="ndop" width="44" height="44" patternUnits="userSpaceOnUse"><path d="M22 6 38 22 22 38 6 22Z" fill="none" stroke="#f6f1e7" stroke-width="2.4"/><path d="M22 16 28 22 22 28 16 22Z" fill="#f6f1e7"/><g fill="#f6f1e7"><circle r="3.2"/><circle cx="44" r="3.2"/><circle cy="44" r="3.2"/><circle cx="44" cy="44" r="3.2"/></g></pattern>
+        <pattern id="ndop-zigzag" width="30" height="22" patternUnits="userSpaceOnUse"><path d="M0 16 7.5 6 15 16 22.5 6 30 16" fill="none" stroke="#f6f1e7" stroke-width="2.4"/></pattern>
+        <pattern id="wax" width="26" height="26" patternUnits="userSpaceOnUse"><rect width="26" height="26" fill="#f2a516"/><circle cx="13" cy="13" r="7.5" fill="#c2452d"/><circle cx="13" cy="13" r="3" fill="#fdfcfa"/><g fill="#2e7d5b"><circle r="4"/><circle cx="26" r="4"/><circle cy="26" r="4"/><circle cx="26" cy="26" r="4"/></g></pattern>
+        <clipPath id="cadre-ndop"><rect x="30" y="18" width="460" height="336" rx="34"/></clipPath>
+      </defs>
+      <g clip-path="url(#cadre-ndop)">
+        <rect x="30" y="18" width="460" height="336" fill="#142a47"/>
+        <g class="illu-trame"><rect x="-14" y="-26" width="560" height="430" fill="url(#ndop)" opacity=".3"/></g>
+        <rect x="30" y="28" width="460" height="22" fill="url(#ndop-zigzag)" opacity=".45"/>
+      </g>
+      <rect x="30" y="18" width="460" height="336" rx="34" fill="none" stroke="#12233a" stroke-width="4"/>
+      <circle class="illu-soleil" cx="300" cy="176" r="104" fill="#f2a516"/>
+      <g class="illu-etincelles" fill="#fbd98a"><path d="M430 76l4 10 10 4-10 4-4 10-4-10-10-4 10-4z"/><path d="M452 128l3 7 7 3-7 3-3 7-3-7-7-3 7-3z"/><path d="M408 132l2.5 6 6 2.5-6 2.5-2.5 6-2.5-6-6-2.5 6-2.5z"/></g>
+      <g class="illu-feuilles" stroke="#12233a" stroke-width="3" stroke-linejoin="round">
+        <path d="M92 352C90 300 92 250 98 206" fill="none" stroke="#2e7d5b" stroke-width="11" stroke-linecap="round"/>
+        <path d="M98 214C62 186 42 154 46 112c36 20 52 60 52 102z" fill="#2e7d5b"/>
+        <path d="M98 204c22-40 52-62 80-62-14 40-44 60-80 62z" fill="#3a9470"/>
+        <path d="M96 252c-26-8-46-24-56-44 26-2 48 14 56 44z" fill="#3a9470"/>
+      </g>
+      <ellipse cx="262" cy="378" rx="238" ry="32" fill="#a8432c" stroke="#12233a" stroke-width="4"/>
+      <ellipse cx="262" cy="370" rx="168" ry="15" fill="#fbd98a" stroke="#12233a" stroke-width="3"/>
+      <g class="illu-mere" stroke="#12233a" stroke-width="3" stroke-linejoin="round">
+        <rect x="134" y="318" width="92" height="14" rx="6" fill="#c2452d"/>
+        <path d="M144 332v32M214 332v32" stroke-width="6" stroke-linecap="round"/>
+        <path d="M146 298c-6-46 4-74 10-78 22-14 46-12 60-4 10 10 10 36 8 82z" fill="#2e7d5b"/>
+        <path d="M140 294q60-10 112 2 14 4 10 18l-4 48h-32l-4-40-72 2q-16-6-10-30z" fill="url(#wax)"/>
+        <ellipse cx="244" cy="366" rx="18" ry="6.5" fill="#5e3a24"/>
+        <path d="M162 232q-6 54 42 64" fill="none" stroke-width="20" stroke-linecap="round"/>
+        <path d="M162 232q-6 54 42 64" fill="none" stroke="#8a5a3b" stroke-width="13" stroke-linecap="round"/>
+        <rect x="178" y="190" width="20" height="28" fill="#8a5a3b"/>
+        <circle cx="190" cy="168" r="27" fill="#8a5a3b"/>
+        <path d="M162 166q-4-42 30-46 36 0 28 42-20-18-58 4z" fill="#c2452d"/>
+        <path d="M206 124q14-24 30-12-8 14-26 16z" fill="#f2a516"/>
+        <circle cx="203" cy="166" r="3.2" fill="#12233a" stroke="none"/>
+        <ellipse class="illu-bouche" cx="211" cy="182" rx="4.5" ry="2.6" fill="#12233a" stroke="none"/>
+        <circle cx="181" cy="182" r="3.6" fill="#f2a516" stroke-width="2"/>
+        <path d="M212 234q36 36 54 4" fill="none" stroke-width="20" stroke-linecap="round"/>
+        <path d="M212 234q36 36 54 4" fill="none" stroke="#8a5a3b" stroke-width="13" stroke-linecap="round"/>
+        <g class="illu-tel"><rect x="254" y="190" width="25" height="44" rx="6" fill="#12233a"/><rect x="259" y="196" width="15" height="12" rx="2" fill="#9fe3c4" stroke="none"/><g fill="#fdfcfa" stroke="none"><circle cx="262" cy="215" r="1.6"/><circle cx="266.5" cy="215" r="1.6"/><circle cx="271" cy="215" r="1.6"/><circle cx="262" cy="221" r="1.6"/><circle cx="266.5" cy="221" r="1.6"/><circle cx="271" cy="221" r="1.6"/><circle cx="262" cy="227" r="1.6"/><circle cx="266.5" cy="227" r="1.6"/><circle cx="271" cy="227" r="1.6"/></g></g>
+        <circle cx="265" cy="236" r="8" fill="#8a5a3b"/>
+      </g>
+      <g class="illu-ondes" fill="none" stroke="#12233a" stroke-width="4.5" stroke-linecap="round"><path d="M290 200q9 12 0 24"/><path d="M301 190q16 22 0 44"/><path d="M312 180q22 32 0 64"/></g>
+      <g class="illu-bulle"><path d="M232 74h66a14 14 0 0 1 14 14v26a14 14 0 0 1-14 14h-40l-20 16 5-16h-11a14 14 0 0 1-14-14V88a14 14 0 0 1 14-14z" fill="#fdfcfa" stroke="#12233a" stroke-width="3"/><path d="M265 116c-14-9-18-16-14-22 4-5 11-4 14 1 3-5 10-6 14-1 4 6 0 13-14 22z" fill="#c2452d"/></g>
+      <g class="illu-enfant" stroke="#12233a" stroke-width="3" stroke-linejoin="round">
+        <path d="M352 326v34M372 326v34" stroke-width="17" stroke-linecap="round"/>
+        <path d="M352 326v34M372 326v34" stroke="#74482f" stroke-width="10" stroke-linecap="round"/>
+        <ellipse cx="346" cy="364" rx="11" ry="5.5" fill="#12233a"/><ellipse cx="368" cy="364" rx="11" ry="5.5" fill="#12233a"/>
+        <path d="M340 312h44l3 22h-50z" fill="#1f3a5f"/>
+        <path d="M339 264q23-12 46 0l4 52h-54z" fill="#fdfcfa"/>
+        <path d="M339 284h48M338 300h50" stroke="#c2452d" stroke-width="5"/>
+        <path d="M344 276q-24 18-42 8" fill="none" stroke-width="18" stroke-linecap="round"/>
+        <path d="M344 276q-24 18-42 8" fill="none" stroke="#74482f" stroke-width="11" stroke-linecap="round"/>
+        <rect x="355" y="242" width="14" height="16" fill="#74482f"/>
+        <g class="illu-tete"><circle cx="361" cy="226" r="24" fill="#74482f"/><path d="M338 216q4-20 25-18 23 3 21 28-6-14-20-15-15-1-26 5z" fill="#12233a"/><circle cx="349" cy="228" r="3" fill="#12233a" stroke="none"/><path d="M341 238q5 5 10 1" fill="none" stroke-width="2.6" stroke-linecap="round"/></g>
+      </g>
+    </svg>

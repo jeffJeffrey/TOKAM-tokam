@@ -76,14 +76,14 @@ p{margin:0}
 .browser .bar span{margin-left:14px;font:400 24px/1 'Noto Sans';color:#44546A}
 .browser img{display:block;width:100%}
 
-.phone{width:300px;border-radius:46px;background:#0B1524;padding:12px;box-shadow:0 40px 80px rgba(11,21,36,.35),inset 0 0 0 2px #2A3A52}
+.phone{width:270px;border-radius:46px;background:#0B1524;padding:12px;box-shadow:0 40px 80px rgba(11,21,36,.35),inset 0 0 0 2px #2A3A52}
 .phone img{display:block;width:100%;border-radius:34px}
 .badge-demo{position:absolute;top:-18px;right:24px;z-index:3;background:var(--safran);color:var(--encre);font:700 24px/1 'Noto Sans';padding:10px 18px;border-radius:12px}
 
 /* ---------- S1 Accroche ---------- */
 .s-hook{text-align:center}
 .s-hook .kick{justify-content:center}
-.hook-stage{position:absolute;left:0;right:0;top:220px;display:flex;flex-direction:column;align-items:center;gap:34px;transition:transform 1.1s var(--ease)}
+.hook-stage{position:absolute;left:0;right:0;top:250px;display:flex;flex-direction:column;align-items:center;gap:34px;transition:transform 1.1s var(--ease)}
 .play{width:200px;height:200px;border-radius:50%;border:none;background:var(--safran);cursor:pointer;display:grid;place-items:center;position:relative;box-shadow:0 20px 60px rgba(242,165,22,.35);transition:transform .3s var(--ease)}
 .play:hover{transform:scale(1.04)}
 .play svg{width:84px;height:84px;margin-left:12px;fill:var(--encre)}
@@ -104,12 +104,12 @@ p{margin:0}
 .hook-title .tag b{color:var(--safran)}
 .hook-title .trad{font-size:28px;color:var(--ciel);margin:22px auto 0;max-width:1440px;font-style:italic}
 .s-hook.done .hook-stage{transform:translateY(-118px) scale(.62)}
-.s-hook.done .hook-ecoute{opacity:0;height:0;margin:-17px 0}
+.s-hook.done .hook-ecoute,.s-hook.done .hook-cap{display:none}
 
 /* ---------- S2 Equipe ---------- */
 .team{display:grid;grid-template-columns:760px 1fr;gap:56px;margin-top:56px}
 .porteur{background:var(--indigo);color:var(--papier);border-radius:36px;padding:48px;position:relative;overflow:hidden}
-.porteur::after{content:"";position:absolute;right:-60px;bottom:-60px;width:260px;height:220px;border-radius:60px;background:var(--safran);opacity:.18;transform:rotate(-12deg)}
+.porteur::after{content:none;position:absolute;right:-60px;bottom:-60px;width:260px;height:220px;border-radius:60px;background:var(--safran);opacity:.18;transform:rotate(-12deg)}
 .porteur .who{display:flex;align-items:center;gap:28px}
 .mono{width:120px;height:120px;border-radius:32px 32px 32px 8px;background:var(--safran);color:var(--encre);display:grid;place-items:center;font:800 72px/1 'Archivo'}
 .porteur .nom{font:800 46px/1.1 'Archivo'}
@@ -136,7 +136,7 @@ p{margin:0}
 .p-sub .card.ok .ico{color:#7FD1A8}
 
 /* ---------- S4 Le mur ---------- */
-.chain{display:grid;grid-template-columns:repeat(4,1fr);gap:28px;margin-top:64px}
+.chain{display:grid;grid-template-columns:300px 450px 370px 1fr;gap:28px;margin-top:64px}
 .ch{background:#fff;border:3px solid var(--trame);border-radius:28px;padding:34px 30px;position:relative;min-height:330px}
 .ch .op{font:800 28px/1 'Archivo';color:var(--muted);letter-spacing:.04em}
 .ch .v{font:800 96px/1 'Archivo';color:var(--indigo);margin:22px 0 16px;letter-spacing:-.03em;white-space:nowrap}
@@ -148,7 +148,7 @@ p{margin:0}
 .wall .safran{white-space:nowrap}
 
 /* ---------- S5 L'ecart ---------- */
-.bars{margin-top:64px;display:grid;gap:40px}
+.bars{margin-top:48px;display:grid;gap:40px}
 .brow{display:grid;grid-template-columns:420px 1fr;gap:36px;align-items:center}
 .brow .lab{display:flex;gap:18px;align-items:center;font:700 32px/1.2 'Noto Sans'}
 .brow .lab .ico{font-size:44px;color:var(--safran)}
@@ -160,7 +160,7 @@ p{margin:0}
 .on .fill{width:var(--w)}
 .gap{position:absolute;top:0;bottom:0;left:41.9%;width:54.5%;border:4px dashed var(--safran);border-left:none;border-radius:0 20px 20px 0;display:flex;align-items:center;padding-left:28px;font:700 30px/1.2 'Noto Sans';color:var(--safran);opacity:0;transition:opacity .8s 1.6s}
 .on .gap{opacity:1}
-.ecart-foot{margin-top:56px;display:grid;grid-template-columns:1fr auto;gap:40px;align-items:end}
+.ecart-foot{margin-top:36px;display:grid;grid-template-columns:1fr auto;gap:40px;align-items:end}
 .ecart-foot .card{display:flex;gap:24px;align-items:center;font-size:30px}
 .ecart-foot .card .ico{font-size:52px;color:var(--safran)}
 
@@ -174,54 +174,54 @@ p{margin:0}
 .voici{font:800 132px/1 'Archivo';color:var(--indigo);margin-top:64px;letter-spacing:-.03em}
 .voici small{display:block;font:400 32px/1.35 'Noto Sans';color:var(--muted);letter-spacing:0;margin-top:18px}
 .shots{position:relative}
-.shots .browser{position:absolute;width:820px}
+.shots .browser{position:absolute;width:760px}
 .shots .b1{left:0;top:0;transform:rotate(-1.2deg)}
-.shots .b2{right:0;top:300px;transform:rotate(1deg)}
+.shots .b2{right:0;top:270px;transform:rotate(1deg)}
 .cap{position:absolute;font:700 26px/1.25 'Noto Sans';background:var(--encre);color:var(--papier);padding:14px 20px;border-radius:14px;z-index:4;max-width:560px}
 .cap b{color:var(--safran)}
 
 /* ---------- S7 Solution ---------- */
-.bricks{display:grid;grid-template-columns:1fr 1.12fr 1fr;gap:32px;margin-top:52px;align-items:stretch}
+.bricks{display:grid;grid-template-columns:1fr 1.12fr 1fr;gap:32px;margin-top:36px;align-items:stretch}
 .brick{border-radius:32px;padding:34px;background:rgba(253,252,250,.07);border:3px solid rgba(253,252,250,.16);position:relative}
 .brick.core{background:var(--papier);color:var(--encre);border-color:var(--safran);box-shadow:0 0 0 6px rgba(242,165,22,.25)}
 .brick .who{font:700 24px/1 'Archivo';letter-spacing:.12em;text-transform:uppercase;color:#A9BCD3;display:flex;align-items:center;gap:12px}
 .brick.core .who{color:var(--muted)}
-.brick .ic{width:96px;height:96px;border-radius:26px;display:grid;place-items:center;background:var(--safran);color:var(--encre);font-size:52px;margin:26px 0 22px}
+.brick .ic{width:72px;height:72px;border-radius:20px;display:grid;place-items:center;background:var(--safran);color:var(--encre);font-size:40px;margin:18px 0 14px}
 .brick h3{font-size:48px;line-height:1.05}
-.brick p{font-size:28px;line-height:1.35;margin-top:14px;color:var(--ciel)}
+.brick p{font-size:26px;line-height:1.35;margin-top:14px;color:var(--ciel)}
 .brick.core p{color:var(--muted)}
-.brick .chip{margin-top:20px;font-size:24px}
-.studio{margin-top:32px;display:grid;grid-template-columns:96px 1fr auto;gap:28px;align-items:center;border-radius:28px;padding:26px 34px;border:3px dashed rgba(242,165,22,.7)}
-.studio .ic{width:96px;height:96px;border-radius:26px;display:grid;place-items:center;background:rgba(242,165,22,.15);color:var(--safran);font-size:52px}
+.brick .chip{margin-top:14px;font-size:24px}
+.studio{margin-top:24px;display:grid;grid-template-columns:72px 1fr auto;gap:24px;align-items:center;border-radius:28px;padding:18px 30px;border:3px dashed rgba(242,165,22,.7)}
+.studio .ic{width:72px;height:72px;border-radius:26px;display:grid;place-items:center;background:rgba(242,165,22,.15);color:var(--safran);font-size:52px}
 .studio b{font:800 38px/1 'Archivo'}
-.studio span{display:block;font-size:28px;color:var(--ciel);margin-top:8px}
+.studio span{display:block;font-size:26px;color:var(--ciel);margin-top:8px}
 .sync{position:absolute;right:-30px;top:42%;z-index:3;transform:translateX(50%);background:var(--safran);color:var(--encre);border-radius:999px;width:64px;height:64px;display:grid;place-items:center;font-size:36px}
 
 /* ---------- S8 Terrain ---------- */
 .terrain{display:grid;grid-template-columns:780px 1fr;gap:40px;height:100%}
-.feats{list-style:none;padding:0;margin:40px 0 0;display:grid;gap:20px}
-.feats li{display:flex;gap:20px;align-items:center;font-size:31px;line-height:1.25}
+.feats{list-style:none;padding:0;margin:30px 0 0;display:grid;gap:14px}
+.feats li{display:flex;gap:20px;align-items:center;font-size:29px;line-height:1.25}
 .feats li .ico{font-size:40px;color:var(--indigo);background:var(--trame);border-radius:16px;padding:10px;width:64px;height:64px}
-.chips{display:flex;flex-wrap:wrap;gap:14px;margin-top:34px}
-.formule{margin-top:30px;font-size:26px;color:var(--muted);border-left:6px solid var(--safran);padding-left:20px;line-height:1.35}
-.phones{position:relative;display:flex;gap:34px;justify-content:center;align-items:flex-start;padding-top:40px}
+.chips{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.formule{margin-top:22px;font-size:26px;color:var(--muted);border-left:6px solid var(--safran);padding-left:20px;line-height:1.35}
+.phones{position:relative;display:flex;gap:24px;justify-content:center;align-items:flex-start;padding-top:40px}
 .phones .phone:nth-child(2){margin-top:-30px}
 .phones .phone:nth-child(1),.phones .phone:nth-child(3){margin-top:60px}
 .ptag{position:absolute;font:700 24px/1 'Noto Sans';background:var(--encre);color:var(--papier);padding:12px 18px;border-radius:12px;white-space:nowrap}
 
 /* ---------- S9 Principe ---------- */
-.principe{display:grid;grid-template-columns:1fr 700px;gap:56px;margin-top:8px}
-.principe h2{font-size:84px}
+.principe{display:grid;grid-template-columns:1fr 600px;gap:56px;margin-top:8px}
+.principe h2{font-size:78px}
 .principe .lead{margin-top:26px;font-size:38px;color:var(--papier)}
-.pipe{display:grid;grid-template-columns:repeat(4,1fr);gap:26px;margin-top:52px;position:relative}
-.node{border-radius:26px;padding:26px;background:rgba(253,252,250,.08);border:3px solid rgba(253,252,250,.18);position:relative}
+.pipe{display:grid;grid-template-columns:repeat(4,1fr);gap:26px;margin-top:36px;position:relative}
+.node{border-radius:26px;padding:20px 22px;background:rgba(253,252,250,.08);border:3px solid rgba(253,252,250,.18);position:relative}
 .node .ico{font-size:46px;color:var(--safran)}
-.node b{display:block;font:800 32px/1.12 'Archivo';margin-top:14px}
-.node span{display:block;font-size:25px;color:var(--ciel);margin-top:8px;line-height:1.3}
+.node b{display:block;font:800 30px/1.12 'Archivo';margin-top:14px}
+.node span{display:block;font-size:24px;color:var(--ciel);margin-top:8px;line-height:1.3}
 .node.ok{background:var(--feuille);border-color:var(--feuille)}
 .node.ok .ico,.node.ok span{color:#fff}
 .node:not(:last-child)::after{content:"";position:absolute;right:-22px;top:56px;width:20px;height:20px;border-top:5px solid var(--safran);border-right:5px solid var(--safran);transform:translateX(-2px) rotate(45deg)}
-.branch{margin-top:16px;display:flex;gap:14px;align-items:flex-start;font:700 25px/1.3 'Noto Sans';padding:16px 18px;border-radius:18px}
+.branch{margin-top:12px;display:flex;gap:12px;align-items:flex-start;font:700 24px/1.25 'Noto Sans';padding:16px 18px;border-radius:18px}
 .branch .ico{font-size:32px;margin-top:2px}
 .branch.r{background:var(--brique);color:#fff}
 .branch.i{background:var(--papier);color:var(--encre)}
@@ -267,21 +267,21 @@ p{margin:0}
 .apport{margin-top:20px;font-size:26px;color:var(--muted)}
 
 /* ---------- S12 Durabilite ---------- */
-.dur{display:grid;grid-template-columns:820px 1fr;gap:64px;margin-top:48px}
+.dur{display:grid;grid-template-columns:760px 1fr;gap:60px;margin-top:36px}
 .cost{display:grid;gap:30px}
 .crow .l{font-size:28px;color:var(--ciel);margin-bottom:12px}
-.cbar{height:110px;border-radius:22px;display:flex;align-items:center;padding:0 30px;font:800 64px/1 'Archivo';color:var(--encre);width:0;transition:width 1.4s var(--ease)}
+.cbar{height:92px;border-radius:22px;display:flex;align-items:center;padding:0 30px;font:800 64px/1 'Archivo';color:var(--encre);width:0;transition:width 1.4s var(--ease)}
 .on .cbar{width:var(--w)}
 .cbar.c1{background:var(--papier)}.cbar.c2{background:var(--safran)}
 .cbar small{font:700 28px/1 'Noto Sans';margin-left:12px}
 .cnote{font-size:28px;color:var(--ciel);line-height:1.35;margin-top:8px}
-.pillars{display:grid;gap:18px}
-.pill{display:flex;gap:22px;align-items:center;padding:22px 26px;border-radius:22px;background:rgba(253,252,250,.07);border:3px solid rgba(253,252,250,.16)}
+.pillars{display:grid;gap:14px}
+.pill{display:flex;gap:22px;align-items:center;padding:14px 24px;border-radius:22px;background:rgba(253,252,250,.07);border:3px solid rgba(253,252,250,.16)}
 .pill .ico{font-size:46px;color:var(--safran)}
 .pill b{font:800 32px/1.15 'Archivo';display:block}
 .pill span{font-size:25px;color:var(--ciel);display:block;margin-top:4px}
-.path{display:flex;gap:0;margin-top:44px}
-.step{flex:1;padding:24px 30px 24px 52px;background:rgba(253,252,250,.1);clip-path:polygon(0 0,calc(100% - 36px) 0,100% 50%,calc(100% - 36px) 100%,0 100%,36px 50%);margin-right:-18px}
+.path{display:flex;gap:0;margin-top:32px}
+.step{flex:1;padding:18px 30px 18px 52px;background:rgba(253,252,250,.1);clip-path:polygon(0 0,calc(100% - 36px) 0,100% 50%,calc(100% - 36px) 100%,0 100%,36px 50%);margin-right:-18px}
 .step:first-child{clip-path:polygon(0 0,calc(100% - 36px) 0,100% 50%,calc(100% - 36px) 100%,0 100%);padding-left:32px}
 .step b{font:800 32px/1 'Archivo';display:block}.step span{font-size:25px;color:var(--ciel)}
 .step.now{background:var(--safran);color:var(--encre)}.step.now span{color:var(--encre)}
@@ -304,7 +304,7 @@ p{margin:0}
 
 /* ---------- S14 Demo ---------- */
 .demo3{display:grid;grid-template-columns:repeat(3,1fr);gap:36px;margin-top:64px}
-.dcard{border-radius:34px;padding:40px;background:rgba(253,252,250,.07);border:3px solid rgba(253,252,250,.18);position:relative;min-height:470px}
+.dcard{border-radius:34px;padding:40px 40px 90px;background:rgba(253,252,250,.07);border:3px solid rgba(253,252,250,.18);position:relative;min-height:520px}
 .dcard .k{font:800 150px/.8 'Archivo';color:var(--safran);opacity:.95}
 .dcard .ic{position:absolute;right:40px;top:40px;font-size:72px;color:var(--papier);opacity:.85}
 .dcard h3{font-size:46px;line-height:1.08;margin-top:34px}
@@ -317,22 +317,32 @@ p{margin:0}
 .end1{font:800 104px/1.02 'Archivo';letter-spacing:-.03em}
 .end1 .safran{display:block}
 .end2{font:700 46px/1.25 'Archivo';color:var(--ciel);margin-top:40px;max-width:1500px}
-.endbrand{display:flex;align-items:center;gap:30px;margin-top:70px}
+.endbrand{display:flex;align-items:center;gap:30px;margin-top:50px}
 .endbrand img{height:110px}
 .endbrand b{font:800 76px/1 'Archivo'}
 .endbrand span{font:700 40px/1 'Archivo';color:var(--safran);margin-left:8px}
 .links{display:flex;gap:18px;flex-wrap:wrap;margin-top:44px}
 
+
+/* partenaires */
+.partners{display:flex;align-items:center;justify-content:center;gap:28px;font:700 24px/1.2 'Archivo';letter-spacing:.04em;color:#A9BCD3}
+.partners img{background:#fff;border-radius:14px;padding:10px 16px;height:72px;object-fit:contain}
+.partners .lg-minproff{padding:6px 10px}
+.endgrid{display:grid;grid-template-columns:1fr 560px;gap:40px;align-items:center}
+.endgrid .illu{width:560px;border-radius:32px}
+.s-end .end1{font-size:80px}
+.endp{justify-content:flex-start;margin-top:40px}
 /* ---------- Annexes ---------- */
 .annex h2{font-size:60px}
 .annex .kick{color:var(--muted)}
+.dark.annex .kick{color:var(--safran)}
 table.t{width:100%;border-collapse:separate;border-spacing:0;margin-top:34px;font-size:26px;line-height:1.25}
 table.t th{font:700 24px/1.2 'Archivo';letter-spacing:.08em;text-transform:uppercase;color:var(--muted);text-align:left;padding:0 18px 12px;border-bottom:3px solid var(--indigo)}
 table.t td{padding:11px 18px;border-bottom:2px solid var(--trame);vertical-align:top}
 table.t td.r,table.t th.r{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
 table.t tr.sub td{font-weight:700;background:#F4F1EB}
 table.t tr.tot td{font:800 32px/1.2 'Archivo';border-bottom:none;background:var(--indigo);color:var(--papier)}
-table.t td.ind{padding-left:48px;color:var(--muted)}
+table.t td.sub2{padding-left:48px;color:var(--muted)}
 .cols2{display:grid;grid-template-columns:1fr 1fr;gap:44px;margin-top:40px}
 .box{border-radius:26px;padding:30px 34px;background:#fff;border:3px solid var(--trame)}
 .box h3{font-size:36px;display:flex;gap:14px;align-items:center}
@@ -444,7 +454,7 @@ table.t td.ind{padding-left:48px;color:var(--muted)}
 
 <!-- 1 · ACCROCHE -->
 <section class="slide dark s-hook" data-label="Accroche" data-cue="0:25" data-audio="assets/audio/ivr-01-accueil-ybb.mp3">
-  <div class="kick a">Concours d'innovation « Parentalité positive » · UNICEF Cameroun × MINPROFF</div>
+  <div class="partners a"><img src="assets/img/unicef.svg" alt="UNICEF" class="lg-unicef"><img src="assets/img/minproff.webp" alt="MINPROFF" class="lg-minproff"><span>Concours d'innovation Parentalité positive 2026 — UNICEF Cameroun × MINPROFF</span></div>
   <div class="hook-stage">
     <button class="play a zoom" style="--d:2" aria-label="Écouter la voix en yemba"><svg viewBox="0 0 24 24"><path d="M6 4v16l14-8z"/></svg></button>
     <div class="hook-ecoute a" style="--d:3">Écoutez.</div>
@@ -452,7 +462,7 @@ table.t td.ind{padding-left:48px;color:var(--muted)}
     <div class="hook-cap a" style="--d:5">Voix humaine enregistrée · yemba · Dschang</div>
   </div>
   <div class="hook-title f" data-f="1">
-    <div class="brand"><img src="assets/img/logo-tokam.svg" alt=""><h1>TOKAM</h1></div>
+    <div class="brand"><img src="assets/img/logo-tokam-clair.svg" alt=""><h1>TOKAM</h1></div>
     <p class="tag">« Tok am » : <b>parle-lui</b>, en pidgin camerounais.</p>
     <p class="trad">« Bonjour, et bienvenue sur TOKAM, la ligne de la parentalité positive du ministère de la Promotion de la Femme et de la Famille. Ici, ce sont de vraies voix de chez nous qui vous parlent. »</p>
   </div>
@@ -478,16 +488,16 @@ table.t td.ind{padding-left:48px;color:var(--muted)}
       </ul>
     </div>
     <div class="appuis">
-      <div class="appui a right" style="--d:3"><div class="ic"><svg class="ico"><use href="#i-shield"/></svg></div><div><b>Psychologue, prestation budgétée</b><span>Valide les contenus, supervise les cas, fixe le protocole d'alerte</span></div></div>
+      <div class="appui a right" style="--d:3"><div class="ic"><svg class="ico"><use href="#i-shield"/></svg></div><div><b>Psychologue identifiée</b><span>Valide les contenus, supervise les cas · modalités à finaliser</span></div></div>
       <div class="appui a right" style="--d:4"><div class="ic"><svg class="ico"><use href="#i-heart"/></svg></div><div><b>Centres sociaux des communes</b><span>Prennent en charge les situations signalées</span></div></div>
       <div class="appui a right" style="--d:5"><div class="ic"><svg class="ico"><use href="#i-users"/></svg></div><div><b>Délégation régionale MINPROFF · Ouest</b><span>Recrute les relais, ouvre l'accès aux communes</span></div></div>
-      <div class="appui a right" style="--d:6"><div class="ic"><svg class="ico"><use href="#i-mic"/></svg></div><div><b>Locuteurs natifs</b><span>Enregistrent et valident le corpus de voix</span></div></div>
-      <p class="team-note a" style="--d:7"><svg class="ico"><use href="#i-check"/></svg>Appuis prévus au dossier. Code ouvert, documenté : le projet est reprenable.</p>
+      <div class="appui a right" style="--d:6"><div class="ic"><svg class="ico"><use href="#i-mic"/></svg></div><div><b>Locuteurs natifs · validation linguistique</b><span>Corpus de voix ; Université de Dschang, que je solliciterai</span></div></div>
+      <p class="team-note a" style="--d:7"><svg class="ico"><use href="#i-check"/></svg>Code public sous licence MIT, documenté : le projet est reprenable.</p>
     </div>
   </div>
   <aside class="notes">
     <p>Je m'appelle Jelf, j'ai 23 ans. Je suis développeur, avec un master en intelligence artificielle de l'Université de Dschang. Je vis à Dschang et je parle yemba : le pilote se fera chez moi.</p>
-    <p>Je porte ce projet seul. Mais sa sécurité ne repose pas sur moi : une psychologue valide les contenus, les centres sociaux prennent en charge les cas, et la délégation régionale recrute les relais.</p>
+    <p>Je porte ce projet seul. Mais sa sécurité ne repose pas sur moi : une psychologue, déjà identifiée, valide les contenus, les centres sociaux prennent en charge les cas, et la délégation régionale recrute les relais.</p>
   </aside>
 </section>
 
@@ -518,11 +528,11 @@ table.t td.ind{padding-left:48px;color:var(--muted)}
     <div class="ch f" data-f="1"><div class="op">1 FACILITATEUR</div><div class="v">20</div><div class="l">parents au maximum par groupe, selon le guide</div></div>
     <div class="ch f" data-f="2"><div class="op">OBJECTIF</div><div class="v"><span class="num" data-to="1000000">1 000 000</span></div><div class="l">de parents à toucher</div></div>
     <div class="ch f" data-f="3"><div class="op">÷ 20</div><div class="v"><span class="num" data-to="50000">50 000</span></div><div class="l">cycles complets, animés en présentiel</div></div>
-    <div class="ch hot f" data-f="4"><div class="op">× 13 SÉANCES</div><div class="v">600 000+</div><div class="l">séances de 2 h, et autant de fiches papier que personne n'additionne</div></div>
+    <div class="ch hot f" data-f="4"><div class="op">× 13 SÉANCES</div><div class="v"><span class="num" data-to="650000">650 000</span></div><div class="l">séances de 2 h, et autant de fiches papier que personne n'additionne</div></div>
   </div>
   <div class="wall f" data-f="5"><span>Le mur n'est pas le message.</span><span class="safran">C'est le facilitateur.</span></div>
   <aside class="notes">
-    <p>Mais il a un plafond. <em>[→]</em> Un facilitateur, c'est 20 parents. <em>[→]</em> Pour un million de parents, <em>[→]</em> il faut 50 000 cycles. <em>[→]</em> Plus de 600 000 séances, et autant de fiches papier que personne n'additionne. <em>[→]</em> Le mur, ce n'est pas le message. C'est le facilitateur.</p>
+    <p>Mais il a un plafond. <em>[→]</em> Un facilitateur, c'est 20 parents. <em>[→]</em> Pour un million de parents, <em>[→]</em> il faut 50 000 cycles. <em>[→]</em> 650 000 séances, et autant de fiches papier que personne n'additionne. <em>[→]</em> Le mur, ce n'est pas le message. C'est le facilitateur.</p>
   </aside>
 </section>
 
@@ -532,9 +542,10 @@ table.t td.ind{padding-left:48px;color:var(--muted)}
   <h2 class="a" style="--d:1">La cible du programme est <span class="hl">dans l'écart.</span></h2>
   <div class="bars">
     <div class="brow a" style="--d:2"><div class="lab"><svg class="ico"><use href="#i-phone"/></svg>Ont un téléphone</div><div class="track"><div class="fill s" style="--w:96.4%"><b>96,4 %</b></div></div></div>
-    <div class="brow a" style="--d:3"><div class="lab"><svg class="ico"><use href="#i-globe"/></svg>Ont Internet</div><div class="track"><div class="fill" style="--w:41.9%"><b>41,9 %</b></div><div class="gap">55 points : téléphone à touches, pas de data</div></div></div>
+    <div class="brow a" style="--d:3"><div class="lab"><svg class="ico"><use href="#i-globe"/></svg>Ont Internet</div><div class="track"><div class="fill" style="--w:41.9%"><b>41,9 %</b></div><div class="gap">55 points d'écart</div></div></div>
     <div class="brow a" style="--d:4"><div class="lab"><svg class="ico"><use href="#i-users"/></svg>Sur les réseaux sociaux</div><div class="track"><div class="fill m" style="--w:19.6%"><b>19,6 %</b></div></div></div>
   </div>
+  <p class="lead a" style="--d:5;margin-top:36px">Dans l'écart : la maman de Fongo-Tongo, <b style="color:var(--papier)">téléphone à touches, pas de data.</b> C'est elle, la cible.</p>
   <div class="ecart-foot">
     <div class="card a" style="--d:6"><svg class="ico"><use href="#i-file"/></svg><div><b>Et le ministère ne voit rien :</b> présences et contrôles de fidélité sont signés sur papier, puis rangés.</div></div>
     <p class="src a" style="--d:7">DataReportal, Digital 2026 · Cameroun</p>
@@ -560,7 +571,7 @@ table.t td.ind{padding-left:48px;color:var(--muted)}
       <div class="browser b1 f" data-f="1"><div class="bar"><i></i><i></i><i></i><span>/cours</span></div><img src="assets/img/cours.webp" alt="Espace cours"></div>
       <div class="cap f" data-f="1" style="left:30px;top:470px"><b>Espace cours</b> · 13 séances du guide · 111 séquences · 57 fiches parent</div>
       <div class="browser b2 f" data-f="2"><div class="bar"><i></i><i></i><i></i><span>/pilotage</span></div><img src="assets/img/pil-haut.webp" alt="Tableau de bord de pilotage"></div>
-      <div class="cap f" data-f="2" style="right:30px;top:770px"><b>Pilotage</b> · progression, complétion, assiduité, fidélité, équité, alertes</div>
+      <div class="cap f" data-f="2" style="right:30px;top:730px"><b>Pilotage</b> · progression, complétion, assiduité, fidélité, équité, alertes</div>
     </div>
   </div>
   <aside class="notes">
@@ -571,7 +582,7 @@ table.t td.ind{padding-left:48px;color:var(--muted)}
 <!-- 7 · SOLUTION -->
 <section class="slide dark" data-label="Solution" data-cue="2:28">
   <div class="kick a">La solution</div>
-  <h2 class="a" style="--d:1">TOKAM ne remplace pas la séance de groupe. <span class="hl">Il la multiplie.</span></h2>
+  <h2 class="a" style="--d:1;font-size:72px">TOKAM ne remplace pas la séance de groupe. <span class="hl">Il la multiplie.</span></h2>
   <div class="bricks">
     <div class="brick a" style="--d:3">
       <div class="who"><svg class="ico"><use href="#i-heart"/></svg>Le parent</div>
@@ -619,7 +630,7 @@ table.t td.ind{padding-left:48px;color:var(--muted)}
         <li class="a" style="--d:5"><svg class="ico"><use href="#i-check"/></svg>Fidélité mesurée par le déroulé, pas déclarée</li>
         <li class="a" style="--d:6"><svg class="ico"><use href="#i-award"/></svg>Certificat seulement si toutes les séances sont suivies</li>
       </ul>
-      <div class="chips a" style="--d:7"><span class="chip s"><svg class="ico"><use href="#i-plane"/></svg>mode avion</span><span class="chip">Android 5.0+</span><span class="chip">14 à 17 Mo</span><span class="chip">fr · en · pcm · ybb</span></div>
+      <div class="chips a" style="--d:7"><span class="chip s"><svg class="ico"><use href="#i-plane"/></svg>mode avion</span><span class="chip">Android 7+</span><span class="chip">24 Mo</span><span class="chip">fr · en · pcm · ybb</span></div>
       <p class="formule a" style="--d:8"><b>13 séances</b> : 1 session introductive, 10 modules (le module 4 en deux séances), 1 module de fin.</p>
     </div>
     <div class="phones">
@@ -632,7 +643,7 @@ table.t td.ind{padding-left:48px;color:var(--muted)}
     </div>
   </div>
   <aside class="notes">
-    <p>L'application du relais contient les 13 séances du guide. Elle déroule chaque séance minute par minute, joue les contes en langue locale, et prend les présences sans aucun nom. Elle mesure la fidélité toute seule, et ne délivre le certificat qu'à qui a tout suivi. Moins de 17 mégaoctets, dès Android 5.</p>
+    <p>L'application du relais contient les 13 séances du guide. Elle déroule chaque séance minute par minute, joue les contes en langue locale, et prend les présences sans aucun nom. Elle mesure la fidélité toute seule, et ne délivre le certificat qu'à qui a tout suivi. 24 mégaoctets, dès Android 7.</p>
   </aside>
 </section>
 
@@ -645,7 +656,7 @@ table.t td.ind{padding-left:48px;color:var(--muted)}
       <p class="lead a" style="--d:2">Elle retrouve la bonne parole, enregistrée par une voix humaine, validée par le MINPROFF.</p>
       <div class="zero a" style="--d:3"><span class="chip s"><svg class="ico"><use href="#i-coins"/></svg>0 FCFA d'IA par appel</span><span class="chip">26 voix humaines enregistrées</span></div>
     </div>
-    <div class="browser a right" style="--d:3;align-self:start;margin-top:20px"><div class="bar"><i></i><i></i><i></i><span>tokam-voix.vercel.app</span></div><img src="assets/img/voix-03-appel-reponse-yemba.webp" alt="Réponse en yemba"></div>
+    <div class="browser a right" style="--d:3;align-self:start;margin-top:20px"><div class="bar"><i></i><i></i><i></i><span>tokam-voix.vercel.app</span></div><img src="assets/img/v3-05-appel-yemba-reponse.webp" alt="Réponse en yemba"></div>
   </div>
   <div class="pipe">
     <div class="node a" style="--d:4"><svg class="ico"><use href="#i-keypad"/></svg><b>Le parent demande</b><span>par touches, ou avec ses mots</span></div>
@@ -681,7 +692,7 @@ table.t td.ind{padding-left:48px;color:var(--muted)}
       <div class="ind a" style="--d:9"><svg class="ico"><use href="#i-keypad"/></svg>Usage de TOKAM Voix</div>
       <div class="ind a" style="--d:9"><svg class="ico"><use href="#i-alert"/></svg>Alertes et délai de prise en charge</div>
     </div>
-    <div class="browser a right" style="--d:7"><span class="badge-demo">Données de démonstration</span><div><div class="bar"><i></i><i></i><i></i><span>/pilotage · acquis et pratiques</span></div><img src="assets/img/pil-acquis.webp" alt="Acquis et changement de pratiques"></div></div>
+    <div class="browser a right" style="--d:7"><span class="badge-demo">Espace de démonstration</span><div><div class="bar"><i></i><i></i><i></i><span>/pilotage · acquis et pratiques</span></div><img src="assets/img/pil-acquis.webp" alt="Acquis et changement de pratiques"></div></div>
   </div>
   <aside class="notes">
     <p>L'impact. Le pilote, c'est trois communes de la Menoua, 60 relais, 2 400 parents, et environ 1 700 certificats, avec une hypothèse prudente. Et pour la première fois, le ministère voit ses indicateurs : progression, complétion, assiduité, fidélité, équité, alertes, et l'évolution des pratiques, avant et après.</p>
@@ -691,7 +702,7 @@ table.t td.ind{padding-left:48px;color:var(--muted)}
 <!-- 11 · FAISABILITE -->
 <section class="slide light" data-label="Faisabilité" data-cue="4:06">
   <div class="kick a">Faisabilité</div>
-  <h2 class="a" style="--d:1">Le produit existe. <span class="hl">Le pilote finance le terrain.</span></h2>
+  <h2 class="a" style="--d:1;font-size:68px">Le produit existe. <span class="hl">Le pilote finance le terrain.</span></h2>
   <div class="tl a" style="--d:2">
     <div class="tl-weeks"><span>S1</span><span>S2</span><span>S3</span><span>S4</span><span>S5</span><span>S6</span><span>S7</span><span>S8</span><span>S9</span><span>S10</span><span>S11</span><span>S12</span></div>
     <div class="tl-phases">
@@ -702,8 +713,8 @@ table.t td.ind{padding-left:48px;color:var(--muted)}
     <div class="jalons">
       <div class="jal" style="grid-column:2/span 2">S2 · accord de la délégation</div>
       <div class="jal" style="grid-column:4/span 2">S4 · corpus validé</div>
-      <div class="jal" style="grid-column:6/span 2">S5 · 80 % des relais OK</div>
-      <div class="jal" style="grid-column:8/span 3">S8 · fidélité &gt; 75 %</div>
+      <div class="jal" style="grid-column:5/span 3">S5 · 80 % des relais OK</div>
+      <div class="jal" style="grid-column:8/span 4">S8 · fidélité &gt; 75 %</div>
     </div>
   </div>
   <div class="budget">
@@ -715,14 +726,14 @@ table.t td.ind{padding-left:48px;color:var(--muted)}
     </div>
   </div>
   <aside class="notes">
-    <p>C'est faisable, parce que le produit existe déjà : le pilote finance le terrain, pas l'invention. Douze semaines : préparer, lancer, monter en charge, avec des jalons. Budget : 5 024 000 francs CFA.</p>
+    <p>C'est faisable, parce que le produit existe déjà : le pilote finance le terrain, pas l'invention. Douze semaines dès la signature : préparer, lancer, monter en charge, avec des jalons. Budget : 5 024 000 francs CFA.</p>
   </aside>
 </section>
 
 <!-- 12 · DURABILITE -->
 <section class="slide dark" data-label="Durabilité" data-cue="4:27">
   <div class="kick a">Durabilité · modèle économique</div>
-  <h2 class="a" style="--d:1">Un bien public numérique. <span class="hl">Pas un abonnement.</span></h2>
+  <h2 class="a" style="--d:1;font-size:68px">Un bien public numérique. <span class="hl">Pas un abonnement.</span></h2>
   <div class="dur">
     <div class="cost">
       <div class="crow a" style="--d:2"><div class="l">Coût par parent, pilote, développement compris</div><div class="cbar c1" style="--w:100%">2 093<small>FCFA</small></div></div>
@@ -730,7 +741,7 @@ table.t td.ind{padding-left:48px;color:var(--muted)}
       <p class="cnote a" style="--d:4">Le développement est payé une fois : plus on s'étend, moins chaque parent coûte.</p>
     </div>
     <div class="pillars">
-      <div class="pill a right" style="--d:3"><svg class="ico"><use href="#i-code"/></svg><div><b>Code sous licence ouverte</b><span>repris par qui le MINPROFF veut, sans permission</span></div></div>
+      <div class="pill a right" style="--d:3"><svg class="ico"><use href="#i-code"/></svg><div><b>Code public, licence MIT</b><span>github.com/jeffJeffrey/TOKAM-tokam</span></div></div>
       <div class="pill a right" style="--d:4"><svg class="ico"><use href="#i-mic"/></svg><div><b>Corpus propriété du programme</b><span>les voix appartiennent au programme national</span></div></div>
       <div class="pill a right" style="--d:5"><svg class="ico"><use href="#i-coins"/></svg><div><b>Aucune API payante</b><span>modèles libres, en local · hébergement ≈ 200 000 à 240 000 FCFA / an</span></div></div>
       <div class="pill a right" style="--d:6"><svg class="ico"><use href="#i-building"/></svg><div><b>Hébergé par le MINPROFF</b><span>appui technique UNICEF · maintenance assurée 12 mois après le pilote</span></div></div>
@@ -742,7 +753,7 @@ table.t td.ind{padding-left:48px;color:var(--muted)}
     <div class="step"><b>National</b><span>région par région, avec les relais du MINPROFF</span></div>
   </div>
   <aside class="notes">
-    <p>Et c'est durable : 2 093 francs par parent, environ 600 pour chaque nouvelle région. TOKAM est un bien public : code ouvert, corpus propriété du programme, aucune API payante, fait pour être hébergé par le MINPROFF.</p>
+    <p>Et c'est durable : 2 093 francs par parent, environ 600 pour chaque nouvelle région. TOKAM est un bien public : code public sous licence MIT, corpus propriété du programme, aucune API payante, fait pour être hébergé par le MINPROFF.</p>
   </aside>
 </section>
 
@@ -788,10 +799,16 @@ table.t td.ind{padding-left:48px;color:var(--muted)}
 
 <!-- 15 · CLOTURE -->
 <section class="slide dark s-end" data-label="Clôture" data-cue="après la démo">
-  <p class="end1 a">On ne multiplie pas le message.<span class="safran">On multiplie le facilitateur.</span></p>
-  <p class="end2 a" style="--d:2">Et on rend la parole au parent qui ne sait ni lire, ni se connecter.</p>
-  <div class="endbrand a" style="--d:4"><img src="assets/img/logo-tokam.svg" alt=""><b>TOKAM</b><span>parle-lui. Merci.</span></div>
-  <div class="links a" style="--d:5"><span class="chip">tokam-plateforme.vercel.app</span><span class="chip">tokam-voix.vercel.app</span><span class="chip">tokam-parentalite.vercel.app</span></div>
+  <div class="endgrid">
+    <div>
+      <p class="end1 a">On ne multiplie pas le message.<span class="safran">On multiplie le facilitateur.</span></p>
+      <p class="end2 a" style="--d:2">Et on rend la parole au parent qui ne sait ni lire, ni se connecter.</p>
+      <div class="endbrand a" style="--d:4"><img src="assets/img/logo-tokam-clair.svg" alt=""><b>TOKAM</b><span>parle-lui. Merci.</span></div>
+      <div class="links a" style="--d:5"><span class="chip s">tokam-site.vercel.app</span><span class="chip">tokam-voix.vercel.app</span><span class="chip">tokam-plateforme.vercel.app</span><span class="chip">github.com/jeffJeffrey/TOKAM-tokam</span></div>
+    </div>
+    <img class="illu a zoom" style="--d:3" src="assets/img/illu-heros.svg" alt="Une mère parle à son enfant ; dans sa main, un téléphone simple joue une voix humaine">
+  </div>
+  <div class="partners endp a" style="--d:6"><img src="assets/img/unicef.svg" alt="UNICEF" class="lg-unicef"><img src="assets/img/minproff.webp" alt="MINPROFF" class="lg-minproff"><span>Concours d'innovation Parentalité positive 2026 — UNICEF Cameroun × MINPROFF</span></div>
   <aside class="notes">
     <p>Pour finir. On ne multiplie pas le message : on multiplie le facilitateur. Et on rend la parole au parent qui ne sait ni lire, ni se connecter. TOKAM : parle-lui. Merci.</p>
   </aside>
@@ -805,14 +822,14 @@ table.t td.ind{padding-left:48px;color:var(--muted)}
   <table class="t">
     <tr><th>Poste</th><th class="r">FCFA</th></tr>
     <tr class="sub"><td>Développement (dépense non récurrente)</td><td class="r">2 240 000</td></tr>
-    <tr><td class="ind">Développement applicatif : 10 modules, hors-ligne, téléphonie</td><td class="r">1 000 000</td></tr>
-    <tr><td class="ind">Corpus audio : 3 langues × 10 modules</td><td class="r">1 000 000</td></tr>
-    <tr><td class="ind">60 kits d'images plastifiés × 4 000</td><td class="r">240 000</td></tr>
+    <tr><td class="sub2">Développement applicatif : 10 modules, hors-ligne, téléphonie</td><td class="r">1 000 000</td></tr>
+    <tr><td class="sub2">Corpus audio : 3 langues × 10 modules</td><td class="r">1 000 000</td></tr>
+    <tr><td class="sub2">60 kits d'images plastifiés × 4 000</td><td class="r">240 000</td></tr>
     <tr class="sub"><td>Déploiement et fonctionnement (3 mois)</td><td class="r">2 545 000</td></tr>
-    <tr><td class="ind">Supervision clinique (psychologue) · Formation des 60 relais (3 ateliers de 2 jours)</td><td class="r">600 000 · 550 000</td></tr>
-    <tr><td class="ind">10 téléphones Android × 45 000 · Forfaits data des relais (synchro seulement)</td><td class="r">450 000 · 315 000</td></tr>
-    <tr><td class="ind">Suivi-évaluation (enquêtes avant/après) · Minutes vocales du canal Voix</td><td class="r">250 000 · 200 000</td></tr>
-    <tr><td class="ind">Hébergement, domaine, sauvegardes (12 mois)</td><td class="r">180 000</td></tr>
+    <tr><td class="sub2">Supervision clinique (psychologue) · Formation des 60 relais (3 ateliers de 2 jours)</td><td class="r">600 000 · 550 000</td></tr>
+    <tr><td class="sub2">10 téléphones Android × 45 000 · Forfaits data des relais (synchro seulement)</td><td class="r">450 000 · 315 000</td></tr>
+    <tr><td class="sub2">Suivi-évaluation (enquêtes avant/après) · Minutes vocales du canal Voix</td><td class="r">250 000 · 200 000</td></tr>
+    <tr><td class="sub2">Hébergement, domaine, sauvegardes (12 mois)</td><td class="r">180 000</td></tr>
     <tr class="sub"><td>Imprévus 5 % (jamais pris sur la supervision, l'accessibilité ou la validation)</td><td class="r">239 000</td></tr>
     <tr class="tot"><td>Total · + ≈ 2 000 000 apportés par le porteur</td><td class="r">5 024 000</td></tr>
   </table>
@@ -823,7 +840,7 @@ table.t td.ind{padding-left:48px;color:var(--muted)}
   <div class="kick">Annexe A2 · Architecture</div>
   <h2>Hors ligne d'abord. Rien de verrouillé.</h2>
   <div class="arch">
-    <div class="box"><div class="who">Relais</div><b>TOKAM Terrain</b><ul><li>App Android native (Flutter), dès Android 5.0</li><li>Base locale SQLite, audio dans le téléphone</li><li>Synchro delta quand le réseau passe</li><li>Secours : QR code, fichier, Wi-Fi Direct</li></ul></div>
+    <div class="box"><div class="who">Relais</div><b>TOKAM Terrain</b><ul><li>App Android native (Flutter), dès Android 7, 24 Mo</li><li>Base locale SQLite, audio dans le téléphone</li><li>Synchro delta quand le réseau passe</li><li>Secours : QR code, fichier, Wi-Fi Direct</li></ul></div>
     <div class="box"><div class="who">Parent</div><b>TOKAM Voix</b><ul><li>Parcours à touches (DTMF), note vocale</li><li>Whisper local, français (pas d'ASR en yemba)</li><li>Recherche hybride : mots (BM25) + sens (embeddings multilingues, en local)</li><li>Alerte détectée avant toute recherche</li></ul></div>
     <div class="box"><div class="who">MINPROFF · UNICEF</div><b>Plateforme</b><ul><li>Espace cours : le guide, séquence par séquence</li><li>Pilotage : indicateurs, équité, alertes</li><li>Export CSV agrégé et anonymisé</li><li>PostgreSQL, conteneurs, serveur standard</li></ul></div>
   </div>
@@ -850,7 +867,7 @@ table.t td.ind{padding-left:48px;color:var(--muted)}
 </section>
 
 <section class="slide light annex" data-label="Annexe A4" data-annex="A4">
-  <div class="kick">Annexe A4 · Plan de travail · 12 semaines à compter du démarrage</div>
+  <div class="kick">Annexe A4 · Plan de travail · 12 semaines dès la signature</div>
   <h2>Trois mois, quatre jalons de décision.</h2>
   <table class="t">
     <tr><th style="width:250px">Mois</th><th>Ce qu'on fait</th><th style="width:520px">Ce qu'on livre</th></tr>
@@ -859,7 +876,7 @@ table.t td.ind{padding-left:48px;color:var(--muted)}
     <tr><td><b>3 · Monter en charge</b></td><td>S9-S10 deuxième vague, premiers certificats · S11 enquête de sortie, entretiens · S12 rapport, remise du code et de la documentation</td><td>Rapport final, feuille de route nationale</td></tr>
   </table>
   <div class="jalons" style="grid-template-columns:repeat(4,1fr);margin-top:30px"><div class="jal">Fin S2 : accord écrit de la délégation régionale</div><div class="jal">Fin S4 : corpus validé par le MINPROFF</div><div class="jal">Fin S5 : 80 % des relais réussissent une séance test</div><div class="jal">Fin S8 : fidélité &gt; 75 % avant de monter en charge</div></div>
-  <aside class="notes"><p><em>[Si question sur le calendrier.]</em> Les dates d'août sont passées : le plan court sur douze semaines à compter du démarrage convenu avec l'UNICEF.</p></aside>
+  <aside class="notes"><p><em>[Si question sur le calendrier.]</em> Les dates d'août sont passées : le plan court sur douze semaines dès la signature.</p></aside>
 </section>
 
 <section class="slide light annex" data-label="Annexe A5" data-annex="A5">
@@ -886,7 +903,7 @@ table.t td.ind{padding-left:48px;color:var(--muted)}
     <tr><td>Un enfant en danger</td><td>Détection avant toute recherche, mise en relation avec un travailleur social</td></tr>
     <tr><td>Contenu enregistré faux</td><td>Double validation : psychologue, puis MINPROFF ; le manquant est marqué, jamais inventé</td></tr>
     <tr><td>Fidélité gonflée par un relais</td><td>Elle vient de la navigation et des durées réelles, pas d'une case cochée</td></tr>
-    <tr><td>Porteur unique indisponible</td><td>Code ouvert, documentation continue, engagement de transfert de 12 mois</td></tr>
+    <tr><td>Porteur unique indisponible</td><td>Code public (MIT), documentation continue, engagement de transfert de 12 mois</td></tr>
   </table>
   <aside class="notes"><p><em>[Si question sur les risques.]</em> Commencer par la réponse, puis la preuve.</p></aside>
 </section>
@@ -906,10 +923,10 @@ table.t td.ind{padding-left:48px;color:var(--muted)}
 <section class="slide light annex" data-label="Secours B2" data-annex="B2">
   <div class="kick">Démo de secours · B2 · TOKAM Voix</div>
   <div class="grid2">
-    <div><div class="browser"><div class="bar"><i></i><i></i><i></i><span>Menu en yemba</span></div><img src="assets/img/voix-02b-appel-menu-yemba.webp" alt=""></div></div>
-    <div><div class="browser"><div class="bar"><i></i><i></i><i></i><span>Réponse validée, module 8</span></div><img src="assets/img/voix-03-appel-reponse-yemba.webp" alt=""></div></div>
-    <div><div class="browser"><div class="bar"><i></i><i></i><i></i><span>« Je ne sais pas », sans deviner</span></div><img src="assets/img/voix-06-question-je-ne-sais-pas.webp" alt=""></div></div>
-    <div><div class="browser"><div class="bar"><i></i><i></i><i></i><span>Alerte : un humain, tout de suite</span></div><img src="assets/img/voix-04-appel-alerte.webp" alt=""></div></div>
+    <div><div class="browser"><div class="bar"><i></i><i></i><i></i><span>Menu en yemba</span></div><img src="assets/img/v3-03-appel-yemba-menu.webp" alt=""></div></div>
+    <div><div class="browser"><div class="bar"><i></i><i></i><i></i><span>Réponse validée, module 8</span></div><img src="assets/img/v3-05-appel-yemba-reponse.webp" alt=""></div></div>
+    <div><div class="browser"><div class="bar"><i></i><i></i><i></i><span>« Je ne sais pas », sans deviner</span></div><img src="assets/img/v3-11-question-hors-guide-je-ne-sais-pas.webp" alt=""></div></div>
+    <div><div class="browser"><div class="bar"><i></i><i></i><i></i><span>Alerte : un humain, tout de suite</span></div><img src="assets/img/v3-07-appel-alerte-touche-9.webp" alt=""></div></div>
   </div>
   <aside class="notes"><p><em>[Plan B si TOKAM Voix ne charge pas.]</em> Montrer les quatre écrans ; rejouer la voix de la slide 1 avec la touche A.</p></aside>
 </section>
@@ -917,7 +934,7 @@ table.t td.ind{padding-left:48px;color:var(--muted)}
 <section class="slide light annex" data-label="Secours B3" data-annex="B3">
   <div class="kick">Démo de secours · B3 · Plateforme : pilotage et cours</div>
   <div class="grid2">
-    <div><div class="browser" style="position:relative;overflow:visible"><span class="badge-demo">Données de démonstration</span><div style="border-radius:20px;overflow:hidden"><div class="bar"><i></i><i></i><i></i><span>/pilotage</span></div><img src="assets/img/pil-haut.webp" alt=""></div></div></div>
+    <div><div class="browser" style="position:relative;overflow:visible"><span class="badge-demo">Espace de démonstration</span><div style="border-radius:20px;overflow:hidden"><div class="bar"><i></i><i></i><i></i><span>/pilotage</span></div><img src="assets/img/pil-haut.webp" alt=""></div></div></div>
     <div><div class="browser"><div class="bar"><i></i><i></i><i></i><span>/pilotage · progression</span></div><img src="assets/img/pil-progression.webp" alt=""></div></div>
     <div><div class="browser"><div class="bar"><i></i><i></i><i></i><span>/cours</span></div><img src="assets/img/cours.webp" alt=""></div></div>
     <div><div class="browser"><div class="bar"><i></i><i></i><i></i><span>/cours · module 8, déroulé minuté</span></div><img src="assets/img/module8.webp" alt=""></div></div>
@@ -951,8 +968,8 @@ table.t td.ind{padding-left:48px;color:var(--muted)}
     const f = document.createElement('div');
     f.className = 'foot';
     const n = s.dataset.annex ? s.dataset.annex : String(i + 1).padStart(2, '0') + ' / ' + String(mainCount).padStart(2, '0');
-    f.innerHTML = '<span class="b"><img src="assets/img/logo-tokam.svg" alt="">TOKAM</span><span class="n">' + (s.dataset.label || '') + ' · ' + n + '</span>';
-    if (!s.classList.contains('s-hook')) s.appendChild(f);
+    f.innerHTML = '<span class="b"><img src="assets/img/logo-tokam' + (s.classList.contains('dark') ? '-clair' : '') + '.svg" alt="">TOKAM</span><span class="n">' + (s.dataset.annex ? (s.dataset.annex[0] === 'A' ? 'Annexe ' : 'Démo de secours ') + n : (s.dataset.label || '') + ' · ' + n) + '</span>';
+    if (!s.classList.contains('s-hook') && !s.classList.contains('s-end')) s.appendChild(f);
   });
   document.querySelectorAll('.wave').forEach(w => {
     w.innerHTML = WAVE.map(v => '<i style="height:' + Math.max(10, Math.round(v * 130)) + 'px"></i>').join('');

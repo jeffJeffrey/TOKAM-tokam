@@ -1,0 +1,836 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TOKAM — parle-lui</title>
+<link rel="icon" href="assets/img/logo-tokam.svg">
+<style>
+@font-face{font-family:Archivo;src:url(assets/polices/Archivo-800.woff2) format("woff2");font-weight:600 900;font-display:block}
+@font-face{font-family:"Noto Sans";src:url(assets/polices/NotoSans-400.woff2) format("woff2");font-weight:300 800;font-display:block}
+:root{
+  --indigo:#1f3a5f;--encre:#12233a;--safran:#f2a516;--feuille:#2e7d5b;--brique:#c2452d;--papier:#fdfcfa;--trame:#e7e3db;
+  --sable:#f6f1e7;--nuit:#0e1c2f;
+  --display:Archivo,"Noto Sans",system-ui,sans-serif;--body:"Noto Sans",system-ui,sans-serif;
+  --ease:cubic-bezier(.2,.75,.2,1);
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#08111d;overflow:hidden}
+body{font-family:var(--body);-webkit-font-smoothing:antialiased}
+body.calme{cursor:none}
+#scene{position:fixed;left:50%;top:50%;width:1920px;height:1080px;transform:translate(-50%,-50%) scale(var(--k,.5));transform-origin:center}
+
+/* ---------- slide ---------- */
+.slide{position:absolute;inset:0;display:none;flex-direction:column;padding:84px 116px 120px;background:var(--papier);color:var(--encre);font-size:34px;line-height:1.35;overflow:hidden}
+.slide.active{display:flex}
+.slide.sombre{background:var(--indigo);color:var(--papier)}
+.slide.nuit{background:var(--nuit);color:var(--papier)}
+.slide.sombre::before,.slide.nuit::before{content:"";position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(rgba(255,255,255,.06) 2px,transparent 2.2px);background-size:30px 30px;-webkit-mask-image:linear-gradient(180deg,#000 0%,transparent 70%);mask-image:linear-gradient(180deg,#000 0%,transparent 70%)}
+.slide > *{position:relative}
+h1,h2,h3{font-family:var(--display);font-weight:800;margin:0;letter-spacing:-.025em;line-height:1.04}
+h2{font-size:80px;max-width:1650px}
+.s-calcul h2,.s-idee h2{font-size:72px}
+h3{font-size:44px;line-height:1.1}
+p{margin:0}
+.surtitre{font:700 28px/1 var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--feuille);margin-bottom:22px;display:flex;align-items:center;gap:14px}
+.surtitre::before{content:"";width:44px;height:6px;border-radius:3px;background:var(--safran)}
+.sombre .surtitre,.nuit .surtitre{color:#ffd27a}
+.hl{color:var(--brique)}
+.sombre .hl,.nuit .hl{color:var(--safran)}
+.souligne{background:linear-gradient(transparent 62%,rgba(242,165,22,.55) 62%)}
+.icone{width:1em;height:1em;flex:none;fill:none;stroke:currentColor;stroke-width:2.3;stroke-linecap:round;stroke-linejoin:round}
+
+/* pied de page : numéro */
+.pied{position:absolute;left:116px;right:116px;bottom:40px;display:flex;justify-content:space-between;align-items:center;font:700 26px/1 var(--body);color:rgba(18,35,58,.55)}
+.sombre .pied,.nuit .pied{color:rgba(253,252,250,.6)}
+.pied .marque{display:flex;align-items:center;gap:12px;font-family:var(--display);letter-spacing:.02em}
+.pied .marque svg{width:40px;height:33px}
+.pied .num{font-variant-numeric:tabular-nums;font-size:30px;padding:8px 18px;border-radius:999px;background:rgba(18,35,58,.07)}
+.sombre .pied .num,.nuit .pied .num{background:rgba(255,255,255,.1)}
+
+/* apparition douce */
+.a{opacity:0;animation:monte .9s var(--ease) forwards;animation-delay:calc(var(--d,0) * 150ms + 150ms)}
+@keyframes monte{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:none}}
+.pop{opacity:0;animation:pop .6s var(--ease) forwards;animation-delay:calc(var(--d,0) * 60ms + 400ms)}
+@keyframes pop{from{opacity:0;transform:scale(.3)}to{opacity:1;transform:none}}
+.trace{stroke-dasharray:var(--l,600);stroke-dashoffset:var(--l,600);animation:trace 1.1s var(--ease) forwards;animation-delay:calc(var(--d,0) * 150ms + 300ms)}
+@keyframes trace{to{stroke-dashoffset:0}}
+
+/* boutons */
+.bouton{display:inline-flex;align-items:center;gap:18px;min-height:84px;padding:0 36px 0 18px;border-radius:999px;border:0;font:800 32px/1 var(--display);white-space:nowrap;cursor:pointer;background:var(--safran);color:var(--encre);box-shadow:5px 5px 0 var(--encre);transition:transform .15s}
+.bouton:hover{transform:translate(-2px,-2px)}
+.bouton .rond{width:58px;height:58px;border-radius:50%;background:var(--encre);color:var(--safran);display:grid;place-items:center}
+.bouton .rond svg{width:26px;height:26px;fill:currentColor}
+.bouton.joue .rond{animation:pulse 1.2s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 12px rgba(18,35,58,.2)}}
+.bouton.contour{background:transparent;color:var(--papier);box-shadow:none;border:3px solid rgba(253,252,250,.7);padding:0 36px}
+.bouton.contour svg{width:36px;height:36px}
+
+/* cadres de captures */
+.tel{position:relative;width:236px;height:500px;border-radius:44px;background:#0b1626;padding:12px;box-shadow:0 30px 60px rgba(18,35,58,.28),inset 0 0 0 2px #2b3f5c;flex:none}
+.tel::before{content:"";position:absolute;top:22px;left:50%;width:64px;height:8px;margin-left:-32px;border-radius:4px;background:#24364f;z-index:2}
+.tel img{width:100%;height:100%;object-fit:cover;object-position:top;border-radius:33px;display:block}
+.nav{border-radius:18px;overflow:hidden;background:#fff;box-shadow:0 30px 70px rgba(18,35,58,.25),0 0 0 2px rgba(18,35,58,.08)}
+.nav .barre{height:40px;background:#e9e5dc;display:flex;align-items:center;gap:9px;padding:0 18px}
+.nav .barre i{width:13px;height:13px;border-radius:50%;background:#c9c3b6}
+.nav .barre span{margin-left:16px;height:24px;border-radius:12px;background:#fff;flex:1;max-width:420px;font:600 15px/24px var(--body);color:#6b7480;padding:0 14px}
+.nav img{display:block;width:100%}
+.logos{display:flex;align-items:center;gap:26px}
+.plaque{background:#fff;border-radius:18px;height:104px;padding:0 26px;display:flex;align-items:center;gap:30px;box-shadow:0 8px 24px rgba(0,0,0,.12)}
+.plaque img.unicef{height:40px}
+.plaque img.minproff{height:80px}
+.plaque i{width:2px;height:56px;background:var(--trame)}
+.concours{font-size:28px;line-height:1.3;max-width:620px}
+
+/* ---------- 1. titre ---------- */
+.s-titre{display:grid!important;grid-template-columns:1.18fr .82fr;column-gap:40px;align-items:start;padding-top:70px;padding-bottom:200px}
+.s-titre:not(.active){display:none!important}
+.s-titre .mot{font-size:230px;line-height:.82;letter-spacing:-.05em;display:flex}
+.s-titre .mot span{display:inline-block;opacity:0;animation:lettre 1s var(--ease) forwards}
+@keyframes lettre{from{opacity:0;transform:translateY(60px) rotate(-6deg)}to{opacity:1;transform:none}}
+.s-titre .sous{margin-top:26px;display:flex;align-items:baseline;gap:22px;flex-wrap:wrap}
+.s-titre .sous em{font:800 72px/1 var(--display);font-style:normal;color:var(--encre);background:var(--safran);padding:6px 22px 12px;border-radius:18px;box-shadow:6px 6px 0 var(--encre);display:inline-block;transform:rotate(-2deg)}
+.s-titre .sous small{font-size:30px;color:rgba(253,252,250,.85)}
+.s-titre .promesse{font-size:38px;line-height:1.3;margin-top:36px;max-width:1000px}
+.s-titre .actions{display:flex;gap:26px;margin-top:40px}
+.s-titre .illu{width:100%;margin-top:60px;filter:drop-shadow(0 30px 40px rgba(0,0,0,.3))}
+.s-titre .bas{position:absolute;left:116px;right:116px;bottom:110px;display:flex;align-items:center;gap:30px}
+
+/* ---------- 2. moi ---------- */
+.duo{display:grid;grid-template-columns:.95fr 1.05fr;gap:56px;margin-top:40px;flex:1;min-height:0}
+.carte-moi{background:var(--indigo);color:var(--papier);border-radius:32px;padding:40px 48px;display:flex;flex-direction:column;gap:20px;position:relative;overflow:hidden}
+.carte-moi .bulle{position:absolute;right:-40px;bottom:-40px;width:330px;opacity:.12}
+.carte-moi .nom{font:800 58px/1.02 var(--display);letter-spacing:-.02em}
+.puces{display:flex;flex-wrap:wrap;gap:14px}
+.puces span{background:rgba(255,255,255,.12);border-radius:999px;padding:10px 24px;font-weight:700;font-size:30px}
+.puces span.or{background:var(--safran);color:var(--encre)}
+.carte-moi ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:12px;font-size:32px;line-height:1.28}
+.carte-moi li{display:flex;gap:18px;align-items:flex-start}
+.carte-moi li svg{width:40px;height:40px;margin-top:2px;color:var(--safran)}
+.appuis h3{margin-bottom:30px}
+.appui{display:flex;gap:28px;align-items:flex-start;padding:22px 0;border-top:3px solid var(--trame)}
+.appui:first-of-type{border-top:0;padding-top:0}
+.appui .ic{width:84px;height:84px;border-radius:24px;display:grid;place-items:center;flex:none;background:var(--sable);color:var(--indigo)}
+.appui .ic svg{width:46px;height:46px}
+.appui b{display:block;font-size:36px;line-height:1.25}
+.etat{display:inline-block;margin-top:10px;font-size:28px;font-weight:700;padding:4px 18px;border-radius:999px;background:#fdf0d4;color:#7a4d00}
+.etat.vert{background:#dff1e8;color:#1d5c41}
+
+/* ---------- 3. calcul ---------- */
+.s-calcul .corps{display:grid;grid-template-columns:640px 1fr;gap:80px;margin-top:24px;flex:1;align-items:center}
+.cercle svg{width:100%;height:auto;overflow:visible}
+.legende{display:flex;gap:12px;justify-content:center;margin-top:8px}
+.legende span{background:rgba(255,255,255,.1);border-radius:999px;padding:8px 20px;font-weight:700;font-size:28px;white-space:nowrap}
+.legende span b{color:var(--safran)}
+.compte{display:flex;flex-direction:column;gap:2px}
+.ligne{display:grid;grid-template-columns:110px 1fr;align-items:center;gap:20px}
+.ligne .op{font:800 30px/1 var(--display);color:rgba(253,252,250,.6);text-align:right}
+.ligne .val{font:800 76px/1 var(--display);color:var(--safran);font-variant-numeric:tabular-nums;letter-spacing:-.03em}
+.ligne .lib{font-size:30px;line-height:1.2;color:rgba(253,252,250,.92)}
+.ligne .bloc{display:flex;flex-direction:column;gap:4px;padding:6px 0}
+.ligne.fin .val{color:#ff8f73}
+.ligne.fin .lib b{color:#fff}
+
+/* ---------- 4. blocage + idée ---------- */
+.s-idee .corps{display:grid;grid-template-columns:680px 1fr;gap:50px;margin-top:30px;flex:1;min-height:0}
+.murs{display:flex;flex-direction:column;gap:14px;justify-content:center}
+.mur{display:flex;gap:22px;align-items:center;background:#fff;border:3px solid var(--trame);border-radius:22px;padding:12px 22px;font-size:29px;line-height:1.22;font-weight:600}
+.mur .ic{width:62px;height:62px;border-radius:20px;background:#fbe6e1;color:var(--brique);display:grid;place-items:center;flex:none}
+.mur .ic svg{width:40px;height:40px}
+.schema{background:var(--sable);border-radius:32px;padding:24px 36px;display:flex;flex-direction:column;gap:6px}
+.schema .titre-ligne{font:800 30px/1 var(--display);letter-spacing:.02em;display:flex;align-items:center;gap:14px}
+.schema .titre-ligne small{font:600 28px var(--body);color:#5a6573;letter-spacing:0}
+.schema svg{width:100%;height:auto;display:block}
+.bandeau{margin-top:24px;background:var(--feuille);color:#fff;border-radius:28px;padding:20px 36px;display:flex;align-items:center;gap:34px}
+.bandeau .ic{width:92px;height:92px;border-radius:50%;background:var(--safran);color:var(--encre);display:grid;place-items:center;flex:none}
+.bandeau .ic svg{width:52px;height:52px}
+.bandeau b{font:800 46px/1.05 var(--display);display:block;letter-spacing:-.02em}
+.bandeau p{font-size:30px;line-height:1.28;margin-top:6px}
+
+/* ---------- 5/6. pièces ---------- */
+.onglets{display:flex;gap:16px;flex-wrap:wrap}
+.onglet{display:flex;align-items:center;gap:14px;border-radius:999px;padding:10px 26px 10px 10px;font-weight:700;font-size:30px;background:var(--sable);color:#7c8591}
+.onglet i{font-style:normal;width:50px;height:50px;border-radius:50%;display:grid;place-items:center;font:800 28px/1 var(--display);background:#e2ddd2;color:#7c8591}
+.onglet.on{background:var(--indigo);color:#fff}
+.onglet.on i{background:var(--safran);color:var(--encre)}
+.pieces{display:grid;grid-template-columns:1fr 1fr;gap:64px;margin-top:40px;flex:1;min-height:0}
+.piece{display:flex;flex-direction:column;min-height:0}
+.piece h3{display:flex;align-items:center;gap:20px}
+.piece h3 .n{width:68px;height:68px;border-radius:50%;background:var(--safran);display:grid;place-items:center;font-size:38px;flex:none}
+.piece ul{list-style:none;margin:20px 0 0;padding:0;display:flex;flex-direction:column;gap:8px}
+.piece li{display:flex;gap:16px;align-items:flex-start;font-size:32px;line-height:1.28}
+.piece li svg{width:34px;height:34px;color:var(--feuille);margin-top:4px}
+.piece .visuel{margin-top:auto;padding-top:22px;display:flex;gap:26px;align-items:flex-end;position:relative}
+.piece .visuel .nav{width:100%}
+.etiquette{position:absolute;font-weight:800;font-size:28px;background:var(--feuille);color:#fff;border-radius:999px;padding:10px 22px;display:flex;align-items:center;gap:10px;box-shadow:0 10px 20px rgba(0,0,0,.15)}
+.etiquette svg{width:30px;height:30px}
+.pile{position:relative;width:100%;height:520px}
+.pile .nav{position:absolute;width:600px}
+.pile .nav img{height:290px;object-fit:cover;object-position:top}
+.pile .nav:nth-child(1){left:0;top:0}
+.pile .nav:nth-child(2){right:0;bottom:0}
+.etapes{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:0;width:100%}
+.etapes li{display:flex;gap:26px;align-items:center;padding:12px 0;position:relative;font-size:32px;line-height:1.25}
+.etapes li .k{width:78px;height:78px;border-radius:24px;background:var(--indigo);color:var(--safran);display:grid;place-items:center;flex:none;position:relative;z-index:1}
+.etapes li .k svg{width:42px;height:42px;color:inherit;margin:0}
+.etapes li:not(:last-child)::after{content:"";position:absolute;left:37px;top:84px;height:30px;width:4px;background:var(--trame)}
+.etapes li.ok .k{background:var(--feuille);color:#fff}
+.note{font-size:28px;color:#5a6573;margin-top:14px}
+
+/* ---------- 7. règle d'or ---------- */
+.s-regle h2{font-size:92px;max-width:1500px}
+.flux{display:grid;grid-template-columns:1fr 90px 1fr 90px 1.25fr;align-items:center;margin-top:60px}
+.flux .boite{background:rgba(255,255,255,.08);border:3px solid rgba(255,255,255,.18);border-radius:28px;padding:30px 32px;font-size:32px;line-height:1.25;min-height:200px;display:flex;flex-direction:column;justify-content:center;gap:14px}
+.flux .boite svg.grand{width:54px;height:54px;color:var(--safran)}
+.flux .boite.voix{background:var(--papier);color:var(--encre);border-color:var(--papier)}
+.flux .boite.voix svg.grand{color:var(--feuille)}
+.flux .boite b{font-family:var(--display);font-size:36px;line-height:1.1}
+.flux .fl{width:90px;height:40px}
+.issues{display:grid;grid-template-columns:1fr 1fr;gap:34px;margin-top:40px}
+.issue{border-radius:28px;padding:28px 34px;display:flex;gap:26px;align-items:center;font-size:34px;line-height:1.25}
+.issue .ic{width:80px;height:80px;border-radius:50%;display:grid;place-items:center;flex:none}
+.issue .ic svg{width:44px;height:44px}
+.issue.humain{background:#24456e}
+.issue.humain .ic{background:var(--safran);color:var(--encre)}
+.issue.danger{background:var(--brique)}
+.issue.danger .ic{background:#fff;color:var(--brique)}
+.issue b{font-family:var(--display);font-size:38px;display:block}
+
+/* ---------- 8. pour qui ---------- */
+.s-qui .corps{display:grid;grid-template-columns:560px 1fr;gap:56px;margin-top:44px;flex:1;min-height:0}
+.photo{border-radius:32px;overflow:hidden;position:relative;background:var(--trame)}
+.photo img{width:100%;height:100%;object-fit:cover;display:block}
+.photo figcaption{position:absolute;left:18px;bottom:16px;font-size:16px;color:#fff;opacity:.8}
+.grille4{display:grid;grid-template-columns:1fr 1fr;gap:26px}
+.public{background:#fff;border:3px solid var(--trame);border-radius:28px;padding:30px 32px;display:flex;flex-direction:column;gap:14px}
+.public .ic{width:76px;height:76px;border-radius:22px;display:grid;place-items:center;background:var(--indigo);color:var(--safran)}
+.public .ic svg{width:42px;height:42px}
+.public b{font:800 38px/1.1 var(--display)}
+.public p{font-size:31px;line-height:1.3;color:#334155}
+
+/* ---------- 9. impact ---------- */
+.s-impact .corps{display:grid;grid-template-columns:1020px 1fr;gap:56px;margin-top:40px;flex:1;min-height:0;align-items:start}
+.voit{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px}
+.voit li{display:flex;align-items:center;gap:22px;font-size:32px;font-weight:600;background:#fff;border:3px solid var(--trame);border-radius:22px;padding:10px 20px}
+.voit li .ic{width:62px;height:62px;border-radius:18px;background:#dff1e8;color:var(--feuille);display:grid;place-items:center;flex:none}
+.voit li .ic svg{width:36px;height:36px}
+.voit li.alerte .ic{background:#fbe6e1;color:var(--brique)}
+.encart{margin-top:22px;font-size:30px;line-height:1.3;display:flex;gap:16px;align-items:flex-start;color:#334155}
+.encart svg{width:40px;height:40px;color:var(--feuille);margin-top:2px}
+
+/* ---------- 10. faisable ---------- */
+.tuiles{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;margin-top:46px}
+.tuile{background:rgba(255,255,255,.08);border:3px solid rgba(255,255,255,.16);border-radius:28px;padding:30px 34px;display:flex;flex-direction:column;gap:8px}
+.tuile .val{font:800 80px/1 var(--display);letter-spacing:-.03em;color:var(--safran);font-variant-numeric:tabular-nums;white-space:nowrap}
+.tuile .val small{font-size:40px;letter-spacing:0}
+.tuile .lib{font-size:31px;line-height:1.25}
+.tuile.forte{background:var(--safran);color:var(--encre);border-color:var(--safran)}
+.tuile.forte .val{color:var(--encre)}
+.garanties{display:flex;gap:22px;margin-top:34px;flex-wrap:wrap}
+.garanties span{display:flex;align-items:center;gap:14px;background:var(--papier);color:var(--encre);border-radius:999px;padding:14px 30px;font-weight:700;font-size:31px}
+.garanties svg{width:36px;height:36px;color:var(--feuille)}
+
+/* ---------- 11. démo ---------- */
+.temps{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;margin-top:54px}
+.temps .t{background:var(--papier);color:var(--encre);border-radius:32px;padding:40px 38px;display:flex;flex-direction:column;gap:22px;min-height:330px;position:relative}
+.temps .t .n{font:800 120px/0.8 var(--display);color:var(--safran);-webkit-text-stroke:3px var(--encre)}
+.temps .t b{font:800 46px/1.08 var(--display)}
+.temps .t p{font-size:31px;color:#334155}
+.temps .t svg.ic{position:absolute;right:34px;top:38px;width:70px;height:70px;color:var(--indigo)}
+.liens{display:flex;gap:16px;margin-top:40px}
+.liens a{display:flex;align-items:center;gap:12px;color:var(--papier);text-decoration:none;border:3px solid rgba(255,255,255,.35);border-radius:999px;padding:12px 24px;font-size:28px;font-weight:600}
+.liens a b{color:var(--safran)}
+.liens a svg{width:32px;height:32px}
+
+/* ---------- 12. fin ---------- */
+.s-fin{display:grid!important;grid-template-columns:640px 1fr;gap:72px;align-items:center;padding-bottom:140px}
+.s-fin:not(.active){display:none!important}
+.s-fin .photo{height:760px}
+.s-fin blockquote{margin:0;font:800 70px/1.06 var(--display);letter-spacing:-.025em}
+.s-fin .merci{font:800 150px/.9 var(--display);color:var(--safran);margin-top:44px;letter-spacing:-.04em}
+.s-fin .contact{margin-top:34px;display:flex;flex-direction:column;gap:12px;font-size:34px}
+.s-fin .contact span{display:flex;align-items:center;gap:16px}
+.s-fin .contact svg{width:40px;height:40px;color:var(--safran)}
+.s-fin .logos{margin-top:40px}
+
+/* ---------- annexes ---------- */
+.annexe{padding-top:70px}
+.annexe h2{font-size:64px}
+.annexe .surtitre{color:#7a4d00}
+table{border-collapse:collapse;width:100%;font-size:29px;line-height:1.25}
+td{padding:9px 0;border-bottom:2px solid var(--trame);vertical-align:top}
+td.m{text-align:right;font-variant-numeric:tabular-nums;font-weight:700;white-space:nowrap;padding-left:24px}
+tr.tete td{font:800 32px/1.2 var(--display);color:var(--indigo);border-bottom:4px solid var(--indigo);padding-top:16px}
+tr.total td{font:800 38px/1.2 var(--display);border-bottom:0;padding-top:18px;color:var(--brique)}
+.col2{display:grid;grid-template-columns:1fr 1fr;gap:64px;margin-top:34px}
+.mois{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:38px}
+.mois .m{background:var(--sable);border-radius:28px;padding:28px 32px}
+.mois .m b{font:800 40px/1.1 var(--display);color:var(--indigo);display:block;margin-bottom:14px}
+.mois .m ul{margin:0;padding-left:28px;font-size:29px;line-height:1.3;display:flex;flex-direction:column;gap:8px}
+.jalons{margin-top:30px;display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.jalons div{border-left:6px solid var(--safran);padding:6px 0 6px 20px;font-size:28px;line-height:1.28}
+.jalons b{display:block;font-family:var(--display);font-size:30px;color:var(--indigo)}
+.liste-donnees{list-style:none;margin:20px 0 0;padding:0;display:flex;flex-direction:column;gap:16px}
+.liste-donnees li{display:flex;gap:18px;align-items:flex-start;font-size:31px;line-height:1.3}
+.liste-donnees li svg{width:38px;height:38px;flex:none;margin-top:2px}
+.garde svg{color:var(--feuille)}
+.jamais svg{color:var(--brique)}
+.boite-donnees{border-radius:28px;padding:34px 38px;border:3px solid var(--trame);background:#fff}
+.boite-donnees h3{display:flex;gap:16px;align-items:center}
+.risques td{font-size:29px;padding:12px 0}
+.risques td:first-child{font-weight:700;width:38%;padding-right:30px}
+
+/* aide pour avancer (écran seulement) */
+.aide{position:absolute;left:50%;bottom:36px;transform:translateX(-50%);font-size:26px;color:rgba(253,252,250,.75);display:flex;gap:12px;align-items:center;animation:clignote 2.4s 3s infinite}
+.aide kbd{font:700 24px/1 var(--body);border:2px solid rgba(253,252,250,.5);border-radius:8px;padding:6px 12px}
+@keyframes clignote{50%{opacity:.35}}
+:fullscreen .plein{display:none}
+
+@media (prefers-reduced-motion:reduce){.a,.pop,.s-titre .mot span{animation:none!important;opacity:1!important}.trace{animation:none!important;stroke-dashoffset:0!important}}
+
+/* ---------- impression / PDF : une slide par page, état final ---------- */
+@page{size:1920px 1080px;margin:0}
+@media print{
+  html,body{height:auto;overflow:visible;background:none}
+  #scene{position:static;transform:none;width:1920px;height:auto}
+  .slide,.s-titre,.s-fin{display:flex!important;position:relative;width:1920px;height:1080px;break-after:page;page-break-after:always}
+  .slide.s-titre:not(.active),.slide.s-fin:not(.active),.slide.s-titre,.slide.s-fin{display:grid!important}
+  .slide:last-child{break-after:auto;page-break-after:auto}
+  .a,.pop,.s-titre .mot span{animation:none!important;opacity:1!important;transform:none}
+  .trace{animation:none!important;stroke-dashoffset:0!important}
+  .plein,.aide,.ecoute{display:none!important}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="logo" viewBox="0 0 128 104"><path d="M23 6H71a17 17 0 0 1 17 17v24a17 17 0 0 1-17 17H46L26 84l4-20h-7A17 17 0 0 1 6 47V23A17 17 0 0 1 23 6Z" fill="#1F3A5F"/><path d="M79 44h28a15 15 0 0 1 15 15v12a15 15 0 0 1-15 15h-3v13L92 86H79a15 15 0 0 1-15-15V59a15 15 0 0 1 15-15Z" fill="#F2A516" stroke="#FDFCFA" stroke-width="7" stroke-linejoin="round"/></symbol>
+    <symbol id="logo-clair" viewBox="0 0 128 104"><path d="M23 6H71a17 17 0 0 1 17 17v24a17 17 0 0 1-17 17H46L26 84l4-20h-7A17 17 0 0 1 6 47V23A17 17 0 0 1 23 6Z" fill="#FDFCFA"/><path d="M79 44h28a15 15 0 0 1 15 15v12a15 15 0 0 1-15 15h-3v13L92 86H79a15 15 0 0 1-15-15V59a15 15 0 0 1 15-15Z" fill="#F2A516" stroke="#1F3A5F" stroke-width="7" stroke-linejoin="round"/></symbol>
+    <symbol id="i-livre" viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5"/><path d="M9 8h7M9 12h5"/></symbol>
+    <symbol id="i-graph" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M7 15l4-5 3 3 5-7"/></symbol>
+    <symbol id="i-tel" viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></symbol>
+    <symbol id="i-android" viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="3"/><path d="M10 18h4"/></symbol>
+    <symbol id="i-fleche" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-telecharger" viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M4 21h16"/></symbol>
+    <symbol id="i-ok" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M8 12.5l2.6 2.6L16 9.5"/></symbol>
+    <symbol id="i-micro" viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4"/></symbol>
+    <symbol id="i-bouclier" viewBox="0 0 24 24"><path d="M12 2l8 3v6c0 5-3.4 9.3-8 11-4.6-1.7-8-6-8-11V5z"/><path d="M12 8v4M12 16h.01"/></symbol>
+    <symbol id="i-horsligne" viewBox="0 0 24 24"><path d="M2 2l20 20M8.5 16.5a5 5 0 0 1 7 0M5 13a10 10 0 0 1 5.2-2.8M19 13a10 10 0 0 0-2-1.4M2 8.8a15 15 0 0 1 4.2-2.7M22 8.8A15 15 0 0 0 11 5M12 20h.01"/></symbol>
+    <symbol id="i-oreille" viewBox="0 0 24 24"><path d="M6 8.5a6 6 0 1 1 12 0c0 3.5-3 4.5-3 7.5a3.5 3.5 0 0 1-6.5 1.8"/><path d="M10 8.5a2 2 0 1 1 4 0"/></symbol>
+    <symbol id="i-oeil" viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+    <symbol id="i-main" viewBox="0 0 24 24"><path d="M18 11V6a2 2 0 0 0-4 0M14 10V4a2 2 0 0 0-4 0v2M10 10.5V6a2 2 0 0 0-4 0v8a8 8 0 0 0 16 0v-2a2 2 0 0 0-4 0"/></symbol>
+    <symbol id="i-touches" viewBox="0 0 24 24"><circle cx="6" cy="5" r="1.6"/><circle cx="12" cy="5" r="1.6"/><circle cx="18" cy="5" r="1.6"/><circle cx="6" cy="11" r="1.6"/><circle cx="12" cy="11" r="1.6"/><circle cx="18" cy="11" r="1.6"/><circle cx="6" cy="17" r="1.6"/><circle cx="12" cy="17" r="1.6"/><circle cx="18" cy="17" r="1.6"/></symbol>
+    <symbol id="i-route" viewBox="0 0 24 24"><circle cx="12" cy="10" r="3"/><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/></symbol>
+    <symbol id="i-cadenas" viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19M12 2.5a14 14 0 0 1 0 19M12 2.5a14 14 0 0 0 0 19"/></symbol>
+    <symbol id="i-gens" viewBox="0 0 24 24"><circle cx="9" cy="7" r="3.5"/><path d="M2 21v-1a6 6 0 0 1 6-6h2a6 6 0 0 1 6 6v1"/><path d="M16 3.5a3.5 3.5 0 0 1 0 7M22 21v-1a6 6 0 0 0-4-5.6"/></symbol>
+    <symbol id="i-ecole" viewBox="0 0 24 24"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5"/></symbol>
+    <symbol id="i-courriel" viewBox="0 0 24 24"><rect x="2.5" y="5" width="19" height="14" rx="2"/><path d="M3 6.5l9 6.5 9-6.5"/></symbol>
+    <symbol id="i-code" viewBox="0 0 24 24"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></symbol>
+    <symbol id="i-sync" viewBox="0 0 24 24"><path d="M21 12a9 9 0 0 1-15.5 6.3L3 16M3 12a9 9 0 0 1 15.5-6.3L21 8"/><path d="M21 3v5h-5M3 21v-5h5"/></symbol>
+  
+<symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z"/></symbol>
+<symbol id="i-pause" viewBox="0 0 24 24"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></symbol>
+<symbol id="i-plein" viewBox="0 0 24 24"><path d="M3 9V3h6M21 9V3h-6M3 15v6h6M21 15v6h-6"/></symbol>
+<symbol id="i-papier" viewBox="0 0 24 24"><path d="M6 2h9l5 5v15H6z"/><path d="M14 2v6h6M9 13h8M9 17h6"/></symbol>
+<symbol id="i-horloge" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M12 6.5V12l3.5 2.5"/></symbol>
+<symbol id="i-alerte" viewBox="0 0 24 24"><path d="M12 3 2 20.5h20z"/><path d="M12 10v5M12 18h.01"/></symbol>
+<symbol id="i-question" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M9.3 9a2.8 2.8 0 0 1 5.4 1c0 2-2.7 2.4-2.7 4.2M12 17.5h.01"/></symbol>
+<symbol id="i-cible" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></symbol>
+<symbol id="i-croix" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M8.5 8.5l7 7M15.5 8.5l-7 7"/></symbol>
+<symbol id="i-certif" viewBox="0 0 24 24"><circle cx="12" cy="9" r="6"/><path d="M8.5 13.8 7 22l5-3 5 3-1.5-8.2"/></symbol>
+<symbol id="i-cle" viewBox="0 0 24 24"><circle cx="8" cy="15" r="5"/><path d="M11.5 11.5 21 2M17 6l3 3M14.5 8.5l2 2"/></symbol>
+<symbol id="i-image" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 9"/></symbol>
+<symbol id="i-lien" viewBox="0 0 24 24"><path d="M10 14a4.5 4.5 0 0 0 6.4 0l3.2-3.2a4.5 4.5 0 0 0-6.4-6.4L12 5.6M14 10a4.5 4.5 0 0 0-6.4 0l-3.2 3.2a4.5 4.5 0 0 0 6.4 6.4L12 18.4"/></symbol>
+</defs></svg>
+
+<main id="scene">
+
+<!-- 1 · TITRE -->
+<section class="slide sombre s-titre" data-titre="Titre">
+  <div>
+    <p class="surtitre a" style="--d:0">Parentalité positive · Cameroun</p>
+    <h1 class="mot" aria-label="TOKAM"><span style="animation-delay:.1s">T</span><span style="animation-delay:.18s">O</span><span style="animation-delay:.26s">K</span><span style="animation-delay:.34s">A</span><span style="animation-delay:.42s">M</span></h1>
+    <p class="sous a" style="--d:3"><em>parle-lui</em><small>« tok am », en pidgin camerounais</small></p>
+    <p class="promesse a" style="--d:4">Parler à son enfant au lieu de le frapper. TOKAM porte le programme du MINPROFF jusqu'au village&nbsp;: <b style="color:var(--safran)">sans réseau, au téléphone le plus simple, avec de vraies voix d'ici.</b></p>
+    <div class="actions a" style="--d:5">
+      <button class="bouton ecoute" type="button" data-audio="assets/audio/ivr-01-accueil-ybb.mp3"><span class="rond"><svg><use href="#i-play"/></svg></span><span class="txt">Écouter une vraie voix en yemba</span></button>
+      <button class="bouton contour plein" type="button" id="plein"><svg class="icone"><use href="#i-plein"/></svg>Plein écran</button>
+    </div>
+  </div>
+  <div class="a" style="--d:2"><img class="illu" src="assets/img/illu-heros.svg" alt="Une mère parle à son enfant, un téléphone simple à la main"></div>
+  <div class="bas a" style="--d:6">
+    <div class="plaque"><img class="unicef" src="assets/img/unicef.svg" alt="UNICEF"><i></i><img class="minproff" src="assets/img/minproff.webp" alt="MINPROFF"></div>
+    <p class="concours">Concours d'innovation Parentalité positive 2026 — UNICEF Cameroun × MINPROFF</p>
+  </div>
+  <p class="aide">Pour avancer&nbsp;: <kbd>→</kbd> <kbd>Espace</kbd> ou un clic</p>
+</section>
+
+<!-- 2 · QUI JE SUIS -->
+<section class="slide" data-titre="Qui je suis">
+  <p class="surtitre a">Qui je suis</p>
+  <h2 class="a" style="--d:1">Je suis d'ici. <span class="hl">Je parle la langue des parents.</span></h2>
+  <div class="duo">
+    <div class="carte-moi a" style="--d:2">
+      <svg class="bulle"><use href="#logo-clair"/></svg>
+      <p class="nom">Jelf NGUIMDO KENFACK</p>
+      <div class="puces"><span>23 ans</span><span>Dschang</span><span class="or">Je parle yemba</span></div>
+      <ul>
+        <li><svg class="icone"><use href="#i-code"/></svg><span>Développeur. Master en intelligence artificielle, Université de Dschang.</span></li>
+        <li><svg class="icone"><use href="#i-route"/></svg><span>Je vis là où le premier essai aura lieu&nbsp;: la Menoua.</span></li>
+        <li><svg class="icone"><use href="#i-ok"/></svg><span>J'ai construit les quatre pièces de TOKAM.</span></li>
+      </ul>
+    </div>
+    <div class="appuis">
+      <h3 class="a" style="--d:3">Avec moi</h3>
+      <div class="appui a" style="--d:4"><span class="ic"><svg class="icone"><use href="#i-bouclier"/></svg></span><div><b>Une psychologue, pour la protection de l'enfant.</b><span class="etat">Identifiée · modalités à finaliser</span></div></div>
+      <div class="appui a" style="--d:5"><span class="ic"><svg class="icone"><use href="#i-ecole"/></svg></span><div><b>L'Université de Dschang, pour vérifier les langues.</b><span class="etat">À solliciter</span></div></div>
+      <div class="appui a" style="--d:6"><span class="ic"><svg class="icone"><use href="#i-micro"/></svg></span><div><b>Des locuteurs natifs, pour enregistrer les voix.</b><span class="etat vert">Avec leur accord enregistré</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 3 · PROBLÈME 1 -->
+<section class="slide sombre s-calcul" data-titre="Le problème (1)">
+  <p class="surtitre a">Le problème · 1 sur 2</p>
+  <h2 class="a" style="--d:1">Le programme marche. <span class="hl">Mais tout passe par un facilitateur.</span></h2>
+  <div class="corps">
+    <div class="cercle a" style="--d:2">
+      <svg viewBox="0 0 760 560" id="svg-cercle" role="img" aria-label="Un facilitateur au centre de 20 parents"></svg>
+      <div class="legende"><span><b>1</b> facilitateur</span><span><b>20</b> parents</span><span><b>13</b> séances de <b>2 h</b></span></div>
+    </div>
+    <div class="compte">
+      <div class="ligne a" style="--d:3"><span class="op">Objectif</span><div class="bloc"><span class="val" data-compte="1000000">1 000 000</span><span class="lib">parents à toucher</span></div></div>
+      <div class="ligne a" style="--d:5"><span class="op">÷ 20</span><div class="bloc"><span class="val" data-compte="50000">50 000</span><span class="lib">groupes, chacun avec son facilitateur formé</span></div></div>
+      <div class="ligne a" style="--d:7"><span class="op">× 13</span><div class="bloc"><span class="val" data-compte="650000">650 000</span><span class="lib">séances de 2 heures</span></div></div>
+      <div class="ligne fin a" style="--d:9"><span class="op">=</span><div class="bloc"><span class="val" data-compte="650000">650 000</span><span class="lib">fiches de présence sur papier… <b>que personne n'additionne.</b></span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 4 · PROBLÈME 2 + IDÉE -->
+<section class="slide s-idee" data-titre="Le problème (2)">
+  <p class="surtitre a">Le problème · 2 sur 2</p>
+  <h2 class="a" style="--d:1">Le message existe déjà. <span class="hl">Le blocage, c'est le facilitateur.</span></h2>
+  <div class="corps">
+    <div class="murs">
+      <div class="mur a" style="--d:2"><span class="ic"><svg class="icone"><use href="#i-gens"/></svg></span>Pas assez de facilitateurs formés.</div>
+      <div class="mur a" style="--d:3"><span class="ic"><svg class="icone"><use href="#i-horloge"/></svg></span>Des séances longues à préparer.</div>
+      <div class="mur a" style="--d:4"><span class="ic"><svg class="icone"><use href="#i-papier"/></svg></span>Un suivi sur papier.</div>
+      <div class="mur a" style="--d:5"><span class="ic"><svg class="icone"><use href="#i-oreille"/></svg></span>Des parents qui ne lisent pas, sans smartphone, qui parlent une langue locale.</div>
+    </div>
+    <div class="schema a" style="--d:3">
+      <p class="titre-ligne">Aujourd'hui <small>— 1 facilitateur formé, 1 groupe</small></p>
+      <svg viewBox="0 24 980 104" id="svg-avant"></svg>
+      <p class="titre-ligne" style="margin-top:8px;color:var(--feuille)">Avec TOKAM <small>— chaque relais du village anime un groupe</small></p>
+      <svg viewBox="0 6 980 214" id="svg-apres"></svg>
+    </div>
+  </div>
+  <div class="bandeau a" style="--d:7">
+    <span class="ic"><svg class="icone"><use href="#i-gens"/></svg></span>
+    <div><b>L'idée&nbsp;: multiplier les facilitateurs.</b>
+    <p>Un outil qui guide le relais minute par minute, avec de vraies voix dans la langue des parents. Il anime la séance aussi fidèlement qu'un expert.</p></div>
+  </div>
+</section>
+
+<!-- 5 · SOLUTION 1-2 -->
+<section class="slide" data-titre="La solution (1)">
+  <div class="onglets a"><span class="onglet on"><i>1</i>L'app du relais</span><span class="onglet on"><i>2</i>TOKAM Voix</span><span class="onglet"><i>3</i>La plateforme</span><span class="onglet"><i>4</i>Le studio des voix</span></div>
+  <div class="pieces">
+    <div class="piece">
+      <h3 class="a" style="--d:1"><span class="n">1</span>L'app du relais</h3>
+      <ul class="a" style="--d:2">
+        <li><svg class="icone"><use href="#i-horsligne"/></svg>Elle marche sans réseau.</li>
+        <li><svg class="icone"><use href="#i-horloge"/></svg>Elle guide la séance minute par minute.</li>
+        <li><svg class="icone"><use href="#i-certif"/></svg>Elle prend les présences et donne les certificats.</li>
+      </ul>
+      <div class="visuel">
+        <div class="tel a" style="--d:3"><img src="assets/img/tel-04-accueil-c.webp" alt="Accueil de l'app du relais"></div>
+        <div class="tel a" style="--d:4"><img src="assets/img/tel-12-sequence-en-cours.webp" alt="Séance en cours, avec le minuteur"></div>
+        <span class="etiquette a" style="--d:6;right:0;bottom:40px"><svg class="icone"><use href="#i-horsligne"/></svg>Mode avion</span>
+      </div>
+    </div>
+    <div class="piece">
+      <h3 class="a" style="--d:3"><span class="n">2</span>TOKAM Voix</h3>
+      <ul class="a" style="--d:4">
+        <li><svg class="icone"><use href="#i-tel"/></svg>Le parent appelle d'un téléphone simple.</li>
+        <li><svg class="icone"><use href="#i-touches"/></svg>Il tape une touche, ou il pose sa question.</li>
+        <li><svg class="icone"><use href="#i-oreille"/></svg>Il entend une vraie voix, dans sa langue.</li>
+      </ul>
+      <div class="visuel" style="flex-direction:column;align-items:flex-start">
+        <div class="nav a" style="--d:5"><div class="barre"><i></i><i></i><i></i><span>tokam-voix.vercel.app</span></div><img style="height:440px;object-fit:cover;object-position:top" src="assets/img/v3-05-appel-yemba-reponse.webp" alt="Appel : réponse en yemba"></div>
+        <button class="bouton ecoute a" style="--d:7;position:absolute;left:24px;bottom:24px;min-height:72px;font-size:28px" type="button" data-audio="assets/audio/m08-r01-frapper-ybb.mp3"><span class="rond" style="width:50px;height:50px"><svg><use href="#i-play"/></svg></span><span class="txt">Écouter la réponse en yemba</span></button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 6 · SOLUTION 3-4 -->
+<section class="slide" data-titre="La solution (2)">
+  <div class="onglets a"><span class="onglet"><i>1</i>L'app du relais</span><span class="onglet"><i>2</i>TOKAM Voix</span><span class="onglet on"><i>3</i>La plateforme</span><span class="onglet on"><i>4</i>Le studio des voix</span></div>
+  <div class="pieces" style="grid-template-columns:1.12fr .88fr">
+    <div class="piece">
+      <h3 class="a" style="--d:1"><span class="n">3</span>La plateforme</h3>
+      <ul class="a" style="--d:2">
+        <li><svg class="icone"><use href="#i-livre"/></svg>Les 13 séances du guide, prêtes à animer.</li>
+        <li><svg class="icone"><use href="#i-graph"/></svg>Le tableau de bord du ministère.</li>
+      </ul>
+      <div class="visuel">
+        <div class="pile">
+          <div class="nav a" style="--d:3"><div class="barre"><i></i><i></i><i></i><span>Espace cours</span></div><img src="assets/img/live-cours.webp" alt="Espace cours : les 13 séances"></div>
+          <div class="nav a" style="--d:5"><div class="barre"><i></i><i></i><i></i><span>Tableau de bord</span></div><img src="assets/img/live-pilotage.webp" alt="Tableau de bord du programme"></div>
+        </div>
+      </div>
+    </div>
+    <div class="piece">
+      <h3 class="a" style="--d:3"><span class="n">4</span>Le studio des voix</h3>
+      <p class="a" style="--d:4;font-size:32px;margin-top:20px;line-height:1.28">Des mères et des pères enregistrent les réponses du guide, dans leur langue.</p>
+      <div class="visuel">
+        <ol class="etapes">
+          <li class="a" style="--d:5"><span class="k"><svg class="icone"><use href="#i-cadenas"/></svg></span>D'abord, leur accord est enregistré.</li>
+          <li class="a" style="--d:6"><span class="k"><svg class="icone"><use href="#i-livre"/></svg></span>Une phrase du guide s'affiche.</li>
+          <li class="a" style="--d:7"><span class="k"><svg class="icone"><use href="#i-micro"/></svg></span>La personne la dit dans sa langue.</li>
+          <li class="a" style="--d:8"><span class="k"><svg class="icone"><use href="#i-oreille"/></svg></span>Une deuxième personne écoute et vérifie.</li>
+          <li class="ok a" style="--d:9"><span class="k"><svg class="icone"><use href="#i-ok"/></svg></span>Le ministère valide. La voix est prête.</li>
+        </ol>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 7 · RÈGLE D'OR -->
+<section class="slide nuit s-regle" data-titre="La règle d'or">
+  <p class="surtitre a">La règle d'or</p>
+  <h2 class="a" style="--d:1">L'IA ne fabrique <span class="hl">jamais</span> de voix ni de conseil.</h2>
+  <div class="flux">
+    <div class="boite a" style="--d:3"><svg class="icone grand"><use href="#i-question"/></svg><b>Le parent demande</b><span>« Faut-il frapper un enfant qui désobéit&nbsp;? »</span></div>
+    <svg class="fl" viewBox="0 0 90 40"><path class="trace" style="--d:4;--l:90" d="M6 20h72M64 8l14 12-14 12" fill="none" stroke="#f2a516" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <div class="boite a" style="--d:5"><svg class="icone grand"><use href="#i-cible"/></svg><b>L'IA choisit</b><span>la bonne réponse, dans le guide.</span></div>
+    <svg class="fl" viewBox="0 0 90 40"><path class="trace" style="--d:6;--l:90" d="M6 20h72M64 8l14 12-14 12" fill="none" stroke="#f2a516" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <div class="boite voix a" style="--d:7"><svg class="icone grand"><use href="#i-micro"/></svg><b>Le parent entend une vraie personne</b><span>Une voix enregistrée, fidèle au guide.</span></div>
+  </div>
+  <div class="issues">
+    <div class="issue humain a" style="--d:9"><span class="ic"><svg class="icone"><use href="#i-question"/></svg></span><div><b>Elle ne sait pas&nbsp;?</b>Elle le dit, et passe la main à un humain.</div></div>
+    <div class="issue danger a" style="--d:10"><span class="ic"><svg class="icone"><use href="#i-alerte"/></svg></span><div><b>Enfant en danger&nbsp;?</b>Tout de suite, un humain.</div></div>
+  </div>
+</section>
+
+<!-- 8 · POUR QUI -->
+<section class="slide s-qui" data-titre="Pour qui">
+  <p class="surtitre a">Pour qui</p>
+  <h2 class="a" style="--d:1">Pour les parents <span class="hl">qu'on oublie souvent.</span></h2>
+  <div class="corps">
+    <figure class="photo a" style="--d:2;margin:0"><img src="assets/img/mere-pagne-960.webp" alt="Une mère soulève son bébé en riant"></figure>
+    <div class="grille4">
+      <div class="public a" style="--d:3"><span class="ic"><svg class="icone"><use href="#i-oeil"/></svg></span><b>Il ne lit pas</b><p>Tout est dit à voix haute, avec des images.</p></div>
+      <div class="public a" style="--d:4"><span class="ic"><svg class="icone"><use href="#i-tel"/></svg></span><b>Il n'a pas de smartphone</b><p>Un simple appel. Des touches.</p></div>
+      <div class="public a" style="--d:5"><span class="ic"><svg class="icone"><use href="#i-globe"/></svg></span><b>Il parle une langue locale</b><p>Le yemba aujourd'hui. Le pidgin et d'autres langues ensuite.</p></div>
+      <div class="public a" style="--d:6"><span class="ic"><svg class="icone"><use href="#i-main"/></svg></span><b>Il vit avec un handicap</b><p>Du son et des images, de gros boutons.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 9 · IMPACT -->
+<section class="slide s-impact" data-titre="Impact et suivi">
+  <p class="surtitre a">Impact et suivi</p>
+  <h2 class="a" style="--d:1">Enfin, le ministère <span class="hl">voit ses chiffres.</span></h2>
+  <div class="corps">
+    <div class="nav a" style="--d:2"><div class="barre"><i></i><i></i><i></i><span>Tableau de bord du programme</span></div><img src="assets/img/live-pilotage.webp" alt="Tableau de bord : parents inscrits, assiduité, certificats"></div>
+    <div>
+      <ul class="voit">
+        <li class="a" style="--d:3"><span class="ic"><svg class="icone"><use href="#i-gens"/></svg></span>Parents inscrits</li>
+        <li class="a" style="--d:4"><span class="ic"><svg class="icone"><use href="#i-ok"/></svg></span>Présences à chaque séance</li>
+        <li class="a" style="--d:5"><span class="ic"><svg class="icone"><use href="#i-livre"/></svg></span>Modules terminés</li>
+        <li class="a" style="--d:6"><span class="ic"><svg class="icone"><use href="#i-certif"/></svg></span>Certificats</li>
+        <li class="a" style="--d:7"><span class="ic"><svg class="icone"><use href="#i-tel"/></svg></span>Appels à TOKAM Voix</li>
+        <li class="alerte a" style="--d:8"><span class="ic"><svg class="icone"><use href="#i-alerte"/></svg></span>Alertes « enfant en danger »</li>
+      </ul>
+      <p class="encart a" style="--d:9"><svg class="icone"><use href="#i-sync"/></svg>Chaque séance remonte toute seule, dès que le réseau passe.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 10 · FAISABLE -->
+<section class="slide sombre" data-titre="Faisable et pas cher">
+  <p class="surtitre a">Faisable et pas cher</p>
+  <h2 class="a" style="--d:1">Douze semaines pour <span class="hl">2 400 parents.</span></h2>
+  <div class="tuiles">
+    <div class="tuile a" style="--d:2"><span class="val"><span data-compte="12">12</span> <small>semaines</small></span><span class="lib">à partir de la signature</span></div>
+    <div class="tuile a" style="--d:3"><span class="val"><span data-compte="3">3</span> <small>communes</small></span><span class="lib">de la Menoua</span></div>
+    <div class="tuile a" style="--d:4"><span class="val" data-compte="2400">2 400</span><span class="lib">parents, avec 60 relais formés</span></div>
+    <div class="tuile a" style="--d:5"><span class="val"><span data-compte="5024000">5 024 000</span> <small>FCFA</small></span><span class="lib">le budget total</span></div>
+    <div class="tuile forte a" style="--d:6"><span class="val">≈ <span data-compte="2093">2 093</span> <small>FCFA</small></span><span class="lib">par parent</span></div>
+    <div class="tuile a" style="--d:7"><span class="val">≈ <span data-compte="600">600</span> <small>FCFA</small></span><span class="lib">par parent, ensuite, dans une nouvelle région</span></div>
+  </div>
+  <div class="garanties a" style="--d:9">
+    <span><svg class="icone"><use href="#i-code"/></svg>Code ouvert (licence MIT)</span>
+    <span><svg class="icone"><use href="#i-cle"/></svg>Le ministère en est propriétaire</span>
+    <span><svg class="icone"><use href="#i-ok"/></svg>Pas d'abonnement</span>
+  </div>
+</section>
+
+<!-- 11 · DÉMO -->
+<section class="slide sombre" data-titre="Démonstration">
+  <p class="surtitre a">Démonstration · 5 minutes</p>
+  <h2 class="a" style="--d:1">Je vous montre, <span class="hl">en trois temps.</span></h2>
+  <div class="temps">
+    <div class="t a" style="--d:2"><svg class="icone ic"><use href="#i-horsligne"/></svg><span class="n">1</span><b>L'app du relais, en mode avion</b><p>Une séance, les présences, le certificat.</p></div>
+    <div class="t a" style="--d:3"><svg class="icone ic"><use href="#i-tel"/></svg><span class="n">2</span><b>L'appel, en yemba</b><p>Une touche, et une vraie voix répond.</p></div>
+    <div class="t a" style="--d:4"><svg class="icone ic"><use href="#i-graph"/></svg><span class="n">3</span><b>Le tableau de bord</b><p>Ce que voit le ministère.</p></div>
+  </div>
+  <div class="liens a" style="--d:6">
+    <a href="https://tokam-site.vercel.app" target="_blank" rel="noopener"><svg class="icone"><use href="#i-lien"/></svg><b>Site</b> tokam-site.vercel.app</a>
+    <a href="https://tokam-plateforme.vercel.app" target="_blank" rel="noopener"><svg class="icone"><use href="#i-graph"/></svg><b>Plateforme</b> tokam-plateforme.vercel.app</a>
+    <a href="https://tokam-voix.vercel.app" target="_blank" rel="noopener"><svg class="icone"><use href="#i-tel"/></svg><b>Voix</b> tokam-voix.vercel.app</a>
+  </div>
+</section>
+
+<!-- 12 · FIN -->
+<section class="slide sombre s-fin" data-titre="Merci">
+  <figure class="photo a" style="--d:0;margin:0"><img src="assets/img/mere-sourire-960.webp" alt="Une mère souriante et son bébé"></figure>
+  <div>
+    <blockquote class="a" style="--d:1">On ne multiplie pas le message. <span class="hl">On multiplie le facilitateur.</span></blockquote>
+    <p class="merci a" style="--d:3">Merci.</p>
+    <div class="contact a" style="--d:4">
+      <span><svg class="icone"><use href="#i-courriel"/></svg>jelfnguimdo@gmail.com</span>
+      <span><svg class="icone"><use href="#i-lien"/></svg>tokam-site.vercel.app</span>
+    </div>
+    <div class="logos a" style="--d:5"><div class="plaque"><img class="unicef" src="assets/img/unicef.svg" alt="UNICEF"><i></i><img class="minproff" src="assets/img/minproff.webp" alt="MINPROFF"></div><p class="concours">Concours d'innovation Parentalité positive 2026 — UNICEF Cameroun × MINPROFF</p></div>
+  </div>
+</section>
+
+<!-- A1 · BUDGET -->
+<section class="slide annexe" data-annexe="1" data-titre="Annexe : budget">
+  <p class="surtitre">Annexe 1 · Budget détaillé</p>
+  <h2>5 024 000 FCFA pour 12 semaines</h2>
+  <div class="col2">
+    <table>
+      <tr class="tete"><td>Payé une seule fois</td><td class="m">2 240 000</td></tr>
+      <tr><td>L'application (10 modules, sans réseau, téléphone)</td><td class="m">1 000 000</td></tr>
+      <tr><td>Les voix : 3 langues × 10 modules</td><td class="m">1 000 000</td></tr>
+      <tr><td>60 kits d'images plastifiés</td><td class="m">240 000</td></tr>
+      <tr class="tete"><td>Imprévus (5 %)</td><td class="m">239 000</td></tr>
+      <tr class="total"><td>Total</td><td class="m">5 024 000</td></tr>
+      <tr><td colspan="2" style="border:0;font-size:28px;color:#5a6573;padding-top:14px">En plus, environ 2 000 000 FCFA apportés gratuitement par le porteur&nbsp;: ce qui existe déjà, le serveur, le matériel d'enregistrement.</td></tr>
+    </table>
+    <table>
+      <tr class="tete"><td>Terrain et fonctionnement (3 mois)</td><td class="m">2 545 000</td></tr>
+      <tr><td>Psychologue (protection de l'enfant)</td><td class="m">600 000</td></tr>
+      <tr><td>Formation des 60 relais (3 ateliers de 2 jours)</td><td class="m">550 000</td></tr>
+      <tr><td>10 téléphones Android</td><td class="m">450 000</td></tr>
+      <tr><td>Internet des relais (envoi des données)</td><td class="m">315 000</td></tr>
+      <tr><td>Enquêtes avant / après</td><td class="m">250 000</td></tr>
+      <tr><td>Minutes d'appel de TOKAM Voix</td><td class="m">200 000</td></tr>
+      <tr><td>Hébergement et sauvegardes (12 mois)</td><td class="m">180 000</td></tr>
+    </table>
+  </div>
+</section>
+
+<!-- A2 · PLAN -->
+<section class="slide annexe" data-annexe="2" data-titre="Annexe : plan">
+  <p class="surtitre">Annexe 2 · Plan des 12 semaines</p>
+  <h2>Trois mois, à partir de la signature</h2>
+  <div class="mois">
+    <div class="m"><b>Mois 1 · Préparer</b><ul><li>Cadrage avec le MINPROFF et l'UNICEF</li><li>Choix des communes et des relais</li><li>Essais avec des parents peu lettrés et des personnes handicapées</li><li>Enregistrement et validation des voix</li></ul></div>
+    <div class="m"><b>Mois 2 · Lancer</b><ul><li>Formation des 60 relais</li><li>Téléphones et kits d'images</li><li>Ouverture de TOKAM Voix</li><li>Premières séances, suivies chaque semaine</li></ul></div>
+    <div class="m"><b>Mois 3 · Grandir et mesurer</b><ul><li>Deuxième vague de groupes</li><li>Premiers certificats</li><li>Enquête de fin, entretiens</li><li>Rapport final, remise du code</li></ul></div>
+  </div>
+  <div class="jalons">
+    <div><b>Fin semaine 2</b>Accord écrit de la délégation régionale</div>
+    <div><b>Fin semaine 4</b>Voix validées par le MINPROFF</div>
+    <div><b>Fin semaine 5</b>80 % des relais réussissent une séance test</div>
+    <div><b>Fin semaine 8</b>Séances fidèles au guide à plus de 75 %</div>
+  </div>
+</section>
+
+<!-- A3 · DONNÉES -->
+<section class="slide annexe" data-annexe="3" data-titre="Annexe : données">
+  <p class="surtitre">Annexe 3 · Protection des données</p>
+  <h2>Aucune donnée qui permette de reconnaître un enfant</h2>
+  <div class="col2">
+    <div class="boite-donnees garde">
+      <h3><svg class="icone" style="width:52px;height:52px"><use href="#i-ok"/></svg>Ce qu'on garde</h3>
+      <ul class="liste-donnees">
+        <li><svg class="icone"><use href="#i-cadenas"/></svg>Le numéro du parent, brouillé (on ne peut pas le relire)</li>
+        <li><svg class="icone"><use href="#i-route"/></svg>La commune</li>
+        <li><svg class="icone"><use href="#i-gens"/></svg>La tranche d'âge de l'enfant (ex.&nbsp;: 3-5 ans)</li>
+        <li><svg class="icone"><use href="#i-globe"/></svg>La langue</li>
+        <li><svg class="icone"><use href="#i-micro"/></svg>L'accord enregistré de chaque voix</li>
+      </ul>
+    </div>
+    <div class="boite-donnees jamais">
+      <h3><svg class="icone" style="width:52px;height:52px;color:var(--brique)"><use href="#i-croix"/></svg>Ce qu'on ne garde jamais</h3>
+      <ul class="liste-donnees">
+        <li><svg class="icone"><use href="#i-croix"/></svg>Le nom d'un enfant</li>
+        <li><svg class="icone"><use href="#i-croix"/></svg>La photo d'un enfant</li>
+        <li><svg class="icone"><use href="#i-croix"/></svg>L'âge exact d'un enfant</li>
+        <li><svg class="icone"><use href="#i-croix"/></svg>La session d'un parent sur un téléphone prêté : effacée à la fermeture</li>
+        <li><svg class="icone"><use href="#i-horloge"/></svg>Rien au-delà de 24 mois. Effacement sur demande. Le ministère reçoit des totaux, pas des personnes.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- A4 · RISQUES -->
+<section class="slide annexe" data-annexe="4" data-titre="Annexe : risques">
+  <p class="surtitre">Annexe 4 · Risques et réponses</p>
+  <h2>Chaque risque a sa réponse</h2>
+  <table class="risques" style="margin-top:26px">
+    <tr><td>Pas de réseau</td><td>L'app marche sans réseau. Les données partent plus tard, ou par QR code.</td></tr>
+    <tr><td>Pas de reconnaissance vocale en yemba</td><td>Le parent tape des touches. Pas besoin de parler à une machine.</td></tr>
+    <tr><td>Petits téléphones</td><td>Une app légère (24 Mo), Android 7 et plus.</td></tr>
+    <tr><td>Pas encore de numéro court</td><td>Notes vocales, et le relais rappelle. L'essai continue.</td></tr>
+    <tr><td>L'IA se trompe</td><td>Elle ne crée rien&nbsp;: elle joue des voix validées. Sinon, « je ne sais pas ».</td></tr>
+    <tr><td>Un enfant en danger</td><td>Repéré avant tout le reste, et passé à un travailleur social.</td></tr>
+    <tr><td>Une voix ou un conseil faux</td><td>Double contrôle&nbsp;: la psychologue, puis le MINPROFF. Rien n'est diffusé avant.</td></tr>
+    <tr><td>Une seule personne derrière le projet</td><td>Code ouvert et documenté&nbsp;: une autre équipe peut reprendre.</td></tr>
+  </table>
+</section>
+
+</main>
+
+<script>
+(function () {
+  'use strict';
+  var scene = document.getElementById('scene');
+  var slides = Array.prototype.slice.call(document.querySelectorAll('.slide'));
+  var principales = slides.filter(function (s) { return !s.dataset.annexe; }).length;
+  var annexes = slides.length - principales;
+  var calme = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* pied de page avec le numéro */
+  slides.forEach(function (s, i) {
+    var pied = document.createElement('div');
+    pied.className = 'pied';
+    var num = s.dataset.annexe ? 'Annexe ' + s.dataset.annexe + ' / ' + annexes : (i + 1) + ' / ' + principales;
+    pied.innerHTML = '<span class="marque"><svg><use href="#' + (s.classList.contains('sombre') || s.classList.contains('nuit') ? 'logo-clair' : 'logo') + '"/></svg>TOKAM</span><span class="num">' + num + '</span>';
+    if (s.classList.contains('s-titre')) pied.querySelector('.marque').style.visibility = 'hidden';
+    s.appendChild(pied);
+  });
+
+  /* schéma : 1 facilitateur, 20 parents */
+  var ns = 'http://www.w3.org/2000/svg';
+  function el(parent, nom, attrs) { var e = document.createElementNS(ns, nom); for (var k in attrs) e.setAttribute(k, attrs[k]); parent.appendChild(e); return e; }
+  function personne(parent, x, y, r, couleur, tete, d) {
+    var g = el(parent, 'g', { class: 'pop', style: '--d:' + d + ';transform-origin:' + x + 'px ' + y + 'px;transform-box:view-box' });
+    el(g, 'circle', { cx: x, cy: y - r * .45, r: r * .42, fill: couleur });
+    el(g, 'path', { d: 'M' + (x - r * .72) + ' ' + (y + r * .75) + 'a' + r * .72 + ' ' + r * .72 + ' 0 0 1 ' + r * 1.44 + ' 0z', fill: couleur });
+    return g;
+  }
+  var c = document.getElementById('svg-cercle');
+  if (c) {
+    var cx = 380, cy = 280;
+    for (var i = 0; i < 20; i++) {
+      var ang = -Math.PI / 2 + i * Math.PI * 2 / 20, x = cx + Math.cos(ang) * 235, y = cy + Math.sin(ang) * 235;
+      el(c, 'line', { x1: cx, y1: cy, x2: x, y2: y, stroke: 'rgba(253,252,250,.18)', 'stroke-width': 3, class: 'trace', style: '--l:240;--d:' + (2 + i * .25) });
+    }
+    for (i = 0; i < 20; i++) {
+      ang = -Math.PI / 2 + i * Math.PI * 2 / 20; x = cx + Math.cos(ang) * 235; y = cy + Math.sin(ang) * 235;
+      el(c, 'circle', { cx: x, cy: y, r: 30, fill: '#2a4a74', class: 'pop', style: '--d:' + (4 + i) + ';transform-origin:' + x + 'px ' + y + 'px;transform-box:view-box' });
+      personne(c, x, y, 26, '#fdfcfa', 0, 4 + i);
+    }
+    el(c, 'circle', { cx: cx, cy: cy, r: 84, fill: '#f2a516', class: 'pop', style: '--d:1;transform-origin:' + cx + 'px ' + cy + 'px;transform-box:view-box' });
+    personne(c, cx, cy, 66, '#12233a', 0, 2);
+  }
+  /* schéma : aujourd'hui / avec TOKAM */
+  function groupe(svg, ox, oy, d, coul) {
+    for (var k = 0; k < 20; k++) {
+      var col = k % 5, lig = Math.floor(k / 5);
+      var x = ox + col * 26, y = oy + lig * 26;
+      el(svg, 'circle', { cx: x, cy: y, r: 9.5, fill: coul, class: 'pop', style: '--d:' + (d + k * .15) + ';transform-origin:' + x + 'px ' + y + 'px;transform-box:view-box' });
+    }
+  }
+  function relais(svg, x, y, d, coul) {
+    el(svg, 'circle', { cx: x, cy: y, r: 30, fill: coul, class: 'pop', style: '--d:' + d + ';transform-origin:' + x + 'px ' + y + 'px;transform-box:view-box' });
+    personne(svg, x, y, 24, '#12233a', 0, d);
+  }
+  var av = document.getElementById('svg-avant');
+  if (av) {
+    relais(av, 60, 75, 6, '#f2a516');
+    el(av, 'path', { d: 'M104 75h70', stroke: '#12233a', 'stroke-width': 4, fill: 'none', 'stroke-linecap': 'round', class: 'trace', style: '--l:80;--d:7' });
+    groupe(av, 196, 36, 8, '#1f3a5f');
+    var t = el(av, 'text', { x: 340, y: 86, 'font-size': 30, 'font-weight': 700, fill: '#c2452d', 'font-family': 'Noto Sans', class: 'pop', style: '--d:12' });
+    t.textContent = '… et tous les autres villages attendent.';
+  }
+  var ap = document.getElementById('svg-apres');
+  if (ap) {
+    for (var g = 0; g < 6; g++) {
+      var gx = 20 + g * 162;
+      relais(ap, gx + 52, 40, 12 + g * 1.4, '#2e7d5b');
+      el(ap, 'path', { d: 'M' + (gx + 52) + ' 78v26', stroke: '#2e7d5b', 'stroke-width': 4, 'stroke-linecap': 'round', class: 'trace', style: '--l:30;--d:' + (13 + g * 1.4) });
+      groupe(ap, gx, 128, 13 + g * 1.4, '#2e7d5b');
+    }
+  }
+
+  /* compteurs */
+  function formate(n) { return Math.round(n).toLocaleString('fr-FR').replace(/ | |,/g, ' '); }
+  function compter(s) {
+    if (calme) return;
+    s.querySelectorAll('[data-compte]').forEach(function (e) {
+      var fin = +e.dataset.compte, t0 = null, attente = 500, duree = 1600;
+      var parent = e.closest('.a'); if (parent) attente = 300 + (parseFloat(getComputedStyle(parent).getPropertyValue('--d')) || 0) * 150;
+      e.textContent = formate(0);
+      function pas(t) {
+        if (!t0) t0 = t;
+        var p = Math.min(1, Math.max(0, (t - t0 - attente) / duree));
+        e.textContent = formate(fin * (1 - Math.pow(1 - p, 3)));
+        if (p < 1 && s.classList.contains('active')) requestAnimationFrame(pas); else e.textContent = formate(fin);
+      }
+      requestAnimationFrame(pas);
+    });
+  }
+
+  /* audio */
+  var audio = new Audio(), boutonActif = null;
+  function arreter() { audio.pause(); if (boutonActif) { boutonActif.classList.remove('joue'); boutonActif.querySelector('use').setAttribute('href', '#i-play'); } boutonActif = null; }
+  audio.addEventListener('ended', arreter);
+  document.querySelectorAll('.ecoute').forEach(function (b) {
+    b.addEventListener('click', function () {
+      if (boutonActif === b) { arreter(); return; }
+      arreter(); audio.src = b.dataset.audio; audio.currentTime = 0;
+      audio.play().then(function () { boutonActif = b; b.classList.add('joue'); b.querySelector('use').setAttribute('href', '#i-pause'); }).catch(function () {});
+    });
+  });
+
+  /* navigation : → espace clic = suivant, ← = précédent */
+  var courant = 0;
+  function montrer(n) {
+    n = Math.max(0, Math.min(slides.length - 1, n));
+    if (n === courant && slides[n].classList.contains('active')) return;
+    arreter();
+    slides[courant].classList.remove('active');
+    courant = n;
+    slides[n].classList.add('active');
+    compter(slides[n]);
+    history.replaceState(null, '', '#' + (n + 1));
+  }
+  var depart = parseInt(location.hash.slice(1), 10);
+  courant = (depart >= 1 && depart <= slides.length) ? depart - 1 : 0;
+  slides[courant].classList.add('active'); compter(slides[courant]);
+
+  document.addEventListener('keydown', function (e) {
+    if (e.altKey || e.ctrlKey || e.metaKey) return;
+    if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') { e.preventDefault(); montrer(courant + 1); }
+    else if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); montrer(courant - 1); }
+  });
+  document.addEventListener('click', function (e) {
+    if (e.target.closest('a,button')) return;
+    montrer(courant + 1);
+  });
+  document.getElementById('plein').addEventListener('click', function () {
+    var d = document.documentElement;
+    (d.requestFullscreen || d.webkitRequestFullscreen || function () {}).call(d);
+  });
+
+  /* mise à l'échelle de la scène 1920 × 1080 */
+  function ajuster() { scene.style.setProperty('--k', Math.min(innerWidth / 1920, innerHeight / 1080)); }
+  addEventListener('resize', ajuster); ajuster();
+
+  /* le pointeur disparaît quand on ne bouge pas */
+  var minuteur;
+  addEventListener('mousemove', function () { document.body.classList.remove('calme'); clearTimeout(minuteur); minuteur = setTimeout(function () { document.body.classList.add('calme'); }, 2500); });
+})();
+</script>
+</body>
+</html>
