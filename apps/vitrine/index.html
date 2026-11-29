@@ -243,6 +243,9 @@ html[lang="fr"] [lang="en"],html[lang="en"] [lang="fr"]{display:none!important}
 /* ---------------- sections ---------------- */
 .section{padding-block:clamp(72px,10vw,140px);position:relative}
 .section.sable{background:var(--sable)}
+.cadre-video{margin-top:32px;border-radius:var(--r,18px);overflow:hidden;background:var(--encre);box-shadow:0 24px 60px rgba(18,35,58,.18);aspect-ratio:16/9}
+.cadre-video video{display:block;width:100%;height:100%}
+.lien-video{margin-top:18px;font-weight:700}
 .section.sombre{background:var(--encre);color:var(--papier)}
 .section.indigo{background:var(--indigo);color:var(--papier)}
 .chapitre{display:inline-flex;align-items:center;gap:12px;font-weight:700;font-size:1rem;text-transform:uppercase;letter-spacing:.08em;color:var(--indigo)}
@@ -767,6 +770,20 @@ a.brique:hover{transform:translate(-3px,-3px);box-shadow:var(--ombre)}
     <p class="bc-finaliste"><svg class="icone" aria-hidden="true"><use href="#i-ok"/></svg><span lang="fr">TOKAM, finaliste</span><span lang="en">TOKAM, finalist</span></p>
   </div>
   <p class="conteneur bc-note"><span lang="fr">Les logos désignent les organisateurs du concours&nbsp;; ils n'indiquent ni partenariat ni financement.</span><span lang="en">The logos identify the challenge organisers; they do not imply a partnership or funding.</span></p>
+</section>
+
+<!-- ============================== VIDÉO ============================== -->
+<section class="section sable" id="video" aria-labelledby="titre-video">
+  <div class="conteneur">
+    <p class="chapitre r"><span lang="fr">Démonstration</span><span lang="en">Demo</span></p>
+    <h2 class="titre-section r" id="titre-video"><span lang="fr">Voir TOKAM <span class="surligne">en 2 minutes.</span></span><span lang="en">See TOKAM <span class="surligne">in 2 minutes.</span></span></h2>
+    <div class="cadre-video r">
+      <video controls playsinline preload="none" poster="video/poster.jpg" width="1920" height="1080" aria-label="Vidéo de démonstration de TOKAM">
+        <source src="video/tokam-demo.mp4" type="video/mp4">
+      </video>
+    </div>
+    <p class="lien-video"><a href="demo.html"><span lang="fr">Lien direct vers la vidéo, à partager</span><span lang="en">Direct link to the video, to share</span></a></p>
+  </div>
 </section>
 
 <!-- ============================== FAMILLES ============================== -->
